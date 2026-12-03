@@ -348,6 +348,66 @@ blockquote { margin: 1rem 0; padding: 1rem; border-left: 1px solid var(--accent)
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+.reel-enhanced > .film-track { display: none; }
+.reel-enhanced .scene-copy { grid-column: 2; }
+
+.film-player {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--rail-width);
+  --frame-pitch: clamp(15rem, 68svh, 45rem);
+}
+
+.film-gate {
+  position: sticky;
+  top: 0;
+  height: min(92svh, 56rem);
+  overflow: hidden;
+  overflow: clip;
+  mask-image: linear-gradient(to bottom, transparent, black 5%, black 88%, transparent);
+}
+
+.film-spool {
+  position: relative;
+  border-inline: 1px solid #455142;
+  background: var(--stock);
+  clip-path: polygon(0 0, 8% 0, 13% 25px, 87% 25px, 92% 0, 100% 0, 100% calc(100% - 20px), 92% 100%, 8% 100%, 0 calc(100% - 20px));
+  will-change: transform;
+}
+
+.film-spool::before, .film-spool::after {
+  position: absolute;
+  z-index: 1;
+  inset-block: 30px 17px;
+  width: clamp(0.28rem, 1vw, 0.82rem);
+  background: repeating-linear-gradient(to bottom, var(--perforation) 0 0.61rem, transparent 0.61rem 1.54rem);
+  pointer-events: none;
+  content: "";
+}
+
+.film-spool::before { left: clamp(0.26rem, 0.9vw, 0.75rem); }
+.film-spool::after { right: clamp(0.26rem, 0.9vw, 0.75rem); }
+
+.film-slot {
+  display: grid;
+  align-items: center;
+  min-height: var(--frame-pitch);
+  padding-block: clamp(1rem, 5svh, 3rem);
+}
+
+.film-slot:not(:first-child) { border-top: 1px solid #2d382e; }
+.film-slot .film-leader { display: block; padding-top: 0; }
+.film-slot .film-cell { padding-block: 0; }
+.film-slot .film-frame img { opacity: 0.78; transition: opacity 150ms ease; }
+.film-slot.in-gate .film-frame { border-color: var(--accent); box-shadow: 0 0 1.5rem #d9f77614; }
+.film-slot.in-gate .film-frame img, .film-slot .film-frame:hover img { opacity: 1; }
+
+@media (max-width: 38rem) {
+  .film-player { --frame-pitch: clamp(10rem, 49svh, 25rem); }
+  .film-gate { height: 87svh; }
+  .film-slot .leader-window { height: clamp(7rem, 27svh, 13rem); }
+}
 </style>
 </head>
 <body>
@@ -369,7 +429,7 @@ blockquote { margin: 1rem 0; padding: 1rem; border-left: 1px solid var(--accent)
         <h1 id="name">ROM</h1>
         <p class="hero-note">Multimedia Studies · UP Open University</p>
         <p class="hero-intro">Hi, I’m Rom Danila. This is where I share the things I make and what I’m learning about telling stories across media.</p>
-        <a class="scroll-cue" href="#about"><span aria-hidden="true">↓</span> Scroll to explore</a>
+        <a class="scroll-cue" href="#about"><span aria-hidden="true">↓</span> Scroll to wind the reel</a>
       </div>
     </section>
     <section class="scene about" id="about" aria-labelledby="about-title">
@@ -539,17 +599,102 @@ const dialog = document.querySelector(".project-viewer");
 const viewer = dialog.querySelector(".viewer-content");
 let lastTrigger;
 
-if ("IntersectionObserver" in window) {
-  const activeFrames = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      entry.target.classList.toggle("in-gate", entry.isIntersecting);
-    }
-  }, { rootMargin: "-34% 0px -40% 0px" });
+const sequence = document.querySelector(".sequence");
+const scenes = [...sequence.querySelectorAll(".scene")];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const entries = scenes.map((scene) => {
+  const cell = scene.querySelector(".film-cell");
+  const slot = document.createElement("div");
+  slot.className = "film-slot";
+  return { scene, cell, slot, link: cell.querySelector("a") };
+});
 
-  for (const frame of document.querySelectorAll(".film-frame")) {
-    activeFrames.observe(frame);
+const player = document.createElement("div");
+const gate = document.createElement("div");
+const spool = document.createElement("div");
+player.className = "film-player";
+gate.className = "film-gate";
+spool.className = "film-spool";
+gate.append(spool);
+player.append(gate);
+
+let marks = [];
+let centers = [];
+let active = -1;
+let pending = false;
+
+function selectFrame(index) {
+  if (active === index) return;
+  for (const [position, entry] of entries.entries()) {
+    const selected = position === index;
+    entry.slot.classList.toggle("in-gate", selected);
+    if (entry.link) {
+      entry.link.tabIndex = selected ? 0 : -1;
+      if (selected) entry.link.setAttribute("aria-current", "true");
+      else entry.link.removeAttribute("aria-current");
+    }
   }
+  active = index;
 }
+
+function drawReel() {
+  pending = false;
+  if (!player.isConnected || !marks.length) return;
+
+  const y = window.scrollY;
+  const after = marks.findIndex((mark) => mark > y);
+  const end = after === -1 ? marks.length - 1 : after;
+  const start = Math.max(0, end - 1);
+  const progress = Math.max(0, Math.min(1, (y - marks[start]) / (marks[end] - marks[start])));
+  const position = centers[start] + (centers[end] - centers[start]) * progress;
+
+  spool.style.transform = `translate3d(0, ${gate.clientHeight * 0.46 - position}px, 0)`;
+  selectFrame(progress < 0.5 ? start : end);
+}
+
+function measureReel() {
+  if (!player.isConnected) return;
+  const readingLine = gate.clientHeight * 0.46;
+  marks = entries.map(({ scene }, index) => {
+    const bounds = scene.getBoundingClientRect();
+    return index === 0 ? 0 : window.scrollY + bounds.top + bounds.height / 2 - readingLine;
+  });
+  centers = entries.map(({ slot }) => slot.offsetTop + slot.offsetHeight / 2);
+  drawReel();
+}
+
+function configureReel() {
+  if (reducedMotion.matches) {
+    if (!player.isConnected) return;
+    player.remove();
+    sequence.classList.remove("reel-enhanced");
+    for (const { scene, cell, link } of entries) {
+      scene.prepend(cell);
+      link?.removeAttribute("tabindex");
+      link?.removeAttribute("aria-current");
+    }
+    active = -1;
+    return;
+  }
+
+  for (const { slot, cell } of entries) {
+    slot.append(cell);
+    spool.append(slot);
+  }
+  sequence.prepend(player);
+  sequence.classList.add("reel-enhanced");
+  measureReel();
+}
+
+window.addEventListener("scroll", () => {
+  if (!player.isConnected || pending) return;
+  pending = true;
+  requestAnimationFrame(drawReel);
+}, { passive: true });
+window.addEventListener("resize", measureReel);
+window.addEventListener("pageshow", measureReel);
+reducedMotion.addEventListener("change", configureReel);
+configureReel();
 
 const writing = document.querySelector("#writing-excerpt");
 if (typeof dialog.showModal === "function") writing.hidden = true;
