@@ -556,7 +556,7 @@ body {
 }
 
 .project-frame .frame-art { aspect-ratio: 3 / 2; }
-.project-frame .frame-art img { object-fit: cover; }
+.project-frame .frame-art img { object-fit: contain; }
 
 .viewer-video, .viewer-embed {
   margin-top: 0.75rem;
@@ -1265,7 +1265,10 @@ function sizeCoil() {
     placeFacet(tile, angle, radius, height, width, slant);
     if (aspect) {
       const frameWidth = facetsPerFrame * width;
-      const imageWidth = Math.max(pictureHeight * aspect, isProject ? projectWidth : frameWidth);
+      const naturalWidth = pictureHeight * aspect;
+      const imageWidth = isProject
+        ? Math.min(naturalWidth, projectWidth)
+        : Math.max(naturalWidth, frameWidth);
       const offset = (frameWidth - imageWidth) / 2 - segment * width;
       picture.style.backgroundSize = `${imageWidth}px ${imageWidth / aspect}px`;
       picture.style.backgroundPosition = `${offset}px center`;
