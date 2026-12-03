@@ -400,6 +400,8 @@ body:has(.room-project[open]) { overflow: hidden; }
 }
 
 .stills-art {
+  inline-size: 100%;
+  min-inline-size: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -839,13 +841,14 @@ body:has(.room-project[open]) { overflow: hidden; }
 .lab-arrow {
   display: grid;
   place-items: center;
-  width: 2.75rem;
+  min-width: 3.35rem;
   height: 2.75rem;
+  padding-inline: 0.45rem;
   border: 1px solid #91a9ae8c;
   border-radius: .24rem;
   background: #15253667;
   color: inherit;
-  font: 550 1.4rem/1 var(--screen-mono);
+  font: 700 0.8rem/1 var(--screen-mono);
   cursor: pointer;
   transition: color .18s ease, background-color .18s ease;
 }
@@ -1054,7 +1057,6 @@ body:has(.room-project[open]) { overflow: hidden; }
   .tv-caption { min-height: 0; }
   .tv-status { font-size: .67rem; }
   .lab-heading { flex-direction: column; align-items: start; gap: 1.2rem; }
-  .lab-arrow { width: 2.75rem; height: 2.75rem; }
   .lab-item { flex-basis: 80%; }
   .lab-monitor { padding: .75rem .74rem .54rem; }
 }
