@@ -573,9 +573,9 @@ body {
   background-color: #26332a;
 }
 
-.frame-pride-4-sale img { object-fit: contain; }
+.frame-art img[data-reel-fit="contain"] { object-fit: contain; }
 
-.viewer-video {
+.viewer-video, .viewer-embed {
   margin-top: 0.75rem;
   display: block;
   width: 100%;
@@ -583,6 +583,23 @@ body {
   border: 1px solid var(--line);
   background: var(--stock);
 }
+
+.project-viewer:has(.viewer-embed) { width: min(75rem, calc(100vw - 1rem)); }
+
+.viewer-embed {
+  aspect-ratio: auto;
+  height: min(68svh, 42rem);
+  min-height: 18rem;
+}
+
+.player-options .viewer-action[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.viewer-poster { margin-top: 1rem; }
+.viewer-poster summary { cursor: pointer; }
+.viewer-poster img { margin-top: 0.75rem; }
 
 .viewer-links {
   display: flex;
@@ -664,7 +681,7 @@ body {
     <article class="scene project" id="four-waves" aria-labelledby="four-waves-title" data-chapter="works">
       <div class="film-cell">
         <a class="film-frame project-frame frame-four-waves" href="https://youtu.be/quPdZDWmPRs" data-project="four-waves" aria-label="Watch the video: Four Waves of Feminism">
-          <span class="frame-art"><img src="reel-four-waves.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="frame-art"><img src="reel-four-waves-0041.jpg" width="880" height="495" data-reel-fit="contain" alt="" loading="lazy" decoding="async"></span>
           <span class="frame-edge"><span>Video</span><span aria-hidden="true">03</span></span>
         </a>
       </div>
@@ -725,7 +742,7 @@ body {
     <article class="scene project" id="visual-narrative" aria-labelledby="visual-narrative-title" data-chapter="works">
       <div class="film-cell">
         <a class="film-frame project-frame frame-visual-narrative" href="https://drive.google.com/file/d/1-t3La88hXzD5vRU-6OkdX-BjnGTjf0Y3/view" data-project="visual-narrative" aria-label="Watch the visual narrative: Essence of Basic Child Rights">
-          <span class="frame-art"><img src="reel-visual-narrative.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="frame-art"><img src="reel-visual-narrative-0001.jpg" width="1280" height="720" data-reel-fit="contain" alt="" loading="lazy" decoding="async"></span>
           <span class="frame-edge"><span>Visual narrative · Video</span><span aria-hidden="true">07</span></span>
         </a>
       </div>
@@ -740,7 +757,7 @@ body {
     <article class="scene project" id="nasabi-rin" aria-labelledby="nasabi-rin-title" data-chapter="works">
       <div class="film-cell">
         <a class="film-frame project-frame frame-nasabi-rin" href="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/view" data-project="nasabi-rin" aria-label="Explore the short film: Nasabi Rin">
-          <span class="frame-art"><img src="reel-nasabi-rin.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="frame-art"><img src="reel-nasabi-rin-poster.jpg" width="900" height="1274" data-reel-fit="contain" alt="" loading="lazy" decoding="async"></span>
           <span class="frame-edge"><span>Short film</span><span aria-hidden="true">08</span></span>
         </a>
       </div>
@@ -753,8 +770,8 @@ body {
     </article>
     <article class="scene project" id="pride-4-sale" aria-labelledby="pride-4-sale-title" data-chapter="works">
       <div class="film-cell">
-        <a class="film-frame project-frame frame-pride-4-sale" href="https://online.fliphtml5.com/lrtyy/PRIDE-4-SALE-ZINE/index.html#p=1" data-project="pride-4-sale" aria-label="Read the zine: PRIDE 4 SALE">
-          <span class="frame-art"><img src="reel-pride-4-sale.jpg" alt="" loading="lazy" decoding="async"></span>
+        <a class="film-frame project-frame frame-pride-4-sale" href="https://online.fliphtml5.com/lrtyy/PRIDE-4-SALE-ZINE/index.html#p=4" data-project="pride-4-sale" aria-label="Read the zine: PRIDE 4 SALE">
+          <span class="frame-art"><img src="reel-pride-4-sale-spread.jpg" width="896" height="504" data-reel-fit="contain" alt="" loading="lazy" decoding="async"></span>
           <span class="frame-edge"><span>Digital zine</span><span aria-hidden="true">09</span></span>
         </a>
       </div>
@@ -762,7 +779,22 @@ body {
         <p class="medium">Digital zine</p>
         <h3 class="scene-title" id="pride-4-sale-title">PRIDE 4 SALE</h3>
         <p class="scene-lede">A satirical zine about rainbow capitalism in the Philippines.</p>
-        <a class="action" href="https://online.fliphtml5.com/lrtyy/PRIDE-4-SALE-ZINE/index.html#p=1" data-project="pride-4-sale">Read the zine</a>
+        <a class="action" href="https://online.fliphtml5.com/lrtyy/PRIDE-4-SALE-ZINE/index.html#p=4" data-project="pride-4-sale">Read the zine</a>
+      </div>
+    </article>
+    <article class="scene project" id="interior-design" aria-labelledby="interior-design-title" data-chapter="works">
+      <div class="film-cell">
+        <a class="film-frame project-frame frame-interior-design" href="https://planner5d.onelink.me/stDT/tef6qqza" data-project="interior-design" aria-label="Explore the 3D interior design">
+          <span class="frame-art"><img src="reel-interior-design.jpg" width="1024" height="576" data-reel-fit="cover" alt="" loading="lazy" decoding="async"></span>
+          <span class="frame-edge"><span>3D interior design</span><span aria-hidden="true">10</span></span>
+        </a>
+      </div>
+      <div class="scene-copy">
+        <p class="medium">3D interior design</p>
+        <h3 class="scene-title" id="interior-design-title">Bedroom &amp; Workspace</h3>
+        <p class="scene-lede">A 3D interior I designed with deep green walls, warm wood finishes, and a slatted divider between the bed and desk.</p>
+        <p class="project-tools"><strong>Tools used</strong> Planner 5D</p>
+        <a class="action" href="https://planner5d.onelink.me/stDT/tef6qqza" data-project="interior-design">Explore the 3D model</a>
       </div>
     </article>
     </section>
@@ -780,7 +812,7 @@ body {
     <h2 id="title-make-it-clear">Make it Clear</h2>
     <p class="viewer-summary">An open educational resource on Mayer’s 12 principles of multimedia design. Each principle pairs a short explanation with practical examples that show how it applies to everyday multimedia design.</p>
     <p class="project-tools"><strong>Tools used</strong> Canva, Python</p>
-    <img class="viewer-image" src="reel-make-it-clear.jpg" alt="Homepage of Make it Clear, an open educational resource on Mayer’s 12 principles">
+    <iframe class="viewer-embed" src="https://otter-fl217q.my.canva.site/mms-102-make-it-clear-mayer-s-12-principles-of-multimedia-design" title="Make it Clear interactive website" allow="fullscreen" allowfullscreen></iframe>
     <a class="viewer-action" href="https://otter-fl217q.my.canva.site/mms-102-make-it-clear-mayer-s-12-principles-of-multimedia-design" target="_blank" rel="noopener">Visit Make it Clear</a>
   </template>
   <template id="project-museum">
@@ -819,7 +851,7 @@ body {
     <p class="project-kind">Interactive website</p>
     <h2 id="title-rom-in-layers">Rom, in Layers</h2>
     <p class="viewer-summary">An interactive self-introduction I made for MMS 102. Visitors dig through four things about me, three ideas I associate with theory, and two things I hope to learn.</p>
-    <img class="viewer-image" src="reel-rom-in-layers.jpg" alt="Rom, in Layers homepage with a 4–3–2 graphic">
+    <iframe class="viewer-embed" src="https://rom-in-layers-mms102.prdldanila.chatgpt.site/experience" title="Rom, in Layers interactive website" allow="fullscreen" allowfullscreen></iframe>
     <div class="viewer-links">
       <a class="viewer-action" href="https://rom-in-layers-mms102.prdldanila.chatgpt.site/experience" target="_blank" rel="noopener">Explore Rom, in Layers</a>
     </div>
@@ -837,22 +869,38 @@ body {
   <template id="project-nasabi-rin">
     <p class="project-kind">Short film</p>
     <h2 id="title-nasabi-rin">Nasabi Rin</h2>
-    <p class="viewer-summary">A short film we made as a group, with a teaser and development materials from preproduction.</p>
+    <p class="viewer-summary">Directed and written by Paul Romuel Danila. Google Drive may ask viewers to sign in to access the film.</p>
+    <div class="viewer-links player-options" role="group" aria-label="Choose a video">
+      <button type="button" class="viewer-action" data-player-src="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/preview" aria-pressed="true" aria-controls="nasabi-rin-player">Full film</button>
+      <button type="button" class="viewer-action" data-player-src="https://drive.google.com/file/d/1wCdIPfZ6HCVyBUmPfaF9_oI7plvSBavY/preview" aria-pressed="false" aria-controls="nasabi-rin-player">Teaser</button>
+    </div>
+    <iframe class="viewer-video" id="nasabi-rin-player" src="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/preview" title="Nasabi Rin video player" allow="fullscreen" allowfullscreen></iframe>
     <div class="viewer-links">
-      <a class="viewer-action" href="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/view" target="_blank" rel="noopener">Watch the full film</a>
-      <a class="viewer-action" href="https://drive.google.com/file/d/1wCdIPfZ6HCVyBUmPfaF9_oI7plvSBavY/view" target="_blank" rel="noopener">Watch the teaser</a>
+      <a class="viewer-action" href="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/view" target="_blank" rel="noopener">Open full film on Drive</a>
+      <a class="viewer-action" href="https://drive.google.com/file/d/1wCdIPfZ6HCVyBUmPfaF9_oI7plvSBavY/view" target="_blank" rel="noopener">Open teaser on Drive</a>
       <a class="viewer-action" href="https://drive.google.com/drive/folders/136x_TJn5K9b7FX_Tf1JmUmOtMCXJb52P" target="_blank" rel="noopener">Open pitch deck folder</a>
       <a class="viewer-action" href="https://drive.google.com/file/d/1s-Kg3kPPmfqJHobzItJTriRAfNyC99Wc/view" target="_blank" rel="noopener">Open the mood board</a>
     </div>
+    <details class="viewer-poster">
+      <summary>View the film poster</summary>
+      <img class="viewer-image" src="reel-nasabi-rin-poster.jpg" alt="Nasabi Rin poster with tree branches and torn-paper photography">
+    </details>
   </template>
   <template id="project-pride-4-sale">
     <p class="project-kind">Digital zine</p>
     <h2 id="title-pride-4-sale">PRIDE 4 SALE</h2>
     <p class="viewer-summary">A satirical zine about rainbow capitalism in the Philippines.</p>
-    <img class="viewer-image" src="reel-pride-4-sale.jpg" alt="Cover of the PRIDE 4 SALE zine">
+    <iframe class="viewer-embed" src="https://online.fliphtml5.com/lrtyy/PRIDE-4-SALE-ZINE/index.html#p=4" title="PRIDE 4 SALE interactive flipbook" allow="fullscreen" allowfullscreen></iframe>
     <div class="viewer-links">
-      <a class="viewer-action" href="https://online.fliphtml5.com/lrtyy/PRIDE-4-SALE-ZINE/index.html#p=1" target="_blank" rel="noopener">Read PRIDE 4 SALE</a>
+      <a class="viewer-action" href="https://online.fliphtml5.com/lrtyy/PRIDE-4-SALE-ZINE/index.html#p=4" target="_blank" rel="noopener">Open flipbook in a new tab</a>
     </div>
+  </template>
+  <template id="project-interior-design">
+    <p class="project-kind">3D interior design · Planner 5D</p>
+    <h2 id="title-interior-design">Bedroom &amp; Workspace</h2>
+    <p class="viewer-summary">Explore the bedroom and workspace from different angles in Planner 5D.</p>
+    <iframe class="viewer-embed" src="https://planner5d.com/editor?s=&amp;source=editor_share&amp;source_platform=project_from_web&amp;source_entity=project&amp;source_entity_id=4dcae24822dde8a7494b075dd57d6851&amp;granted_role=viewer&amp;invitation_method=copy&amp;invitation_resolved=1&amp;viewMode=3d&amp;key=4dcae24822dde8a7494b075dd57d6851" title="Interactive Planner 5D interior" allow="fullscreen" allowfullscreen></iframe>
+    <a class="viewer-action" href="https://planner5d.onelink.me/stDT/tef6qqza" target="_blank" rel="noopener">Open in Planner 5D</a>
   </template>
   <script>
 const dialog = document.querySelector(".project-viewer");
@@ -886,7 +934,9 @@ const facets = scenes.flatMap((scene, frame) => {
   const image = preview?.querySelector("img") ?? portrait;
   const source = image?.getAttribute("src");
   const art = source ? `url(${JSON.stringify(source)})` : "";
-  const facetsPerFrame = frame === 0 ? 3 : frame === 1 ? 5 : 8;
+  const fit = portrait ? "cover" : image?.dataset.reelFit;
+  const aspect = fit ? Number(image.getAttribute("width")) / Number(image.getAttribute("height")) : null;
+  const facetsPerFrame = frame === 0 ? 3 : fit ? 5 : 8;
   const startAngle = filmEnd;
   filmEnd += facetsPerFrame * degrees;
   frameAngles.push(startAngle + facetsPerFrame * degrees / 2);
@@ -904,7 +954,7 @@ const facets = scenes.flatMap((scene, frame) => {
       picture.style.backgroundImage = art;
       if (portrait) {
         picture.classList.add("coil-portrait");
-      } else {
+      } else if (!aspect) {
         picture.style.backgroundSize = `${facetsPerFrame * 100}% 100%`;
         picture.style.backgroundPosition = `${segment * 100 / (facetsPerFrame - 1)}% center`;
       }
@@ -919,8 +969,7 @@ const facets = scenes.flatMap((scene, frame) => {
     }
     tile.append(picture);
     ribbon.append(tile);
-    const aspect = portrait ? Number(portrait.getAttribute("width")) / Number(portrait.getAttribute("height")) : null;
-    return { tile, frame, angle, picture, aspect, segment, facetsPerFrame };
+    return { tile, frame, angle, picture, aspect, fit, segment, facetsPerFrame };
   });
 });
 
@@ -965,17 +1014,18 @@ function sizeCoil() {
   const slant = Math.atan2(rise * degrees, facetWidth) * 180 / Math.PI;
   const midpoint = viewport.clientHeight * 0.47;
 
-  for (const { tile, angle, picture, aspect, segment, facetsPerFrame } of facets) {
+  for (const { tile, angle, picture, aspect, fit, segment, facetsPerFrame } of facets) {
     tile.style.width = `${facetWidth + 0.7}px`;
     tile.style.height = `${height}px`;
     tile.style.marginLeft = `${-facetWidth / 2}px`;
     tile.style.marginTop = `${-height / 2}px`;
     tile.style.transform = `translateY(${angle * rise}px) rotateY(${angle}deg) translateZ(${radius}px) skewY(${slant}deg)`;
     if (aspect) {
-      const photoWidth = Math.max(height * 0.906 * aspect, facetsPerFrame * facetWidth);
-      const photoHeight = photoWidth / aspect;
-      const offset = (facetsPerFrame * facetWidth - photoWidth) / 2 - segment * facetWidth;
-      picture.style.backgroundSize = `${photoWidth}px ${photoHeight}px`;
+      const frameWidth = facetsPerFrame * facetWidth;
+      const heightAtFullWidth = height * 0.906 * aspect;
+      const imageWidth = fit === "cover" ? Math.max(heightAtFullWidth, frameWidth) : Math.min(heightAtFullWidth, frameWidth);
+      const offset = (frameWidth - imageWidth) / 2 - segment * facetWidth;
+      picture.style.backgroundSize = `${imageWidth}px ${imageWidth / aspect}px`;
       picture.style.backgroundPosition = `${offset}px center`;
     }
   }
@@ -1037,6 +1087,15 @@ if (typeof dialog.showModal === "function") {
   });
 
   dialog.querySelector(".close-viewer").addEventListener("click", () => dialog.close());
+  viewer.addEventListener("click", (event) => {
+    const selected = event.target.closest("button[data-player-src]");
+    if (!selected || selected.getAttribute("aria-pressed") === "true") return;
+    const player = document.getElementById(selected.getAttribute("aria-controls"));
+    player.src = selected.dataset.playerSrc;
+    for (const option of selected.parentElement.querySelectorAll("button[data-player-src]")) {
+      option.setAttribute("aria-pressed", String(option === selected));
+    }
+  });
   dialog.addEventListener("click", (event) => {
     if (event.target !== dialog) return;
     const bounds = dialog.getBoundingClientRect();
