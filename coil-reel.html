@@ -426,7 +426,7 @@ body {
   overflow: clip;
   perspective: clamp(540px, 103vw, 1550px);
   perspective-origin: 42% 43%;
-  mask-image: linear-gradient(to right, black 0%, black 76%, transparent 98%);
+  mask-image: linear-gradient(to right, black 0%, black 73%, transparent 95%);
 }
 
 .coil-camera, .coil-ribbon {
@@ -523,7 +523,7 @@ body {
   .coil-enhanced .opening .scene-copy { min-height: 86svh; }
   .coil-stage { width: 62vw; }
   .coil-viewport {
-    mask-image: linear-gradient(to right, black 0%, black 64%, transparent 100%);
+    mask-image: linear-gradient(to right, black 0%, black 55%, transparent 92%);
   }
   .coil-enhanced .about, .coil-enhanced .project { min-height: max(20rem, 64svh); }
   .coil-enhanced .works { padding-block-end: 20svh; }
@@ -1225,10 +1225,12 @@ function sizeStock(radius, height, viewportHeight) {
     }
   }
 
-  const width = facetWidth(radius, stockDegrees);
+  // Match the corners of the wider leader stock to the narrower picture frames.
+  const stockRadius = radius * Math.cos(stockDegrees * Math.PI / 360) / Math.cos(degrees * Math.PI / 360);
+  const width = facetWidth(stockRadius, stockDegrees);
   const slant = Math.atan2(rise * stockDegrees, width) * 180 / Math.PI;
   for (const { tile, angle } of stockFacets) {
-    placeFacet(tile, angle, radius, height, width, slant);
+    placeFacet(tile, angle, stockRadius, height, width, slant);
   }
 }
 
