@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="425" viewBox="0 0 480 425" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Twelve principles, three purposes</title>
+<desc id="map-desc">Five principles reduce extraneous processing. Three manage essential processing. Four foster generative processing. Original overview based on Mayer's 2009 framework.</desc>
+<defs>
+<filter id="shadow" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#253a3e" flood-opacity=".15"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".075"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+</defs>
+<text x="20" y="30" fill="#123e58" font-family="Georgia,serif" font-size="25">12 principles · 3 purposes</text>
+<g filter="url(#shadow)">
+<path d="M19 66L452 61L461 164L25 174Z" fill="#d8d0ba"/>
+<path d="M17 59L454 57L458 160L19 163Z" fill="#e8e3d5" filter="url(#grain)"/>
+<path d="M25 191L457 185L460 291L21 296Z" fill="#acbfc4"/>
+<path d="M21 182L455 183L458 285L17 286Z" fill="#dce8e9" filter="url(#grain)"/>
+<path d="M18 313L454 309L459 416L26 421Z" fill="#a9b9a5"/>
+<path d="M20 305L457 306L453 408L20 412Z" fill="#dee6d7" filter="url(#grain)"/>
+</g>
+<g font-family="Georgia,serif" font-size="59" fill="#123e58" text-anchor="middle"><text x="66" y="132">5</text><text x="66" y="255">3</text><text x="66" y="380">4</text></g>
+<g font-family="system-ui,-apple-system,sans-serif" fill="#20353b">
+<g font-size="23" font-weight="600"><text x="116" y="94">Reduce extraneous</text><text x="116" y="122">processing</text><text x="116" y="218">Manage essential</text><text x="116" y="246">processing</text><text x="116" y="342">Foster generative</text><text x="116" y="370">processing</text></g>
+<g font-size="16"><text x="116" y="148">Keep attention on the goal.</text><text x="116" y="272">Prepare and pace the lesson.</text><text x="116" y="396">Support meaningful connections.</text></g>
+</g>
+
+</svg>
