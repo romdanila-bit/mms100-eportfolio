@@ -452,7 +452,7 @@ body {
   overflow: clip;
   perspective: clamp(540px, 103vw, 1550px);
   perspective-origin: 42% 43%;
-  mask-image: linear-gradient(to right, black 0%, black 82%, transparent 100%);
+  mask-image: linear-gradient(to right, black 0%, black 76%, transparent 98%);
 }
 
 .coil-camera, .coil-ribbon {
@@ -464,7 +464,7 @@ body {
 
 .coil-camera {
   left: 39%;
-  top: 36%;
+  top: 22%;
   transform: rotateX(-24deg) rotateZ(-16deg);
 }
 
@@ -837,9 +837,9 @@ function sizeCoil() {
   if (!stage.isConnected) return;
 
   const radius = viewport.clientWidth * 0.47;
-  const height = radius * 0.79;
+  const height = radius * 0.63;
   const facetWidth = 2 * radius * Math.tan(radians / 2);
-  rise = height / 279;
+  rise = height / 304;
   const slant = Math.atan2(rise * degrees, facetWidth) * 180 / Math.PI;
   const midpoint = viewport.clientHeight * 0.47;
 
