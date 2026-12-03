@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Share feedback on Rom Danila’s multimedia portfolio.">
+  <title>Feedback | Rom Danila</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="site-name" href="index.html"><span aria-hidden="true">✳</span> Rom Danila</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="works.html">Creative Works</a>
+      <a href="feedback.html" aria-current="page">Feedback</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main id="main" class="page wrap feedback" tabindex="-1">
+  <header class="page-intro">
+    <h1>Feedback<span>.</span></h1>
+    <p class="lede">I’d love to know what caught your eye, what felt easy to explore, and where you got stuck.</p>
+  </header>
+  <section class="empty-state" aria-labelledby="published-comments">
+    <span class="empty-mark" aria-hidden="true">✳</span>
+    <div>
+      <h2 id="published-comments">Published comments</h2>
+      <p>No comments yet. Approved comments will appear here.</p>
+    </div>
+  </section>
+  <section class="feedback-panel" aria-labelledby="leave-feedback">
+    <h2 id="leave-feedback">Leave feedback</h2>
+    <p>Comments will be reviewed before they appear here. Please leave out private details.</p>
+    <p id="feedback-status">Comment submissions are closed during the preview.</p>
+    <!-- Before enabling the fields, connect a submission endpoint that keeps comments private until approved. -->
+    <form class="feedback-form" method="post" aria-describedby="feedback-status">
+      <fieldset disabled>
+        <label for="display-name">Display name</label>
+        <input id="display-name" name="display-name" autocomplete="nickname" maxlength="60" required>
+        <label for="comment">Comment</label>
+        <textarea id="comment" name="comment" rows="4" maxlength="1500" required></textarea>
+        <button type="submit">Send for review</button>
+      </fieldset>
+    </form>
+  </section>
+  </main>
+  <footer class="site-footer wrap">
+    <span>Rom Danila</span>
+    <span>MMS 100 · UP Open University</span>
+  </footer>
+</body>
+</html>
