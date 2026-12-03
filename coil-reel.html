@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Rom Danila’s ePortfolio in Multimedia Studies.">
   <title>Rom Danila | MMS 100 ePortfolio</title>
+  <link rel="preload" as="image" href="reel-rom-profile-wide.jpg">
   <style>
 :root {
   color-scheme: dark;
@@ -143,6 +144,9 @@ h1 {
   align-items: flex-start;
   padding-top: calc(var(--tail-gap) + 2.5rem);
 }
+
+.opening-portrait { inline-size: 100%; }
+.opening-portrait img { inline-size: 100%; block-size: auto; }
 
 .leader-window {
   position: relative;
@@ -801,8 +805,10 @@ body {
   <main class="sequence wrap" id="top">
     <div class="film-track" aria-hidden="true"></div>
     <section class="scene opening" aria-labelledby="name">
-      <div class="film-cell film-leader" aria-hidden="true">
-        <div class="leader-window"><span></span></div>
+      <div class="film-cell film-leader">
+        <div class="film-frame opening-portrait">
+          <img src="reel-rom-profile-wide.jpg" alt="Rom seated by a stone wall in a dark coat" width="1664" height="936" decoding="async">
+        </div>
       </div>
       <div class="scene-copy">
         <h1 id="name"><a class="wordmark" href="#top" aria-label="ROM, back to top"><span class="wordmark-initial">R</span><span class="wordmark-rest">OM</span></a></h1>
@@ -1136,19 +1142,21 @@ let stockFacets = [];
 let rise = 0;
 let active = -1;
 let winding = 0;
+let openingWinding = 0;
 let coilFrame = 0;
 let previousFrameTime = null;
 
 function targetWinding() {
   const y = window.scrollY;
-  if (y <= marks[0]) return frameAngles[0];
+  if (y <= marks[0]) return openingWinding;
   const end = marks.findIndex(mark => mark > y);
   if (end === -1) return frameAngles[frameAngles.length - 1];
 
   const start = end - 1;
   const progress = (y - marks[start]) / (marks[end] - marks[start]);
   const eased = progress * progress * (3 - 2 * progress);
-  return frameAngles[start] + (frameAngles[end] - frameAngles[start]) * eased;
+  const startAngle = start === 0 ? openingWinding : frameAngles[start];
+  return startAngle + (frameAngles[end] - startAngle) * eased;
 }
 
 function paintCoil() {
@@ -1281,8 +1289,15 @@ function sizeCoil() {
     }
   }
 
+  const aboutTitle = scenes[1].querySelector(".scene-title");
+  const aboutBounds = aboutTitle.getBoundingClientRect();
+  const headingEnters = Math.max(0, window.scrollY + aboutBounds.top - viewport.clientHeight);
+  const portraitOffset = matchMedia("(max-width: 38rem)").matches ? degrees * 0.9 : degrees * 1.5;
+  openingWinding = frameAngles[1] - portraitOffset;
+
   marks = scenes.map((scene, index) => {
-    if (!index) return 0;
+    // Hold the opening portrait until the About Me heading comes into view.
+    if (!index) return headingEnters;
     const bounds = (scene.querySelector(".scene-title") ?? scene).getBoundingClientRect();
     return window.scrollY + bounds.top + bounds.height / 2 - midpoint;
   });
