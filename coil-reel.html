@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Rom Danila’s ePortfolio in Multimedia Studies.">
-  <title>ROM · Film Coil Preview</title>
+  <title>Rom Danila | MMS 100 ePortfolio</title>
   <style>
 :root {
   color-scheme: dark;
@@ -36,6 +36,7 @@ a:hover { color: var(--accent); }
 button { font: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 :target { scroll-margin-top: 1.5rem; }
+#top { scroll-margin-top: 0; }
 h1, h2, h3, p { margin: 0; }
 img { display: block; max-width: 100%; }
 
@@ -54,7 +55,7 @@ img { display: block; max-width: 100%; }
 
 .skip:focus { transform: none; }
 
-.masthead, .footer {
+.footer {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -63,13 +64,9 @@ img { display: block; max-width: 100%; }
   padding-block: clamp(0.85rem, 3vw, 1.45rem);
 }
 
-.masthead { border-bottom: 1px solid var(--line); }
-.masthead nav, .footer-links { display: flex; flex-wrap: wrap; gap: 0.35rem clamp(0.8rem, 3vw, 2rem); }
-.masthead a { text-decoration: none; }
-.masthead nav a { color: var(--muted); font-size: 0.9rem; }
-.masthead nav a:hover { color: var(--accent); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.35rem clamp(0.8rem, 3vw, 2rem); }
 
-.site-label, .medium, .hero-note, .scroll-cue, .frame-edge, .project-kind {
+.frame-edge, .project-kind {
   font: 650 0.76rem/1.4 var(--mono);
   letter-spacing: 0.075em;
   text-transform: uppercase;
@@ -134,19 +131,7 @@ h1 {
   line-height: 0.8;
 }
 
-.hero-note { margin-top: 1.3rem; color: var(--accent); }
-.hero-intro { max-width: 39ch; margin-top: 0.9rem; color: var(--muted); font-size: clamp(1rem, 1.55vw, 1.15rem); }
-
-.scroll-cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-top: clamp(1.4rem, 4vh, 2.6rem);
-  color: var(--paper);
-  text-decoration: none;
-}
-
-.scroll-cue span { color: var(--accent); font-size: 1.3rem; }
+.hero-intro { max-width: 35ch; margin-top: 1.3rem; color: var(--muted); font-size: clamp(1rem, 1.55vw, 1.15rem); }
 
 .film-cell {
   min-width: 0;
@@ -263,23 +248,13 @@ h1 {
   letter-spacing: -0.072em;
 }
 
-.scene-copy > p:not(.medium, .hero-note) { max-width: 49ch; }
+.scene-copy > p:not(.hero-intro) { max-width: 49ch; }
 .scene-copy > p + p:not(.hero-intro) { margin-top: 0.65rem; }
-.scene-copy > p:not(.medium, .hero-note, .hero-intro, .scene-lede) { color: var(--muted); }
+.about .scene-copy > p:not(.scene-lede) { color: var(--muted); }
 
 .scene-lede { margin-top: 0.95rem; font-size: clamp(1rem, 1.7vw, 1.2rem); }
 
-.work-label {
-  margin-bottom: 1.35rem;
-  color: var(--accent);
-  font-size: clamp(1.15rem, 2.6vw, 2.15rem);
-  font-weight: 650;
-  letter-spacing: -0.04em;
-}
-
-.medium { margin-bottom: 0.48rem; color: var(--accent); }
-
-.action, .viewer-action, .close-viewer {
+.viewer-action, .close-viewer {
   display: inline-flex;
   align-items: center;
   min-height: 2.58rem;
@@ -294,8 +269,7 @@ h1 {
   cursor: pointer;
 }
 
-.action { margin-top: 1.15rem; }
-.action:hover, .viewer-action:hover, .close-viewer:hover { border-color: var(--accent); color: var(--accent); }
+.viewer-action:hover, .close-viewer:hover { border-color: var(--accent); color: var(--accent); }
 .footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
 .writing-fallback { margin-inline-start: calc(var(--rail-width) + var(--gap)); padding-block: 1.5rem; }
 
@@ -334,7 +308,6 @@ blockquote { margin: 1rem 0; padding: 1rem; border-left: 1px solid var(--accent)
   :root { --padding: 0.9rem; --rail-width: 26%; --gap: 0.85rem; }
   .scene { align-items: start; min-height: auto; }
   .opening { min-height: max(30rem, 80svh); }
-  .hero-note { font-size: 0.7rem; }
   .frame-edge { display: none; }
   .film-cell:not(.film-leader) { padding-top: clamp(1.65rem, 6vw, 4.5rem); }
   .film-cell { padding-inline: 0.78rem; }
@@ -428,11 +401,11 @@ body {
 .coil-enhanced > .film-track, .coil-enhanced .scene > .film-cell { display: none; }
 .coil-enhanced .scene-copy { grid-column: 2; }
 
-.coil-enhanced .opening { min-height: 135svh; align-items: start; }
+.coil-enhanced .opening { min-height: 112svh; align-items: start; }
 .coil-enhanced .opening .scene-copy {
   position: sticky;
   top: 0;
-  min-height: 85svh;
+  min-height: 90svh;
 }
 .coil-enhanced .about, .coil-enhanced .project { min-height: max(29rem, 88svh); }
 .coil-enhanced .scene-copy { position: relative; z-index: 1; }
@@ -465,14 +438,19 @@ body {
 .coil-camera {
   left: 39%;
   top: 22%;
-  transform: rotateX(-24deg) rotateZ(-16deg);
+  --tilt-x: -22deg;
+  --tilt-z: -13deg;
+  transform:
+    rotateX(calc(var(--tilt-x) + var(--look-x, 0deg)))
+    rotateZ(calc(var(--tilt-z) + var(--look-z, 0deg)));
+  transition: transform 220ms ease-out;
 }
 
 .coil-ribbon { will-change: transform; }
 
 .coil-facet {
   position: absolute;
-  background: #222b23;
+  background: linear-gradient(180deg, #364237, #222b23 16%, #222b23 86%, #18221b);
   --light: 0.7;
 }
 
@@ -505,16 +483,18 @@ body {
 .coil-picture::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(176deg, #d9d7a526 0, transparent 20%, transparent 69%, #11191257 100%);
+  background: linear-gradient(176deg, #eee5bd22 0, transparent 19%, transparent 76%, #101a144d 100%);
   content: "";
   pointer-events: none;
 }
 
 .coil-facet.is-current .coil-picture {
-  box-shadow: inset 0 1px #e6d3a5b3, inset 0 -1px #e6d3a5b3;
+  box-shadow: inset 0 1px #e6d3a5c2, inset 0 -1px #e6d3a594;
 }
 
-.coil-facet[data-project]:hover .coil-picture { filter: brightness(1); }
+@media (hover: hover) and (pointer: fine) {
+  .coil-facet[data-project]:hover .coil-picture { filter: brightness(1.07); }
+}
 .coil-cut { clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 82%, 14% 55%, 0 40%); }
 .coil-leader .coil-picture { background: repeating-linear-gradient(160deg,#2a4335 0 7px,#2c4739 7px 8px); }
 .coil-dark { background: linear-gradient(#30473b, #23352a); }
@@ -538,15 +518,15 @@ body {
 @media (max-width: 38rem) {
   :root { --rail-width: 40%; --gap: 0.85rem; }
   .coil-enhanced .scene { align-items: center; }
-  .coil-enhanced .opening { align-items: start; min-height: 107svh; }
-  .coil-enhanced .opening .scene-copy { min-height: 74svh; }
+  .coil-enhanced .opening { align-items: start; min-height: 96svh; }
+  .coil-enhanced .opening .scene-copy { min-height: 86svh; }
   .coil-stage { width: 62vw; }
   .coil-viewport {
     mask-image: linear-gradient(to right, black 0%, black 64%, transparent 100%);
   }
-  .coil-enhanced .about, .coil-enhanced .project { min-height: max(26rem, 68svh); }
+  .coil-enhanced .about, .coil-enhanced .project { min-height: max(20rem, 64svh); }
   .coil-enhanced .scene-title { font-size: clamp(1.6rem, 6vw, 2.25rem); }
-  .coil-camera { left: 35%; top: 33%; transform: rotateX(-23deg) rotateZ(-13deg); }
+  .coil-camera { left: 35%; top: 33%; --tilt-x: -21deg; --tilt-z: -11deg; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -607,16 +587,79 @@ body {
   gap: 0 0.65rem;
 }
   </style>
+  <style>
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.skip { z-index: 8; }
+
+.wordmark {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.wordmark:hover { color: var(--paper); }
+
+.wordmark-enhanced #name {
+  min-block-size: 1lh;
+  min-inline-size: 1px;
+}
+
+.wordmark-enhanced .wordmark {
+  position: fixed;
+  z-index: 5;
+  inset: 0 auto auto 0;
+  transform: translate3d(var(--wordmark-x), var(--wordmark-y), 0) scale(var(--wordmark-scale));
+  transform-origin: top left;
+}
+
+.wordmark-enhanced .wordmark:focus-visible { outline-offset: 0.16em; }
+.wordmark-enhanced .wordmark { text-shadow: 0 0.035em 0.2em #10171080; }
+
+.project-title {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: #ead0994d;
+  text-decoration-thickness: 0.036em;
+  text-underline-offset: 0.12em;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.project-title:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.project-subtitle {
+  margin-top: 0.96rem;
+  color: var(--muted);
+  font-size: clamp(0.98rem, 1.5vw, 1.13rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@media (max-width: 38rem) {
+  .project-subtitle { display: none; }
+  .about .scene-copy > p { font-size: 0.9rem; }
+  .hero-intro { margin-top: 1rem; font-size: 0.94rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-title { transition: none; }
+}
+  </style>
 </head>
 <body>
   <a class="skip" href="#about">Skip to About Me</a>
-  <header class="masthead wrap">
-    <a class="site-label" href="#top">MMS 100 ePortfolio</a>
-    <nav aria-label="Main navigation">
-      <a href="#about">About Me</a>
-      <a href="#works">Creative Works</a>
-    </nav>
-  </header>
+  <a class="skip" href="#works">Skip to Creative Works</a>
   <main class="sequence wrap" id="top">
     <div class="film-track" aria-hidden="true"></div>
     <section class="scene opening" aria-labelledby="name">
@@ -624,10 +667,8 @@ body {
         <div class="leader-window"><span></span></div>
       </div>
       <div class="scene-copy">
-        <h1 id="name">ROM</h1>
-        <p class="hero-note">Multimedia Studies · UP Open University</p>
-        <p class="hero-intro">Hi, I’m Rom Danila. This is where I share the things I make and what I’m learning about telling stories across media.</p>
-        <a class="scroll-cue" href="#about"><span aria-hidden="true">↓</span> Scroll to wind the reel</a>
+        <h1 id="name"><a class="wordmark" href="#top" aria-label="ROM, back to top">ROM</a></h1>
+        <p class="hero-intro">Hi, I’m Rom Danila. Welcome to my collection of all the creative outputs I made and the things I've learned from each of them.</p>
       </div>
     </section>
     <section class="scene about" id="about" aria-labelledby="about-title">
@@ -641,10 +682,12 @@ body {
         <h2 class="scene-title" id="about-title">About Me</h2>
         <p class="scene-lede">I completed my Associate in Arts at UP Open University, where I’m now pursuing a BA in Multimedia Studies.</p>
         <p>I’m drawn to video storytelling, editorial design, and interactive spaces. I want to get better at choosing and editing visuals so they feel connected and intentional.</p>
+        <p>I work as an information systems analyst. A lot of my work involves documenting processes, improving how teams find answers, and making complex tools easier to use.</p>
         <p>My goal is to lead knowledge management work and use what I learn in multimedia to make complex information easier to find and understand.</p>
       </div>
     </section>
     <section class="works" aria-labelledby="works-title">
+    <h2 class="visually-hidden" id="works-title">Creative Works</h2>
     <article class="scene project" id="works" aria-labelledby="make-it-clear-title" data-chapter="works">
       <div class="film-cell">
         <a class="film-frame project-frame frame-make-it-clear" href="https://otter-fl217q.my.canva.site/mms-102-make-it-clear-mayer-s-12-principles-of-multimedia-design" data-project="make-it-clear" aria-label="Preview the website: Make it Clear">
@@ -653,13 +696,8 @@ body {
         </a>
       </div>
       <div class="scene-copy">
-        <h2 class="work-label" id="works-title">Creative Works</h2>
-        <p class="medium">Website</p>
-        <h3 class="scene-title" id="make-it-clear-title">Make it Clear</h3>
-        <p class="scene-lede">An open educational resource on Mayer’s 12 principles of multimedia design.</p>
-        <p>Each principle pairs a short explanation with practical examples that show how it applies to everyday multimedia design.</p>
-        <p class="project-tools"><strong>Tools used</strong> Canva, Python</p>
-        <a class="action" href="https://otter-fl217q.my.canva.site/mms-102-make-it-clear-mayer-s-12-principles-of-multimedia-design" data-project="make-it-clear">Preview the website</a>
+        <h3 class="scene-title" id="make-it-clear-title"><a class="project-title" href="https://otter-fl217q.my.canva.site/mms-102-make-it-clear-mayer-s-12-principles-of-multimedia-design" data-project="make-it-clear" aria-haspopup="dialog">Make it Clear</a></h3>
+        <p class="project-subtitle">Mayer’s 12 principles, with examples from everyday design</p>
       </div>
     </article>
     <article class="scene project" id="museum" aria-labelledby="museum-title" data-chapter="works">
@@ -670,12 +708,8 @@ body {
         </a>
       </div>
       <div class="scene-copy">
-        <p class="medium">Interactive gallery</p>
-        <h3 class="scene-title" id="museum-title">Navigating Ethics in the Digital World</h3>
-        <p class="scene-lede">A virtual museum that explores ethical questions in IT through discussions and case studies.</p>
-        <p>Visitors move through themed rooms and use displays, panels, videos, quizzes, and polls to explore how these issues affect multimedia practitioners.</p>
-        <p class="project-tools"><strong>Tools used</strong> FrameVR, Blender, ChatGPT</p>
-        <a class="action" href="https://framevr.io/mms-101-tma-2" data-project="museum">Preview the gallery</a>
+        <h3 class="scene-title" id="museum-title"><a class="project-title" href="https://framevr.io/mms-101-tma-2" data-project="museum" aria-haspopup="dialog">Navigating Ethics in the Digital World</a></h3>
+        <p class="project-subtitle">A virtual museum about the ethics of IT</p>
       </div>
     </article>
     <article class="scene project" id="four-waves" aria-labelledby="four-waves-title" data-chapter="works">
@@ -686,12 +720,8 @@ body {
         </a>
       </div>
       <div class="scene-copy">
-        <p class="medium">Video</p>
-        <h3 class="scene-title" id="four-waves-title">Four Waves of Feminism</h3>
-        <p class="scene-lede">This video traces the four waves of feminism and how Philippine media portrayed them across different periods.</p>
-        <p>It looks at how the feminist movement used media to reach wider audiences and draw attention to women’s experiences and challenges.</p>
-        <p class="project-tools"><strong>Tools used</strong> Canva, Zoom</p>
-        <a class="action" href="https://youtu.be/quPdZDWmPRs" data-project="four-waves">Watch the video</a>
+        <h3 class="scene-title" id="four-waves-title"><a class="project-title" href="https://youtu.be/quPdZDWmPRs" data-project="four-waves" aria-haspopup="dialog">Four Waves of Feminism</a></h3>
+        <p class="project-subtitle">The feminist movement through Philippine media</p>
       </div>
     </article>
     <article class="scene project" id="para-po" aria-labelledby="para-po-title" data-chapter="works">
@@ -702,11 +732,8 @@ body {
         </a>
       </div>
       <div class="scene-copy">
-        <p class="medium">Visual design</p>
-        <h3 class="scene-title" id="para-po-title">Para Po!</h3>
-        <p class="scene-lede">A visual study of jeepney signs, from hand-painted letters to typefaces inspired by the streets.</p>
-        <p>The project looks at how the lettering commuters see every day carries the voice and humor of the people who make it.</p>
-        <a class="action" href="reel-para-po.png" data-project="para-po">View image</a>
+        <h3 class="scene-title" id="para-po-title"><a class="project-title" href="reel-para-po.png" data-project="para-po" aria-haspopup="dialog">Para Po!</a></h3>
+        <p class="project-subtitle">A closer look at the lettering on Philippine jeepneys</p>
       </div>
     </article>
     <article class="scene project" id="rom-in-layers" aria-labelledby="rom-in-layers-title" data-chapter="works">
@@ -717,11 +744,8 @@ body {
         </a>
       </div>
       <div class="scene-copy">
-        <p class="medium">Interactive website</p>
-        <h3 class="scene-title" id="rom-in-layers-title">Rom, in Layers</h3>
-        <p class="scene-lede">An interactive self-introduction I made for MMS 102.</p>
-        <p>Visitors dig through four things about me, three ideas I associate with theory, and two things I hope to learn.</p>
-        <a class="action" href="https://rom-in-layers-mms102.prdldanila.chatgpt.site/experience" data-project="rom-in-layers">Preview the website</a>
+        <h3 class="scene-title" id="rom-in-layers-title"><a class="project-title" href="https://rom-in-layers-mms102.prdldanila.chatgpt.site/experience" data-project="rom-in-layers" aria-haspopup="dialog">Rom, in Layers</a></h3>
+        <p class="project-subtitle">An interactive self-portrait told through four things, three ideas, and two goals</p>
       </div>
     </article>
     <article class="scene project" id="zine" aria-labelledby="zine-title" data-chapter="works">
@@ -732,11 +756,8 @@ body {
         </a>
       </div>
       <div class="scene-copy">
-        <p class="medium">PDF · Editorial design</p>
-        <h3 class="scene-title" id="zine-title">Cut, Paste, Repeat</h3>
-        <p class="scene-lede">A scrapbook-inspired design that plays with the look of cut paper and layered type.</p>
-        <p>The PDF shows how the pieces sit together on the page, including the details the film frame crops out.</p>
-        <a class="action" href="reel-cut-paste-repeat.pdf" data-project="zine">Open the PDF</a>
+        <h3 class="scene-title" id="zine-title"><a class="project-title" href="reel-cut-paste-repeat.pdf" data-project="zine" aria-haspopup="dialog">Cut, Paste, Repeat</a></h3>
+        <p class="project-subtitle">An editorial experiment in cut paper and layered type</p>
       </div>
     </article>
     <article class="scene project" id="visual-narrative" aria-labelledby="visual-narrative-title" data-chapter="works">
@@ -747,11 +768,8 @@ body {
         </a>
       </div>
       <div class="scene-copy">
-        <p class="medium">Visual narrative · Video</p>
-        <h3 class="scene-title" id="visual-narrative-title">Essence of Basic Child Rights</h3>
-        <p class="scene-lede">A visual narrative about the rights every child should have.</p>
-        <p class="project-tools"><strong>Tools used</strong> Canva</p>
-        <a class="action" href="https://drive.google.com/file/d/1-t3La88hXzD5vRU-6OkdX-BjnGTjf0Y3/view" data-project="visual-narrative">Watch the visual narrative</a>
+        <h3 class="scene-title" id="visual-narrative-title"><a class="project-title" href="https://drive.google.com/file/d/1-t3La88hXzD5vRU-6OkdX-BjnGTjf0Y3/view" data-project="visual-narrative" aria-haspopup="dialog">Essence of Basic Child Rights</a></h3>
+        <p class="project-subtitle">A short video on the rights every child should have</p>
       </div>
     </article>
     <article class="scene project" id="nasabi-rin" aria-labelledby="nasabi-rin-title" data-chapter="works">
@@ -762,10 +780,8 @@ body {
         </a>
       </div>
       <div class="scene-copy">
-        <p class="medium">Short film</p>
-        <h3 class="scene-title" id="nasabi-rin-title">Nasabi Rin</h3>
-        <p class="scene-lede">A short film we made as a group, with a teaser and development materials from preproduction.</p>
-        <a class="action" href="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/view" data-project="nasabi-rin">Explore the short film</a>
+        <h3 class="scene-title" id="nasabi-rin-title"><a class="project-title" href="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/view" data-project="nasabi-rin" aria-haspopup="dialog">Nasabi Rin</a></h3>
+        <p class="project-subtitle">A short film I wrote and directed with my team</p>
       </div>
     </article>
     <article class="scene project" id="pride-4-sale" aria-labelledby="pride-4-sale-title" data-chapter="works">
@@ -776,10 +792,8 @@ body {
         </a>
       </div>
       <div class="scene-copy">
-        <p class="medium">Digital zine</p>
-        <h3 class="scene-title" id="pride-4-sale-title">PRIDE 4 SALE</h3>
-        <p class="scene-lede">A satirical zine about rainbow capitalism in the Philippines.</p>
-        <a class="action" href="https://online.fliphtml5.com/lrtyy/PRIDE-4-SALE-ZINE/index.html#p=4" data-project="pride-4-sale">Read the zine</a>
+        <h3 class="scene-title" id="pride-4-sale-title"><a class="project-title" href="https://online.fliphtml5.com/lrtyy/PRIDE-4-SALE-ZINE/index.html#p=4" data-project="pride-4-sale" aria-haspopup="dialog">PRIDE 4 SALE</a></h3>
+        <p class="project-subtitle">A satire of rainbow capitalism in the Philippines</p>
       </div>
     </article>
     <article class="scene project" id="interior-design" aria-labelledby="interior-design-title" data-chapter="works">
@@ -790,11 +804,8 @@ body {
         </a>
       </div>
       <div class="scene-copy">
-        <p class="medium">3D interior design</p>
-        <h3 class="scene-title" id="interior-design-title">Bedroom &amp; Workspace</h3>
-        <p class="scene-lede">A 3D interior I designed with deep green walls, warm wood finishes, and a slatted divider between the bed and desk.</p>
-        <p class="project-tools"><strong>Tools used</strong> Planner 5D</p>
-        <a class="action" href="https://planner5d.onelink.me/stDT/tef6qqza" data-project="interior-design">Explore the 3D model</a>
+        <h3 class="scene-title" id="interior-design-title"><a class="project-title" href="https://planner5d.onelink.me/stDT/tef6qqza" data-project="interior-design" aria-haspopup="dialog">Bedroom &amp; Workspace</a></h3>
+        <p class="project-subtitle">A bedroom and workspace divided by wood slats</p>
       </div>
     </article>
     </section>
@@ -833,7 +844,7 @@ body {
   <template id="project-zine">
     <p class="project-kind">PDF · Zine</p>
     <h2 id="title-zine">Cut, Paste, Repeat</h2>
-    <p class="viewer-summary">A scrapbook-inspired design that plays with cut paper and layered type. Open the PDF to see how the pieces sit together on the page.</p>
+    <p class="viewer-summary">A scrapbook-inspired design that plays with cut paper and layered type. The full PDF shows how the pieces sit together, including the details cropped out of the reel frame.</p>
     <object class="viewer-pdf" data="reel-cut-paste-repeat.pdf" type="application/pdf" aria-label="Cut, Paste, Repeat PDF">The inline PDF preview is unavailable in this browser.</object>
     <a class="viewer-action" href="reel-cut-paste-repeat.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a>
   </template>
@@ -869,7 +880,7 @@ body {
   <template id="project-nasabi-rin">
     <p class="project-kind">Short film</p>
     <h2 id="title-nasabi-rin">Nasabi Rin</h2>
-    <p class="viewer-summary">A group short film directed and written by Paul Romuel Danila. Google Drive may ask viewers to sign in to access the film.</p>
+    <p class="viewer-summary">I wrote and directed this short film with my team. The pitch deck and mood board show how we developed it before filming. Google Drive may ask viewers to sign in to watch the film.</p>
     <div class="viewer-links player-options" role="group" aria-label="Choose a video">
       <button type="button" class="viewer-action" data-player-src="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/preview" aria-pressed="true" aria-controls="nasabi-rin-player">Full film</button>
       <button type="button" class="viewer-action" data-player-src="https://drive.google.com/file/d/1wCdIPfZ6HCVyBUmPfaF9_oI7plvSBavY/preview" aria-pressed="false" aria-controls="nasabi-rin-player">Teaser</button>
@@ -896,9 +907,10 @@ body {
     </div>
   </template>
   <template id="project-interior-design">
-    <p class="project-kind">3D interior design · Planner 5D</p>
+    <p class="project-kind">3D interior design</p>
     <h2 id="title-interior-design">Bedroom &amp; Workspace</h2>
-    <p class="viewer-summary">A 3D interior with deep green walls, warm wood finishes, and a slatted divider between the bed and desk. Explore it from different angles in Planner 5D.</p>
+    <p class="viewer-summary">A 3D interior with deep green walls, warm wood finishes, and a slatted divider between the bed and desk. You can explore it from different angles in the 3D viewer.</p>
+    <p class="project-tools"><strong>Tools used</strong> Planner 5D</p>
     <iframe class="viewer-embed" src="https://planner5d.com/editor?s=&amp;source=editor_share&amp;source_platform=project_from_web&amp;source_entity=project&amp;source_entity_id=4dcae24822dde8a7494b075dd57d6851&amp;granted_role=viewer&amp;invitation_method=copy&amp;invitation_resolved=1&amp;viewMode=3d&amp;key=4dcae24822dde8a7494b075dd57d6851" title="Interactive Planner 5D interior" allow="fullscreen" allowfullscreen></iframe>
     <a class="viewer-action" href="https://planner5d.onelink.me/stDT/tef6qqza" target="_blank" rel="noopener">Open in Planner 5D</a>
   </template>
@@ -969,39 +981,71 @@ const facets = scenes.flatMap((scene, frame) => {
     }
     tile.append(picture);
     ribbon.append(tile);
-    return { tile, frame, angle, picture, aspect, fit, segment, facetsPerFrame };
+    return { tile, frame, angle, picture, aspect, fit, segment, facetsPerFrame, exposure: -1 };
   });
 });
 
 let marks = [];
 let rise = 0;
 let active = -1;
-let pending = false;
+let winding = 0;
+let coilFrame = 0;
+let previousFrameTime = null;
 
-function drawCoil() {
-  pending = false;
-  if (!stage.isConnected || marks.length < 2) return;
-
+function targetWinding() {
   const y = window.scrollY;
-  const following = marks.findIndex(mark => mark > y);
-  const end = following < 0 ? marks.length - 1 : following;
-  const start = Math.max(0, end - 1);
-  const progress = Math.min(1, Math.max(0, (y - marks[start]) / (marks[end] - marks[start])));
-  const scene = progress < 0.5 ? start : end;
-  const winding = frameAngles[start] + (frameAngles[end] - frameAngles[start]) * progress;
+  if (y <= marks[0]) return frameAngles[0];
+  const end = marks.findIndex(mark => mark > y);
+  if (end === -1) return frameAngles[frameAngles.length - 1];
+
+  const start = end - 1;
+  const progress = (y - marks[start]) / (marks[end] - marks[start]);
+  return frameAngles[start] + (frameAngles[end] - frameAngles[start]) * progress;
+}
+
+function paintCoil() {
   const rotation = -24 - winding;
+  const scene = frameAngles.findIndex((angle, index) => (
+    index === frameAngles.length - 1 || winding < (angle + frameAngles[index + 1]) / 2
+  ));
   ribbon.style.transform = `translate3d(0,${-winding * rise}px,0) rotateY(${rotation}deg)`;
 
-  for (const { tile, frame, angle } of facets) {
-    const facing = Math.cos((angle + rotation) * Math.PI / 180);
-    const light = facing < 0 ? 0.45 : 0.69 + 0.31 * facing;
-    tile.style.setProperty("--light", light.toFixed(3));
-    if (active !== scene) tile.classList.toggle("is-current", scene === frame);
+  for (const facet of facets) {
+    const facing = Math.cos((facet.angle + rotation) * Math.PI / 180);
+    const focus = facet.frame === scene ? 1 : 0.91;
+    const exposure = Math.round((0.46 + 0.54 * (facing + 1) / 2) * focus * 48);
+    if (facet.exposure !== exposure) {
+      facet.tile.style.setProperty("--light", (exposure / 48).toFixed(3));
+      facet.exposure = exposure;
+    }
+    if (active !== scene) facet.tile.classList.toggle("is-current", scene === facet.frame);
   }
   if (active !== scene) {
     ribbon.dataset.frame = String(scene);
     active = scene;
   }
+}
+
+function drawCoil(time) {
+  coilFrame = 0;
+  if (!stage.isConnected || marks.length < 2) return;
+
+  const target = targetWinding();
+  const distance = target - winding;
+  if (distance === 0) {
+    previousFrameTime = null;
+    return;
+  }
+  if (Math.abs(distance) < 0.08 || Math.abs(distance) > 250) {
+    winding = target;
+    previousFrameTime = null;
+  } else {
+    const elapsed = previousFrameTime === null ? 1000 / 60 : Math.min(64, time - previousFrameTime);
+    winding += distance * (1 - Math.exp(-elapsed / 64));
+    previousFrameTime = time;
+    coilFrame = requestAnimationFrame(drawCoil);
+  }
+  paintCoil();
 }
 
 function sizeCoil() {
@@ -1010,7 +1054,8 @@ function sizeCoil() {
   const radius = viewport.clientWidth * 0.47;
   const height = radius * 0.63;
   const facetWidth = 2 * radius * Math.tan(radians / 2);
-  rise = height / 304;
+  const layerGap = Math.min(12, height * 0.028);
+  rise = (height + layerGap) / 304;
   const slant = Math.atan2(rise * degrees, facetWidth) * 180 / Math.PI;
   const midpoint = viewport.clientHeight * 0.47;
 
@@ -1035,13 +1080,20 @@ function sizeCoil() {
     const bounds = scene.getBoundingClientRect();
     return window.scrollY + bounds.top + bounds.height / 2 - midpoint;
   });
-  drawCoil();
+  cancelAnimationFrame(coilFrame);
+  coilFrame = 0;
+  previousFrameTime = null;
+  winding = targetWinding();
+  paintCoil();
 }
 
 function configureCoil() {
   if (reducedMotion.matches || !CSS.supports("transform-style", "preserve-3d")) {
     stage.remove();
     sequence.classList.remove("coil-enhanced");
+    cancelAnimationFrame(coilFrame);
+    coilFrame = 0;
+    previousFrameTime = null;
     return;
   }
   sequence.prepend(stage);
@@ -1049,10 +1101,21 @@ function configureCoil() {
   sizeCoil();
 }
 
+viewport.addEventListener("pointermove", event => {
+  if (event.pointerType !== "mouse") return;
+  const bounds = viewport.getBoundingClientRect();
+  const lookX = 0.5 - (event.clientY - bounds.top) / bounds.height;
+  const lookZ = (event.clientX - bounds.left) / bounds.width - 0.5;
+  camera.style.setProperty("--look-x", `${(lookX * 1.6).toFixed(2)}deg`);
+  camera.style.setProperty("--look-z", `${(lookZ * 2).toFixed(2)}deg`);
+}, { passive: true });
+viewport.addEventListener("pointerleave", () => {
+  camera.style.removeProperty("--look-x");
+  camera.style.removeProperty("--look-z");
+});
+
 window.addEventListener("scroll", () => {
-  if (!stage.isConnected || pending) return;
-  pending = true;
-  requestAnimationFrame(drawCoil);
+  if (stage.isConnected && !coilFrame) coilFrame = requestAnimationFrame(drawCoil);
 }, { passive: true });
 window.addEventListener("resize", sizeCoil);
 window.addEventListener("pageshow", sizeCoil);
@@ -1082,7 +1145,7 @@ if (typeof dialog.showModal === "function") {
   stage.addEventListener("click", (event) => {
     const tile = event.target.closest(".coil-facet[data-project]");
     if (!tile) return;
-    const opener = scenes[Number(ribbon.dataset.frame)]?.querySelector(".action");
+    const opener = document.querySelector(`.project-title[data-project="${CSS.escape(tile.dataset.project)}"]`);
     openProject(tile, opener);
   });
 
@@ -1108,6 +1171,39 @@ if (typeof dialog.showModal === "function") {
     lastTrigger?.focus({ preventScroll: true });
   });
 }
+  </script>
+  <script>
+const heading = document.getElementById("name");
+const wordmark = heading.querySelector(".wordmark");
+const wordmarkMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let wordmarkFrame;
+
+function positionWordmark() {
+  wordmarkFrame = undefined;
+  const travel = Math.max(110, Math.min(320, innerHeight * 0.43));
+  const fraction = Math.min(1, Math.max(0, scrollY / travel));
+  const progress = wordmarkMotion.matches ? Number(fraction > 0.12) : 1 - (1 - fraction) ** 2;
+  const dockX = Math.max(16, (innerWidth - 1520) / 2, Math.min(80, innerWidth * 0.05));
+  const dockY = innerWidth <= 608 ? 18 : 23;
+  const dockScale = 28 / parseFloat(getComputedStyle(heading).fontSize);
+  const origin = heading.getBoundingClientRect();
+  const x = origin.left + (dockX - origin.left) * progress;
+  const y = origin.top + (dockY - origin.top) * progress;
+  wordmark.style.setProperty("--wordmark-x", `${x}px`);
+  wordmark.style.setProperty("--wordmark-y", `${y}px`);
+  wordmark.style.setProperty("--wordmark-scale", String(1 + (dockScale - 1) * progress));
+}
+
+function queueWordmark() {
+  if (wordmarkFrame === undefined) wordmarkFrame = requestAnimationFrame(positionWordmark);
+}
+
+document.documentElement.classList.add("wordmark-enhanced");
+positionWordmark();
+addEventListener("scroll", queueWordmark, { passive: true });
+addEventListener("resize", queueWordmark);
+addEventListener("pageshow", queueWordmark);
+wordmarkMotion.addEventListener("change", queueWordmark);
   </script>
 </body>
 </html>
