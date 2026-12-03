@@ -3,57 +3,237 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rom Danila’s multimedia portfolio at UP Open University.">
-  <title>Rom Danila | MMS 100 ePortfolio</title>
-  <link rel="stylesheet" href="site.css">
-  <script src="mixer.js" defer></script>
+  <meta name="description" content="Explore Rom Danila’s MMS 100 ePortfolio at UP Open University.">
+  <title>Rom Danila · MMS 100 ePortfolio</title>
+  <link rel="stylesheet" href="bookshelf.css">
+  <script src="bookshelf.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="site-name" href="index.html"><span aria-hidden="true">✳</span> Rom Danila</a>
-    <nav aria-label="Main navigation">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="about.html">About Me</a>
-      <a href="works.html">Creative Works</a>
-      <a href="feedback.html">Feedback</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
-  <main id="main" class="page wrap home" tabindex="-1">
-  <div class="home-grid">
-    <section class="home-intro" aria-labelledby="welcome">
-      <p class="eyebrow"><span class="status-dot"></span> MMS 100 ePortfolio</p>
-      <h1 id="welcome">Hi, I’m<br><span>Rom.</span></h1>
-      <p class="lede">I’m a Multimedia Studies student at UP Open University. This is where I’ll share my earlier creative work and make sense of what I’m learning about telling stories across media.</p>
-      <a class="button-link" href="works.html">Explore Creative Works <span aria-hidden="true">↗</span></a>
-    </section>
-    <section class="mixer" aria-labelledby="mixer-title">
-      <div class="mixer-heading">
-        <h2 id="mixer-title">Multimedia mixer</h2>
-        <span aria-hidden="true">✳</span>
-      </div>
-      <div class="stage" data-mode="visuals" aria-hidden="true">
-        <div class="stage-grid"></div>
-        <div class="wire wire-one"></div>
-        <div class="wire wire-two"></div>
-        <div class="shape shape-back"></div>
-        <div class="shape shape-front"></div>
-        <span class="stage-mark mark-one">✦</span>
-        <span class="stage-mark mark-two">+</span>
-      </div>
-      <div class="mixer-controls" role="group" aria-label="Choose a multimedia mode" hidden>
-        <button type="button" data-select="visuals" aria-pressed="true">Visuals</button>
-        <button type="button" data-select="motion" aria-pressed="false">Motion</button>
-        <button type="button" data-select="interaction" aria-pressed="false">Interaction</button>
-      </div>
-      <p id="mixer-note" aria-live="polite">Color, shape, and composition change what you notice first.</p>
-    </section>
-  </div>
+  <main class="room">
+    <header class="welcome">
+      <p class="course">MMS 100 ePortfolio</p>
+      <h1>Welcome to<br class="wide-line"> my <em>bookshelf.</em></h1>
+      <p>I’m <strong>Rom Danila</strong>, a BA Multimedia Studies student at UP Open University and an information systems analyst.</p>
+      <p>I made this ePortfolio to share my work and reflect on how I’m learning to tell stories across media.</p>
+      <p class="shelf-instruction">Choose a book to open it.</p>
+    </header>
+
+    <div class="bookcase" aria-label="Portfolio bookshelf">
+      <section class="shelf shelf-about" aria-labelledby="about-shelf-label">
+        <div class="shelf-bay">
+          <div class="book-row about-books">
+            <a class="book sage" style="--book-height:92%;--book-width:1.08" href="about.html" data-book="studies" aria-label="Academic Background" aria-haspopup="dialog">
+              <span class="book-title">Academic</span>
+            </a>
+            <a class="book terracotta" style="--book-height:81%;--book-width:1.06" href="about.html" data-book="work" aria-label="Professional Background" aria-haspopup="dialog">
+              <span class="book-title">Professional</span>
+            </a>
+            <a class="book wheat" style="--book-height:86%;--book-width:0.83" href="about.html" data-book="interests" aria-label="Interests &amp; Hobbies" aria-haspopup="dialog">
+              <span class="book-title">Interests</span>
+            </a>
+            <a class="book blue" style="--book-height:97%;--book-width:1.07" href="about.html" data-book="journey" aria-label="My MMS 100 Journey" aria-haspopup="dialog">
+              <span class="book-title">MMS 100</span>
+            </a>
+            <a class="book mauve" style="--book-height:78%;--book-width:0.85" href="about.html" data-book="goals" aria-label="Career Goals" aria-haspopup="dialog">
+              <span class="book-title">Career Goals</span>
+            </a>
+          </div>
+          <div class="shelf-vase" aria-hidden="true">
+            <i class="sprig sprig-left"></i>
+            <i class="sprig sprig-tall"></i>
+            <i class="sprig sprig-right"></i>
+            <span class="ceramic"></span>
+          </div>
+        </div>
+        <div class="shelf-plank"><h2 id="about-shelf-label">About Me</h2></div>
+      </section>
+
+      <section class="shelf shelf-works" aria-labelledby="works-shelf-label">
+        <div class="shelf-bay">
+          <div class="book-row work-books">
+            <a class="book cream" style="--book-height:86%;--book-width:0.94" href="https://otter-fl217q.my.canva.site/mms-102-make-it-clear-mayer-s-12-principles-of-multimedia-design" data-book="make-it-clear" aria-label="Make it Clear" aria-haspopup="dialog">
+              <span class="book-title">Make it Clear</span>
+            </a>
+            <a class="book forest" style="--book-height:97%;--book-width:1.12" href="https://framevr.io/mms-101-tma-2" data-book="museum" aria-label="Navigating Ethics in the Digital World" aria-haspopup="dialog">
+              <span class="book-title">Navigating Ethics</span>
+            </a>
+            <a class="book clay" style="--book-height:88%;--book-width:0.98" href="https://youtu.be/quPdZDWmPRs" data-book="four-waves" aria-label="Four Waves of Feminism" aria-haspopup="dialog">
+              <span class="book-title">Four Waves</span>
+            </a>
+            <a class="book saffron" style="--book-height:77%;--book-width:0.83" href="reel-para-po.png" data-book="para-po" aria-label="Para Po!" aria-haspopup="dialog">
+              <span class="book-title">Para Po!</span>
+            </a>
+            <a class="book blue" style="--book-height:96%;--book-width:1.02" href="https://rom-in-layers-mms102.prdldanila.chatgpt.site/experience" data-book="rom-in-layers" aria-label="Rom, in Layers" aria-haspopup="dialog">
+              <span class="book-title">Rom, in Layers</span>
+            </a>
+            <a class="book linen" style="--book-height:84%;--book-width:0.9" href="reel-cut-paste-repeat.pdf" data-book="zine" aria-label="Cut, Paste, Repeat" aria-haspopup="dialog">
+              <span class="book-title">Cut, Paste, Repeat</span>
+            </a>
+            <a class="book olive" style="--book-height:91%;--book-width:1.03" href="https://drive.google.com/file/d/1-t3La88hXzD5vRU-6OkdX-BjnGTjf0Y3/view" data-book="visual-narrative" aria-label="Essence of Basic Child Rights" aria-haspopup="dialog">
+              <span class="book-title">Child Rights</span>
+            </a>
+            <a class="book plum" style="--book-height:87%;--book-width:0.96" href="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/view" data-book="nasabi-rin" aria-label="Nasabi Rin" aria-haspopup="dialog">
+              <span class="book-title">Nasabi Rin</span>
+            </a>
+            <a class="book rose" style="--book-height:85%;--book-width:1.01" href="https://online.fliphtml5.com/lrtyy/PRIDE-4-SALE-ZINE/index.html#p=4" data-book="pride-4-sale" aria-label="PRIDE 4 SALE" aria-haspopup="dialog">
+              <span class="book-title">Pride 4 Sale</span>
+            </a>
+            <a class="book ash" style="--book-height:94%;--book-width:1.16" href="https://planner5d.onelink.me/stDT/tef6qqza" data-book="interior-design" aria-label="Bedroom &amp; Workspace" aria-haspopup="dialog">
+              <span class="book-title">Bedroom &amp; Workspace</span>
+            </a>
+          </div>
+        </div>
+        <div class="shelf-plank"><h2 id="works-shelf-label">Creative Works</h2></div>
+      </section>
+
+      <section class="shelf shelf-feedback" aria-labelledby="feedback-shelf-label">
+        <div class="shelf-bay">
+          <div class="pressed-print" aria-hidden="true"><i></i></div>
+          <a class="book moss guest-book" style="--book-height:74%;--book-width:1" href="mailto:pddanila@up.edu.ph?subject=MMS%20100%20ePortfolio%20feedback" data-book="feedback" aria-label="Leave feedback" aria-haspopup="dialog">
+              <span class="book-title">Leave a note</span>
+            </a>
+          <div class="shelf-cup" aria-hidden="true"></div>
+        </div>
+        <div class="shelf-plank"><h2 id="feedback-shelf-label">Feedback</h2></div>
+      </section>
+    </div>
   </main>
-  <footer class="site-footer wrap">
-    <span>Rom Danila</span>
-    <span>MMS 100 · UP Open University</span>
-  </footer>
+
+  <dialog class="reader" aria-label="Open book">
+    <button class="close-reader" type="button" aria-label="Close book" autofocus><span aria-hidden="true">×</span> Close</button>
+    <div class="reader-content"></div>
+  </dialog>
+
+    <template id="chapter-studies">
+      <p class="project-kind">About me</p>
+      <h2 id="read-studies">Academic Background</h2>
+      <p>I completed my Associate in Arts at UP Open University, where I’m now pursuing a BA in Multimedia Studies. I’m exploring video storytelling, editorial design, and interactive environments.</p>
+      <p>I’m especially interested in how the way we present an idea affects what people notice and understand.</p>
+    </template>
+    <template id="chapter-work">
+      <p class="project-kind">About me</p>
+      <h2 id="read-work">Professional Background</h2>
+      <p>I work as an information systems analyst in the technology industry. My work includes documenting processes, organizing knowledge, and improving the systems teams use every day.</p>
+      <p>It’s taught me to ask where people get stuck and to make the answer easier to find. I bring that habit into my multimedia work, especially when I’m designing something people will navigate on their own.</p>
+    </template>
+    <template id="chapter-interests">
+      <p class="project-kind">About me</p>
+      <h2 id="read-interests">Interests &amp; Hobbies</h2>
+      <p>I like making videos, experimenting with typography, and designing spaces people can explore. I’m drawn to everyday details, like the lettering on jeepney signs or the way a room’s colors and lighting change how it feels.</p>
+      <p>I also enjoy traveling, meeting people, and learning about local art and traditions.</p>
+    </template>
+    <template id="chapter-journey">
+      <p class="project-kind">About me</p>
+      <h2 id="read-journey">My MMS 100 Journey</h2>
+      <p>In MMS 100, I started by asking what makes something multimedia. A photo can capture a moment, and sound, words, and sequence can change how someone experiences it.</p>
+      <p>Making my self-introduction vlog let me try that idea with clips from my life, including a dinner with my team and moments from traveling. Building this portfolio gave me more practice in choosing what to show, sequencing media, and giving visitors a way to explore at their own pace.</p>
+    </template>
+    <template id="chapter-goals">
+      <p class="project-kind">About me</p>
+      <h2 id="read-goals">Career Goals</h2>
+      <p>I want to grow into knowledge management leadership and help teams make information easier to find, use, and maintain. I’m also working on my video storytelling skills, especially choosing and editing visuals so they feel connected and intentional.</p>
+      <p>I’d like to bring those interests together in training materials and interactive resources that make complex ideas easier to understand.</p>
+    </template>
+    <template id="chapter-feedback">
+      <p class="project-kind">Feedback</p>
+      <h2 id="read-feedback">Leave a note</h2>
+      <p>I’d love to know what caught your eye, what felt easy to explore, and where you got stuck.</p>
+      <a class="viewer-action" href="mailto:pddanila@up.edu.ph?subject=MMS%20100%20ePortfolio%20feedback">Email feedback</a>
+    </template>
+  <template id="chapter-make-it-clear">
+    <p class="project-kind">Website</p>
+    <h2 id="title-make-it-clear">Make it Clear</h2>
+    <p class="viewer-summary">An open educational resource on Mayer’s 12 principles of multimedia design. Each principle pairs a short explanation with practical examples that show how it applies to everyday multimedia design.</p>
+    <p class="project-tools"><strong>Tools used</strong> Canva, Python</p>
+    <iframe class="viewer-embed" src="make-it-clear-preview.html" title="Make it Clear interactive learning guide" allow="fullscreen" allowfullscreen></iframe>
+    <a class="viewer-action" href="https://otter-fl217q.my.canva.site/mms-102-make-it-clear-mayer-s-12-principles-of-multimedia-design" target="_blank" rel="noopener">Visit Make it Clear</a>
+  </template>
+  <template id="chapter-museum">
+    <p class="project-kind">Interactive gallery</p>
+    <h2 id="title-museum">Navigating Ethics in the Digital World</h2>
+    <p class="viewer-summary">A virtual museum that explores ethical questions in IT through discussions and case studies. Visitors move through themed rooms and use displays, panels, videos, quizzes, and polls to explore how these issues affect multimedia practitioners.</p>
+    <p class="project-tools"><strong>Tools used</strong> FrameVR, Blender, ChatGPT</p>
+    <iframe class="viewer-embed" src="https://framevr.io/mms-101-tma-2" title="Navigating Ethics in the Digital World FrameVR gallery" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+    <a class="viewer-action" href="https://framevr.io/mms-101-tma-2" target="_blank" rel="noopener">Open the FrameVR gallery in a new tab</a>
+  </template>
+  <template id="chapter-para-po">
+    <p class="project-kind">Image</p>
+    <h2 id="title-para-po">Para Po!</h2>
+    <p class="viewer-summary">A visual study of jeepney signs, from hand-painted letters to street-inspired typefaces. The lettering carries the voice and humor of the people who make it.</p>
+    <img class="viewer-image" src="reel-para-po.png" alt="Para Po! jeepney-themed composition">
+    <a class="viewer-action" href="reel-para-po.png" target="_blank" rel="noopener">Open full image</a>
+  </template>
+  <template id="chapter-zine">
+    <p class="project-kind">PDF · Zine</p>
+    <h2 id="title-zine">Cut, Paste, Repeat</h2>
+    <p class="viewer-summary">A scrapbook-inspired design that plays with cut paper and layered type. Open the PDF to see how the pieces sit together on the page.</p>
+    <object class="viewer-pdf" data="reel-cut-paste-repeat.pdf" type="application/pdf" aria-label="Cut, Paste, Repeat PDF">The inline PDF preview is unavailable in this browser.</object>
+    <a class="viewer-action" href="reel-cut-paste-repeat.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a>
+  </template>
+  <template id="chapter-four-waves">
+    <p class="project-kind">Video</p>
+    <h2 id="title-four-waves">Four Waves of Feminism</h2>
+    <p class="viewer-summary">This video traces the four waves of feminism and how Philippine media portrayed them across different periods. It looks at how the feminist movement used media to reach wider audiences and draw attention to women’s experiences and challenges.</p>
+    <p class="project-tools"><strong>Tools used</strong> Canva, Zoom</p>
+    <iframe class="viewer-video" src="https://www.youtube-nocookie.com/embed/quPdZDWmPRs" title="Four Waves of Feminism" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <div class="viewer-links">
+      <a class="viewer-action" href="https://youtu.be/quPdZDWmPRs" target="_blank" rel="noopener">Open on YouTube</a>
+    </div>
+  </template>
+  <template id="chapter-rom-in-layers">
+    <p class="project-kind">Interactive website</p>
+    <h2 id="title-rom-in-layers">Rom, in Layers</h2>
+    <p class="viewer-summary">An interactive self-introduction I made for MMS 102. Visitors dig through four things about me, three ideas I associate with theory, and two things I hope to learn.</p>
+    <iframe class="viewer-embed" src="https://rom-in-layers-mms102.prdldanila.chatgpt.site/experience" title="Rom, in Layers interactive website" allow="fullscreen" allowfullscreen></iframe>
+    <div class="viewer-links">
+      <a class="viewer-action" href="https://rom-in-layers-mms102.prdldanila.chatgpt.site/experience" target="_blank" rel="noopener">Explore Rom, in Layers</a>
+    </div>
+  </template>
+  <template id="chapter-visual-narrative">
+    <p class="project-kind">Visual narrative · Video</p>
+    <h2 id="title-visual-narrative">Essence of Basic Child Rights</h2>
+    <p class="viewer-summary">A visual narrative about the rights every child should have.</p>
+    <p class="project-tools"><strong>Tools used</strong> Canva</p>
+    <iframe class="viewer-video" src="https://drive.google.com/file/d/1-t3La88hXzD5vRU-6OkdX-BjnGTjf0Y3/preview" title="Essence of Basic Child Rights video" allow="fullscreen" allowfullscreen></iframe>
+    <div class="viewer-links">
+      <a class="viewer-action" href="https://drive.google.com/file/d/1-t3La88hXzD5vRU-6OkdX-BjnGTjf0Y3/view" target="_blank" rel="noopener">Watch on Google Drive</a>
+    </div>
+  </template>
+  <template id="chapter-nasabi-rin">
+    <p class="project-kind">Short film</p>
+    <h2 id="title-nasabi-rin">Nasabi Rin</h2>
+    <p class="viewer-summary">A group short film directed and written by Paul Romuel Danila. Google Drive may ask viewers to sign in to access the film.</p>
+    <div class="viewer-links player-options" role="group" aria-label="Choose a video">
+      <button type="button" class="viewer-action" data-player-src="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/preview" aria-pressed="true" aria-controls="nasabi-rin-player">Full film</button>
+      <button type="button" class="viewer-action" data-player-src="https://drive.google.com/file/d/1wCdIPfZ6HCVyBUmPfaF9_oI7plvSBavY/preview" aria-pressed="false" aria-controls="nasabi-rin-player">Teaser</button>
+    </div>
+    <iframe class="viewer-video" id="nasabi-rin-player" src="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/preview" title="Nasabi Rin video player" allow="fullscreen" allowfullscreen></iframe>
+    <div class="viewer-links">
+      <a class="viewer-action" href="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/view" target="_blank" rel="noopener">Open full film on Drive</a>
+      <a class="viewer-action" href="https://drive.google.com/file/d/1wCdIPfZ6HCVyBUmPfaF9_oI7plvSBavY/view" target="_blank" rel="noopener">Open teaser on Drive</a>
+      <a class="viewer-action" href="https://drive.google.com/drive/folders/136x_TJn5K9b7FX_Tf1JmUmOtMCXJb52P" target="_blank" rel="noopener">Open pitch deck folder</a>
+      <a class="viewer-action" href="https://drive.google.com/file/d/1s-Kg3kPPmfqJHobzItJTriRAfNyC99Wc/view" target="_blank" rel="noopener">Open the mood board</a>
+    </div>
+    <details class="viewer-poster">
+      <summary>View the film poster</summary>
+      <img class="viewer-image" src="reel-nasabi-rin-poster.jpg" alt="Nasabi Rin poster with tree branches and torn-paper photography">
+    </details>
+  </template>
+  <template id="chapter-pride-4-sale">
+    <p class="project-kind">Digital zine</p>
+    <h2 id="title-pride-4-sale">PRIDE 4 SALE</h2>
+    <p class="viewer-summary">A satirical zine about rainbow capitalism in the Philippines.</p>
+    <iframe class="viewer-embed" src="https://online.fliphtml5.com/lrtyy/PRIDE-4-SALE-ZINE/index.html#p=4" title="PRIDE 4 SALE interactive flipbook" allow="fullscreen" allowfullscreen></iframe>
+    <div class="viewer-links">
+      <a class="viewer-action" href="https://online.fliphtml5.com/lrtyy/PRIDE-4-SALE-ZINE/index.html#p=4" target="_blank" rel="noopener">Open flipbook in a new tab</a>
+    </div>
+  </template>
+  <template id="chapter-interior-design">
+    <p class="project-kind">3D interior design · Planner 5D</p>
+    <h2 id="title-interior-design">Bedroom &amp; Workspace</h2>
+    <p class="viewer-summary">A 3D interior with deep green walls, warm wood finishes, and a slatted divider between the bed and desk. Explore it from different angles in Planner 5D.</p>
+    <iframe class="viewer-embed" src="https://planner5d.com/editor?s=&amp;source=editor_share&amp;source_platform=project_from_web&amp;source_entity=project&amp;source_entity_id=4dcae24822dde8a7494b075dd57d6851&amp;granted_role=viewer&amp;invitation_method=copy&amp;invitation_resolved=1&amp;viewMode=3d&amp;key=4dcae24822dde8a7494b075dd57d6851" title="Interactive Planner 5D interior" allow="fullscreen" allowfullscreen></iframe>
+    <a class="viewer-action" href="https://planner5d.onelink.me/stDT/tef6qqza" target="_blank" rel="noopener">Open in Planner 5D</a>
+  </template>
 </body>
 </html>
