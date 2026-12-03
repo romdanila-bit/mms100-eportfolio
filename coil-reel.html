@@ -459,7 +459,7 @@ body {
 
 .ribbon-enhanced .scene-copy {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   grid-column: 2;
 }
 
@@ -471,8 +471,10 @@ body {
 
 .ribbon-stage {
   position: absolute;
+  z-index: 1;
   inset: 0 auto 0 calc(-1 * var(--padding));
   width: min(66vw, 72rem);
+  pointer-events: none;
 }
 
 .ribbon-viewport {
@@ -565,10 +567,10 @@ body {
 
 .film-spool-supply { left: 22%; top: 14%; }
 .film-spool-takeup {
-  left: 28%;
-  top: 98%;
+  left: 74%;
+  top: 89%;
   width: clamp(4.5rem, 10vw, 8.75rem);
-  opacity: 0.65;
+  opacity: 0.8;
 }
 
 .spool-wheel {
@@ -592,8 +594,8 @@ body {
   box-shadow: inset 0 0 0 4px #4c432e;
   transform: translateZ(-12px);
 }
-.spool-stock {
-  inset: 7% !important;
+.spool-wheel > .spool-stock {
+  inset: 7%;
   box-shadow: 0 0 0 1px #050706, 0 9px 21px #070a08b5, inset 0 0 0 3px #131912;
   background: repeating-radial-gradient(circle, #181c14 0 2px, #25271a 3px 4px);
   transform: translateZ(-4px);
@@ -602,8 +604,8 @@ body {
   box-shadow: inset 0 0 0 1px #eed29baa, inset 0 0 0 4px #27231872, inset 0 0 0 7px #e1c88b42;
   transform: translateZ(5px);
 }
-.spool-hub {
-  inset: 40% !important;
+.spool-wheel > .spool-hub {
+  inset: 40%;
   box-shadow: 0 0 0 2px #3c3322, inset 0 0 0 1px #e8c89075;
   background: radial-gradient(circle, #131a13 0 18%, #493c26 20% 31%, #aa9468 33% 47%, #655337 50%);
   transform: translateZ(9px);
@@ -1006,13 +1008,13 @@ function filmRow(distance) {
   const { width, height, filmWidth, pitch, centerY } = dimensions;
   const y = centerY + distance;
   const upper = distance < 0;
-  const endY = height * (upper ? 0.1 : 0.96);
-  const flatEdge = centerY + Math.sign(distance) * pitch * 0.39;
+  const endY = height * (upper ? 0.1 : 0.94);
+  const flatEdge = centerY + Math.sign(distance) * pitch * 0.51;
   const bend = smooth((y - flatEdge) / (endY - flatEdge));
   const direction = upper ? -1 : 1;
-  const centerX = width * (0.53 - (upper ? 0.30 : 0.24) * bend);
-  const yaw = direction * 0.97 * bend;
-  const bank = direction * 0.21 * bend;
+  const centerX = width * (0.53 + (upper ? -0.30 : 0.23) * bend);
+  const yaw = direction * 0.91 * bend;
+  const bank = direction * 0.12 * bend;
   const half = filmWidth * (0.5 - 0.33 * bend);
   const depth = -filmWidth * 0.45 * bend;
   const focalLength = Math.max(520, width * 1.55);
