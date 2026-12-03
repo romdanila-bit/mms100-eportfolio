@@ -552,6 +552,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .coil-enhanced .scene { min-height: auto; }
 }
+
+.about-art:has(img) {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: #1c2821;
+}
+
+.about-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.coil-portrait {
+  background-color: #26332a;
+}
 </style>
 </head>
 <body>
@@ -578,8 +597,8 @@ body {
     </section>
     <section class="scene about" id="about" aria-labelledby="about-title">
       <div class="film-cell">
-        <div class="film-frame about-frame" aria-hidden="true">
-          <div class="about-art"><span>AA</span><span class="about-arrow">↓</span><span>BAMS</span></div>
+        <div class="film-frame about-frame">
+          <div class="about-art"><img src="reel-rom-learner.png" alt="Rom wearing a University of the Philippines graduation sash" width="1024" height="1536" decoding="async"></div>
           <div class="frame-edge"><span>UP Open University</span></div>
         </div>
       </div>
@@ -766,7 +785,8 @@ stage.append(viewport);
 
 const facets = scenes.flatMap((scene, frame) => {
   const preview = scene.querySelector(".project-frame");
-  const image = preview?.querySelector("img");
+  const portrait = scene.querySelector(".about-art img");
+  const image = preview?.querySelector("img") ?? portrait;
   const source = image?.getAttribute("src");
   const art = source ? `url(${JSON.stringify(source)})` : "";
   const facetsPerFrame = frame === 0 ? 3 : frame === 1 ? 5 : 8;
@@ -785,8 +805,12 @@ const facets = scenes.flatMap((scene, frame) => {
     picture.className = "coil-picture";
     if (art) {
       picture.style.backgroundImage = art;
-      picture.style.backgroundSize = `${facetsPerFrame * 100}% 100%`;
-      picture.style.backgroundPosition = `${segment * 100 / (facetsPerFrame - 1)}% center`;
+      if (portrait) {
+        picture.classList.add("coil-portrait");
+      } else {
+        picture.style.backgroundSize = `${facetsPerFrame * 100}% 100%`;
+        picture.style.backgroundPosition = `${segment * 100 / (facetsPerFrame - 1)}% center`;
+      }
     } else {
       picture.classList.add(frame === 1 ? "coil-about" : "coil-dark");
       if (frame !== 0 && segment === Math.floor(facetsPerFrame / 2)) {
@@ -798,7 +822,8 @@ const facets = scenes.flatMap((scene, frame) => {
     }
     tile.append(picture);
     ribbon.append(tile);
-    return { tile, frame, angle };
+    const aspect = portrait ? Number(portrait.getAttribute("width")) / Number(portrait.getAttribute("height")) : null;
+    return { tile, frame, angle, picture, aspect, segment, facetsPerFrame };
   });
 });
 
@@ -843,12 +868,19 @@ function sizeCoil() {
   const slant = Math.atan2(rise * degrees, facetWidth) * 180 / Math.PI;
   const midpoint = viewport.clientHeight * 0.47;
 
-  for (const { tile, angle } of facets) {
+  for (const { tile, angle, picture, aspect, segment, facetsPerFrame } of facets) {
     tile.style.width = `${facetWidth + 0.7}px`;
     tile.style.height = `${height}px`;
     tile.style.marginLeft = `${-facetWidth / 2}px`;
     tile.style.marginTop = `${-height / 2}px`;
     tile.style.transform = `translateY(${angle * rise}px) rotateY(${angle}deg) translateZ(${radius}px) skewY(${slant}deg)`;
+    if (aspect) {
+      const photoHeight = height * 0.906;
+      const photoWidth = photoHeight * aspect;
+      const offset = (facetsPerFrame * facetWidth - photoWidth) / 2 - segment * facetWidth;
+      picture.style.backgroundSize = `${photoWidth}px ${photoHeight}px`;
+      picture.style.backgroundPosition = `${offset}px center`;
+    }
   }
 
   marks = scenes.map((scene, index) => {
