@@ -248,7 +248,8 @@ h1 {
 .scene-copy > p + p:not(.hero-intro) { margin-top: 0.65rem; }
 .about .scene-copy > p:not(.scene-lede) { color: var(--muted); }
 
-.scene-lede { margin-top: 0.95rem; font-size: clamp(1rem, 1.7vw, 1.2rem); }
+.about .scene-copy > p { font-size: clamp(1rem, 1.7vw, 1.2rem); }
+.scene-lede { margin-top: 0.95rem; }
 
 .viewer-action, .close-viewer {
   display: inline-flex;
@@ -1049,6 +1050,35 @@ body {
   gap: 0.22rem;
   min-inline-size: 0;
 }
+.coil-feedback-card .guestbook-compose-actions {
+  grid-area: send;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.coil-feedback-card .guestbook-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.45rem;
+  margin-block-start: 0.12rem;
+}
+
+.coil-feedback-card :is(.guestbook-action, .guestbook-cancel) {
+  min-block-size: 2.25rem;
+  border: 0;
+  padding: 0.2rem 0.35rem;
+  background: transparent;
+  color: var(--chat-muted);
+  font: 600 0.82rem/1.25 Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.coil-feedback-card :is(.guestbook-action, .guestbook-cancel):is(:hover, :focus-visible) {
+  color: var(--chat-ink);
+  text-decoration: underline;
+}
+
 .coil-feedback-card .guestbook-field-name { grid-area: name; max-inline-size: min(100%, 13rem); }
 .coil-feedback-card .guestbook-field-message { grid-area: message; }
 
@@ -1100,7 +1130,6 @@ body {
 }
 
 .coil-feedback-card .guestbook-send {
-  grid-area: send;
   min-inline-size: 3.75rem;
   background: var(--project-button-fill);
   color: var(--project-button-text);
@@ -1564,7 +1593,10 @@ body {
               <label for="guestbook-message">Message</label>
               <textarea id="guestbook-message" name="message" rows="2" maxlength="600" required aria-describedby="guestbook-scope"></textarea>
             </div>
-            <button class="guestbook-send" type="submit" disabled>Send</button>
+            <div class="guestbook-compose-actions">
+              <button class="guestbook-cancel" type="button" hidden>Cancel</button>
+              <button class="guestbook-send" type="submit" disabled>Send</button>
+            </div>
             <p class="guestbook-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -2366,6 +2398,7 @@ window.addEventListener("scroll", () => {
   const nameInput = section.querySelector("#guestbook-name");
   const messageInput = section.querySelector("#guestbook-message");
   const sendButton = section.querySelector(".guestbook-send");
+  const cancelEdit = section.querySelector(".guestbook-cancel");
   const list = section.querySelector(".guestbook-messages");
   const stream = section.querySelector(".guestbook-stream");
   const status = section.querySelector(".guestbook-status");
@@ -2375,8 +2408,10 @@ window.addEventListener("scroll", () => {
   const endpoint = section.dataset.feedbackEndpoint;
   let records = [];
   let cursor = null;
+  let editing = null;
 
-  function makeRecord({ id, name, message, created_at }) {
+  function makeRecord(record) {
+    const { id, name, message, created_at } = record;
     const item = document.createElement("li");
     item.dataset.messageId = id;
     const meta = document.createElement("div");
@@ -2394,6 +2429,20 @@ window.addEventListener("scroll", () => {
     note.className = "guestbook-note";
     note.textContent = message;
     item.append(meta, note);
+    if (!endpoint) {
+      const actions = document.createElement("div");
+      actions.className = "guestbook-actions";
+      for (const [label, handler] of [["Edit", startEdit], ["Delete", deleteRecord]]) {
+        const action = document.createElement("button");
+        action.type = "button";
+        action.className = "guestbook-action";
+        action.textContent = label;
+        action.setAttribute("aria-label", `${label} comment by ${name}`);
+        action.addEventListener("click", () => handler(record));
+        actions.append(action);
+      }
+      item.append(actions);
+    }
     return item;
   }
 
@@ -2413,7 +2462,78 @@ window.addEventListener("scroll", () => {
       typeof record?.name === "string" &&
       typeof record?.message === "string" &&
       Number.isFinite(record?.created_at)
+    ).map((record, index) => record.id == null
+      ? { ...record, id: `legacy-${record.created_at}-${index}` }
+      : record
     ) : [];
+  }
+
+  function matchesRecord(record, expected) {
+    return record.id === expected.id &&
+      record.created_at === expected.created_at &&
+      record.name === expected.name &&
+      record.message === expected.message;
+  }
+
+  async function updateLocal(change) {
+    const write = () => {
+      const saved = readLocal();
+      const updated = change(saved);
+      if (updated) localStorage.setItem(storageKey, JSON.stringify(updated));
+      records = updated ?? saved;
+      return updated !== null;
+    };
+    return navigator.locks ? navigator.locks.request(storageKey, write) : write();
+  }
+
+  function updateRecord(record, replacement) {
+    return updateLocal(saved => {
+      const index = saved.findIndex(entry => matchesRecord(entry, record));
+      if (index === -1) return null;
+      if (replacement) saved[index] = replacement;
+      else saved.splice(index, 1);
+      return saved;
+    });
+  }
+
+  function startEdit(record) {
+    if (sendButton.disabled) return;
+    if (!editing) {
+      editing = { record, name: nameInput.value, message: messageInput.value };
+      nameInput.value = record.name;
+      messageInput.value = record.message;
+      sendButton.textContent = "Save";
+      cancelEdit.hidden = false;
+      status.textContent = "Editing comment.";
+    }
+    messageInput.focus();
+  }
+
+  function endEdit() {
+    nameInput.value = editing.name;
+    messageInput.value = editing.message;
+    editing = null;
+    sendButton.textContent = "Send";
+    cancelEdit.hidden = true;
+  }
+
+  cancelEdit.addEventListener("click", () => {
+    endEdit();
+    status.textContent = "Edit canceled.";
+    messageInput.focus();
+  });
+
+  async function deleteRecord(record) {
+    if (!window.confirm("Delete this comment?")) return;
+    try {
+      const deleted = await updateRecord(record);
+      if (deleted && editing && matchesRecord(editing.record, record)) endEdit();
+      render();
+      stream.focus({ preventScroll: true });
+      status.textContent = deleted ? "Comment deleted." : "That comment has changed or was already deleted.";
+    } catch {
+      status.textContent = "This browser could not delete the comment.";
+    }
   }
 
   async function requestFeedback(url, options) {
@@ -2442,7 +2562,7 @@ window.addEventListener("scroll", () => {
     try {
       await loadFeedback();
       bottom();
-      status.textContent = "";
+      status.textContent = editing ? "Editing comment." : "";
     } catch {
       status.textContent = endpoint ? "The shared feed could not load." : "Browser storage is unavailable.";
     }
@@ -2477,15 +2597,25 @@ window.addEventListener("scroll", () => {
     const name = originalName.trim() || "Guest";
     const message = originalMessage.trim();
     if (!message) {
-      status.textContent = "Enter a message before posting.";
+      status.textContent = "Enter a message before saving.";
       messageInput.focus();
       return;
     }
 
     sendButton.disabled = true;
+    cancelEdit.disabled = true;
     form.setAttribute("aria-busy", "true");
     status.textContent = "";
     try {
+      if (editing) {
+        const saved = await updateRecord(editing.record, { ...editing.record, name, message });
+        if (saved) endEdit();
+        render();
+        status.textContent = saved ? "Comment updated." : "That comment has changed or was deleted in another tab.";
+        messageInput.focus({ preventScroll: true });
+        return;
+      }
+
       if (endpoint) {
         const { entry } = await requestFeedback(endpoint, {
           method: "POST",
@@ -2494,13 +2624,12 @@ window.addEventListener("scroll", () => {
         });
         records.push(entry);
       } else {
-        records = [...readLocal(), {
+        await updateLocal(saved => [...saved, {
           id: Date.now() + "-" + Math.random().toString(36).slice(2),
           name,
           message,
           created_at: Date.now()
-        }];
-        localStorage.setItem(storageKey, JSON.stringify(records));
+        }]);
       }
       render();
       if (messageInput.value === originalMessage) messageInput.value = "";
@@ -2510,6 +2639,7 @@ window.addEventListener("scroll", () => {
       status.textContent = endpoint ? error.message : "This browser could not save the message.";
     } finally {
       sendButton.disabled = false;
+      cancelEdit.disabled = false;
       form.removeAttribute("aria-busy");
     }
   });
