@@ -817,11 +817,11 @@ body {
   --line: #ffffff24;
   --project-button-fill: #080809;
   --project-button-text: #f5ece3;
-  --project-button-hover: #22201f;
+  --project-button-hover: #a5161a;
   --project-button-border: transparent;
   --project-button-selected: #352e27;
   --project-button-radius: 0.875rem;
-  --project-button-shadow: 0 3px 10px rgb(128 128 128 / 28%);
+  --project-button-shadow: none;
 }
 
 body {
@@ -861,8 +861,11 @@ body {
   background: var(--project-button-hover);
 }
 
-.project-viewer .player-options .viewer-action[aria-pressed="true"] {
+.project-viewer .player-options .viewer-action[aria-pressed="true"]:not(:hover, :focus-visible) {
   background: var(--project-button-selected);
+}
+
+.project-viewer .player-options .viewer-action[aria-pressed="true"] {
   text-decoration: underline;
   text-underline-offset: 0.23em;
 }
