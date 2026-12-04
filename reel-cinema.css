@@ -1,5 +1,5 @@
 :root {
-  --display-face: "Bodoni Moda", Didot, Georgia, serif;
+  --display-face: "Elsie", Georgia, serif;
   --gothic-face: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
   --ground: #262628;
   font-family: var(--gothic-face);
@@ -70,21 +70,21 @@ body::after {
 .feedback-intertitle h2,
 .coil-feedback-card .guestbook-window-bar h3 {
   font-family: var(--display-face);
-  font-optical-sizing: auto;
+  font-synthesis: none;
 }
 
 .coil-enhanced #name,
 #name {
-  font-weight: 740;
-  letter-spacing: -0.063em;
+  font-weight: 900;
+  letter-spacing: -0.055em;
   line-height: 0.85;
 }
 
 .scene-title,
 .viewer-content h2 {
-  font-weight: 735;
-  letter-spacing: 0.008em;
-  line-height: 1.07;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -92,8 +92,8 @@ body::after {
 .scene-title { max-width: 100%; }
 .coil-enhanced .scene-title { font-size: clamp(2rem, 4vw, 4.3rem); }
 .viewer-content h2 { max-width: 25ch; }
-.feedback-intertitle h2 { font-weight: 760; }
-.coil-feedback-card .guestbook-window-bar h3 { font-size: 1.17rem; font-weight: 745; }
+.feedback-intertitle h2 { font-weight: 400; }
+.coil-feedback-card .guestbook-window-bar h3 { font-size: 1.17rem; font-weight: 400; }
 
 .hero-intro { font-size: clamp(1.1rem, 1.6vw, 1.34rem); }
 .project-subtitle { font-size: clamp(1.06rem, 1.52vw, 1.25rem); }
@@ -120,7 +120,7 @@ body::after {
       url("reel-concrete.jpg");
   }
 
-  .coil-enhanced .scene-title { font-size: clamp(1.55rem, 6.65vw, 2.05rem); }
+  .coil-enhanced .scene-title { font-size: clamp(1.55rem, 6.8vw, 2.05rem); }
   .coil-enhanced .hero-intro { font-size: 1.06rem; }
 }
 
