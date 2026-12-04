@@ -246,6 +246,11 @@ h1 {
 
 .scene-copy > p:not(.hero-intro) { max-width: 49ch; }
 .scene-copy > p + p:not(.hero-intro) { margin-top: 0.65rem; }
+.about .scene-copy > p {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+}
+.scene-lede { margin-top: 0.95rem; }
 
 .viewer-action, .close-viewer {
   display: inline-flex;
@@ -647,6 +652,7 @@ body {
 
 @media (max-width: 38rem) {
   .project-subtitle { display: none; }
+  .about .scene-copy > p { font-size: 0.9rem; }
   .hero-intro { margin-top: 1rem; font-size: 0.94rem; }
 }
 
@@ -680,14 +686,21 @@ body {
   .project-open { transition: none; }
 }
 
+.about-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+  margin-block-start: 1.1rem;
+}
+
 .about-actions .project-open {
-  margin-block-start: 0.75rem;
+  margin: 0;
   font-family: Helvetica, Arial, sans-serif;
   text-decoration: none;
 }
 
 .about-actions .about-connect {
-  margin-inline-start: 0.4rem;
   border-color: var(--muted);
   background: #1a1512c9;
   color: var(--paper);
@@ -1351,7 +1364,8 @@ body {
 
   .sequence .opening h1 { font-size: clamp(6rem, 17.2vw, 11rem); }
   .sequence .scene-title { font-size: clamp(2.55rem, 6vw, 4.25rem); }
-  .sequence .hero-intro { font-size: clamp(1.05rem, 1.7vw, 1.25rem); }
+  .sequence .hero-intro,
+  .sequence .about .scene-copy > p { font-size: clamp(1.05rem, 1.7vw, 1.25rem); }
 
   .sequence .project-subtitle { max-inline-size: 43ch; }
   .coil-stage { width: 100vw; }
@@ -1439,6 +1453,10 @@ body {
       </div>
       <div class="scene-copy">
         <h2 class="scene-title" id="about-title">About me</h2>
+        <p class="scene-lede">I completed my Associate in Arts at UP Open University, where I’m now pursuing a BA in Multimedia Studies.</p>
+        <p>I’m drawn to video storytelling, editorial design, and interactive spaces. I want to get better at choosing and editing visuals so they feel connected and intentional.</p>
+        <p>I work as an information systems analyst. A lot of my work involves documenting processes, improving how teams find answers, and making complex tools easier to use.</p>
+        <p>My goal is to lead knowledge management work and use what I learn in multimedia to make complex information easier to find and understand.</p>
         <div class="about-actions">
           <button class="project-open" type="button" data-project="rom-in-layers" aria-haspopup="dialog" hidden>See Rom in layers</button>
           <a class="project-open about-connect" href="https://www.linkedin.com/in/prdanila/" target="_blank" rel="noopener">Let’s connect on LinkedIn</a>
