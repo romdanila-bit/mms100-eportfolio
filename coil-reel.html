@@ -257,7 +257,7 @@ h1 {
   align-items: center;
   min-height: 2.58rem;
   border: 1px solid #63745f;
-  border-radius: 0.15rem;
+  border-radius: var(--project-button-radius);
   padding: 0.42rem 0.78rem;
   background: transparent;
   color: var(--paper);
@@ -580,7 +580,7 @@ body {
   inline-size: fit-content;
   max-inline-size: 100%;
   border: 1px solid var(--project-button-border);
-  border-radius: 0.15rem;
+  border-radius: var(--project-button-radius);
   padding: 0.62rem 0.78rem;
   font: 660 0.98rem/1.35 Helvetica, Arial, sans-serif;
   cursor: pointer;
@@ -668,7 +668,7 @@ body {
   min-height: 2.65rem;
   padding: 0.45rem 0.85rem;
   border: 1px solid var(--project-button-border);
-  border-radius: 0.22rem;
+  border-radius: var(--project-button-radius);
   background: var(--project-button-fill);
   color: var(--project-button-text);
   font-size: 0.87rem;
@@ -812,11 +812,12 @@ body {
   --muted: #ddab55;
   --accent: #d8dad9;
   --line: #ffffff24;
-  --project-button-fill: #16464a;
+  --project-button-fill: #080809;
   --project-button-text: #f5ece3;
-  --project-button-hover: #21595e;
-  --project-button-border: #54888c;
-  --project-button-selected: #2b6266;
+  --project-button-hover: #22201f;
+  --project-button-border: #736757;
+  --project-button-selected: #28231e;
+  --project-button-radius: 0.6875rem;
 }
 
 body {
@@ -828,6 +829,7 @@ body {
 :focus-visible { outline-color: var(--paper); }
 
 .skip {
+  border-radius: var(--project-button-radius);
   background: var(--project-button-fill);
   color: var(--project-button-text);
 }
@@ -855,7 +857,7 @@ body {
 }
 
 .project-viewer .player-options .viewer-action[aria-pressed="true"] {
-  border-color: #a8d4d3;
+  border-color: #e0b674;
   background: var(--project-button-selected);
 }
 
@@ -1083,7 +1085,7 @@ body {
 .coil-feedback-card :is(.guestbook-action, .guestbook-cancel) {
   min-block-size: 2.25rem;
   border: 1px solid var(--project-button-border);
-  border-radius: 0.4rem;
+  border-radius: var(--project-button-radius);
   padding: 0.2rem 0.45rem;
   background: var(--project-button-fill);
   color: var(--project-button-text);
@@ -1138,7 +1140,7 @@ body {
   min-block-size: 2.65rem;
   padding: 0.52rem 0.83rem;
   border: 1px solid var(--project-button-border);
-  border-radius: 0.6rem;
+  border-radius: var(--project-button-radius);
   cursor: pointer;
   font: inherit;
   font-size: 0.9rem;
