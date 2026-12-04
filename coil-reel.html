@@ -1218,7 +1218,7 @@ body {
   .coil-feedback > .coil-feedback-card { grid-column: 1; }
 }
   </style>
-  <link rel="stylesheet" href="reel-cinema.css?v=georgia-body">
+  <link rel="stylesheet" href="reel-cinema.css?v=helvetica-buttons">
   <style>
 @media (38rem < width <= 75rem) and (orientation: portrait),
        (38rem < width <= 75rem) and (orientation: landscape) and (height >= 38rem),
@@ -1395,32 +1395,34 @@ body {
         <p>My goal is to lead knowledge management work and use what I learn in multimedia to make complex information easier to find and understand.</p>
       </div>
     </section>
-    <section class="works" aria-labelledby="works-title">
-    <h2 class="visually-hidden" id="works-title">Creative works</h2>
-    <article class="scene project" id="works" aria-labelledby="make-it-clear-title" data-chapter="works">
-      <div class="film-cell">
-        <a class="film-frame project-frame frame-make-it-clear" href="https://otter-fl217q.my.canva.site/mms-102-make-it-clear-mayer-s-12-principles-of-multimedia-design" data-project="make-it-clear" aria-label="Preview the website: Make it clear">
-          <span class="frame-art"><img src="reel-make-it-clear-home.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></span>
-          <span class="frame-edge"><span>Website</span><span aria-hidden="true">01</span></span>
-        </a>
-      </div>
-      <div class="scene-copy">
-        <h3 class="scene-title" id="make-it-clear-title">Make it clear</h3>
-        <p class="project-subtitle">Mayer’s 12 principles, with examples from everyday design</p>
-        <button class="project-open" type="button" data-project="make-it-clear" aria-haspopup="dialog" aria-label="Open project: Make it clear" hidden>Open project</button>
-      </div>
-    </article>
+    <section class="works" id="works" aria-labelledby="works-title">
+    <header class="chapter-divider">
+      <h2 id="works-title">Creative works</h2>
+    </header>
     <article class="scene project" id="museum" aria-labelledby="museum-title" data-chapter="works">
       <div class="film-cell">
         <a class="film-frame project-frame frame-museum" href="https://framevr.io/mms-101-tma-2" data-project="museum" aria-label="Preview the gallery: Navigating ethics in the digital world">
           <span class="frame-art"><img src="reel-navigating-ethics-main-hall.jpg" width="1128" height="634" alt="" loading="lazy" decoding="async"></span>
-          <span class="frame-edge"><span>Interactive gallery</span><span aria-hidden="true">02</span></span>
+          <span class="frame-edge"><span>Interactive gallery</span><span aria-hidden="true">01</span></span>
         </a>
       </div>
       <div class="scene-copy">
         <h3 class="scene-title" id="museum-title">Navigating ethics in the digital world</h3>
         <p class="project-subtitle">A virtual museum about the ethics of IT</p>
         <button class="project-open" type="button" data-project="museum" aria-haspopup="dialog" aria-label="Open project: Navigating ethics in the digital world" hidden>Open project</button>
+      </div>
+    </article>
+    <article class="scene project" id="make-it-clear" aria-labelledby="make-it-clear-title" data-chapter="works">
+      <div class="film-cell">
+        <a class="film-frame project-frame frame-make-it-clear" href="https://otter-fl217q.my.canva.site/mms-102-make-it-clear-mayer-s-12-principles-of-multimedia-design" data-project="make-it-clear" aria-label="Preview the website: Make it clear">
+          <span class="frame-art"><img src="reel-make-it-clear-home.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></span>
+          <span class="frame-edge"><span>Website</span><span aria-hidden="true">02</span></span>
+        </a>
+      </div>
+      <div class="scene-copy">
+        <h3 class="scene-title" id="make-it-clear-title">Make it clear</h3>
+        <p class="project-subtitle">Mayer’s 12 principles, with examples from everyday design</p>
+        <button class="project-open" type="button" data-project="make-it-clear" aria-haspopup="dialog" aria-label="Open project: Make it clear" hidden>Open project</button>
       </div>
     </article>
     <article class="scene project" id="four-waves" aria-labelledby="four-waves-title" data-chapter="works">
@@ -1528,7 +1530,10 @@ body {
       </div>
     </article>
     </section>
-    <section class="scene coil-feedback" id="feedback" aria-labelledby="feedback-title">
+    <header class="chapter-divider" id="feedback-divider">
+      <h2 id="feedback-section-title">Feedback</h2>
+    </header>
+    <section class="scene coil-feedback" id="feedback" aria-labelledby="feedback-section-title" aria-describedby="feedback-title">
       <div class="film-cell">
         <div class="film-frame feedback-intertitle">
           <h2 id="feedback-title">I'd love to hear what you think.</h2>
@@ -1672,6 +1677,7 @@ let lastTrigger;
 const sequence = document.querySelector(".sequence");
 const scenes = [...sequence.querySelectorAll(".scene")];
 const feedbackScene = document.getElementById("feedback");
+const feedbackDivider = document.getElementById("feedback-divider");
 const mobileCoil = window.matchMedia("(max-width: 38rem)");
 const tabletPortraitCoil = window.matchMedia("(38rem < width <= 75rem) and (orientation: portrait)");
 const hasStackedCoil = () => mobileCoil.matches || tabletPortraitCoil.matches;
@@ -2167,9 +2173,9 @@ function sizeCoil() {
 function configureCoil() {
   // The form follows stacked reels and accompanies the last frame in split layouts.
   if (hasStackedCoil()) {
-    if (feedbackScene.parentElement === sequence) sequence.after(feedbackScene);
+    if (feedbackScene.parentElement === sequence) sequence.after(feedbackDivider, feedbackScene);
   } else if (feedbackScene.parentElement !== sequence) {
-    sequence.append(feedbackScene);
+    sequence.append(feedbackDivider, feedbackScene);
   }
 
   if (reducedMotion.matches || !CSS.supports("transform-style", "preserve-3d")) {
