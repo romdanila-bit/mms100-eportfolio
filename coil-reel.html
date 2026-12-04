@@ -1125,7 +1125,7 @@ body {
         </div>
       </div>
       <div class="scene-copy">
-        <h1 id="name"><a class="wordmark" href="#top" aria-label="ROM, back to top"><span class="wordmark-initial">R</span><span class="wordmark-rest">OM</span></a></h1>
+        <h1 id="name"><a class="wordmark" href="#top" aria-label="ROM, back to top" title="Back to top"><span class="wordmark-initial">R</span><span class="wordmark-rest">OM</span></a></h1>
         <p class="hero-intro">Hi, I’m Rom Danila. Welcome to my collection of all the creative outputs I made and the things I've learned from each of them.</p>
       </div>
     </section>
@@ -1765,7 +1765,6 @@ configureCoil();
   <script>
 const heading = document.getElementById("name");
 const wordmark = heading.querySelector(".wordmark");
-const initial = wordmark.querySelector(".wordmark-initial");
 const wordmarkMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let wordmarkFrame;
 
@@ -1775,10 +1774,10 @@ function positionWordmark() {
   const fraction = Math.min(1, Math.max(0, scrollY / travel));
   const progress = wordmarkMotion.matches ? Number(fraction > 0.12) : 1 - (1 - fraction) ** 2;
   const narrow = innerWidth <= 608;
-  const dockY = narrow ? 18 : 23;
-  const dockInset = narrow ? 22 : Math.min(48, innerWidth * 0.035);
-  const dockScale = (narrow ? 34 : 36) / parseFloat(getComputedStyle(heading).fontSize);
-  const dockX = document.documentElement.clientWidth - dockInset - initial.offsetWidth * dockScale;
+  const dockX = narrow ? 16 : Math.min(32, innerWidth * 0.025);
+  const dockY = narrow ? 14 : 20;
+  const dockSize = narrow ? 54 : 66;
+  const dockScale = dockSize / parseFloat(getComputedStyle(heading).fontSize);
   const origin = heading.getBoundingClientRect();
   const x = origin.left + (dockX - origin.left) * progress;
   const y = origin.top + (dockY - origin.top) * progress;
