@@ -1478,6 +1478,11 @@ body {
   translate: 0;
   transition: translate 250ms ease-out 180ms;
 }
+@media (38rem < width <= 75rem) {
+  .reel-section-tabs[data-active="reflection"] .reel-section-tab[data-section-tab="reflection"] {
+    translate: 0 -50%;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .reel-section-tabs[data-active="reflection"] .reel-section-tab[data-section-tab="reflection"] { transition: none; }
 }
