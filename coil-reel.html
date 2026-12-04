@@ -56,17 +56,6 @@ img { display: block; max-width: 100%; }
 
 .skip:focus { transform: none; }
 
-.footer {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.45rem 1rem;
-  padding-block: clamp(0.85rem, 3vw, 1.45rem);
-}
-
-.footer-links { display: flex; flex-wrap: wrap; gap: 0.35rem clamp(0.8rem, 3vw, 2rem); }
-
 .frame-edge, .project-kind {
   font: 650 0.76rem/1.4 var(--mono);
   letter-spacing: 0.075em;
@@ -274,7 +263,6 @@ h1 {
 }
 
 .viewer-action:hover, .close-viewer:hover { border-color: var(--accent); color: var(--accent); }
-.footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
 .writing-fallback { margin-inline-start: calc(var(--rail-width) + var(--gap)); padding-block: 1.5rem; }
 
 .project-viewer {
@@ -777,11 +765,313 @@ body {
 
 .skip { color: #fff0cd; }
   </style>
+  <style>
+:root {
+  color-scheme: dark;
+  --ground: #0b0b0c;
+  --paper: #faf7f2;
+  --muted: #e3ded7;
+  --accent: #deb257;
+  --line: #ffffff24;
+  --project-button-fill: #d8a94f;
+  --project-button-text: #23170d;
+  --project-button-hover: #e7ba64;
+}
+
+body {
+  background: radial-gradient(ellipse at 16% 28%, #1b1714, transparent 52%), var(--ground);
+  background-attachment: fixed;
+}
+
+.wordmark-enhanced .wordmark { text-shadow: 0 1px 8px #070707c4; }
+
+.project-open:focus-visible,
+.skip:focus-visible {
+  outline-color: #ffe0a0;
+}
+
+.skip { color: var(--project-button-text); }
+
+.project-viewer {
+  --paper: #faf7f2;
+  --muted: #e3ded7;
+  --accent: #deb257;
+  --line: #63503b;
+  background: #191716;
+}
+
+.project-viewer .project-kind { color: var(--muted); }
+.project-viewer::backdrop { background: #070707cf; }
+
+.coil-feedback {
+  display: grid;
+  grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr);
+  grid-template-areas: "room heading";
+  align-items: center;
+  gap: clamp(2rem, 7vw, 8rem);
+  min-block-size: 92svh;
+  padding-block: clamp(3.25rem, 9svh, 6.75rem);
+}
+
+.coil-feedback > .scene-title {
+  grid-area: heading;
+  max-inline-size: 12ch;
+  font-size: clamp(2.7rem, 5.8vw, 6.15rem);
+  text-wrap: balance;
+}
+
+.coil-feedback > .coil-feedback-card {
+  grid-area: room;
+  inline-size: 100%;
+  max-inline-size: 36rem;
+}
+
+@media (max-width: 47rem) {
+  .coil-feedback {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "room";
+    align-content: center;
+    gap: 1.5rem;
+    min-block-size: auto;
+    padding-block: 3.75rem 4.25rem;
+  }
+
+  .coil-feedback > .scene-title {
+    max-inline-size: 18ch;
+    font-size: clamp(2.35rem, 7.7vw, 3.9rem);
+  }
+}
+
+.coil-feedback-card {
+  --chat-ink: #faf6ed;
+  --chat-muted: #e1d8ca;
+  --chat-line: #514535;
+  color: var(--chat-ink);
+  inline-size: 100%;
+  min-inline-size: 0;
+  border: 1px solid #524635;
+  border-radius: 1.12rem;
+  overflow: hidden;
+  background: #1d1a18;
+  box-shadow: 0 0.55rem 1.9rem #35170d30;
+}
+
+.coil-feedback-card .guestbook-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.88rem clamp(0.75rem, 2vw, 1.2rem);
+  background: #25201a;
+  color: #fff7e8;
+}
+
+.coil-feedback-card .guestbook-window-bar h3 {
+  margin: 0;
+  color: inherit;
+  font-size: 1.02rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.coil-feedback-card .guestbook-scope {
+  margin: 0.19rem 0 0;
+  color: #e3d2b8;
+  font-size: 0.84rem;
+  line-height: 1.3;
+}
+
+.coil-feedback-card .guestbook-icon {
+  position: relative;
+  inline-size: 2.65rem;
+  block-size: 2.65rem;
+  flex: 0 0 auto;
+  border: 1px solid #745e3f;
+  border-radius: 0.72rem;
+  background: #433626;
+}
+
+.coil-feedback-card .guestbook-icon::before,
+.coil-feedback-card .guestbook-icon::after {
+  position: absolute;
+  inline-size: 0.86rem;
+  block-size: 0.61rem;
+  border-radius: 0.25rem;
+  content: "";
+}
+
+.coil-feedback-card .guestbook-icon::before {
+  inset: 0.78rem auto auto 0.64rem;
+  border-bottom-left-radius: 0.07rem;
+  background: #f2d096;
+}
+
+.coil-feedback-card .guestbook-icon::after {
+  inset: auto 0.61rem 0.75rem auto;
+  border-bottom-right-radius: 0.07rem;
+  background: #b48661;
+}
+
+.coil-feedback-card .guestbook-stream {
+  position: relative;
+  min-block-size: clamp(8rem, 20vh, 13rem);
+  max-block-size: 19rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #181616;
+  padding: 0.85rem clamp(0.75rem, 2vw, 1.2rem);
+  scrollbar-color: #9a7b5f #24201d;
+}
+
+.coil-feedback-card .guestbook-empty {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: max-content;
+  max-inline-size: 80%;
+  margin: 0;
+  translate: -50% -50%;
+  color: var(--chat-muted);
+  font-size: 0.89rem;
+  text-align: center;
+}
+
+.coil-feedback-card .guestbook-messages {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coil-feedback-card .guestbook-messages li {
+  inline-size: fit-content;
+  max-inline-size: min(92%, 37rem);
+}
+
+.coil-feedback-card .guestbook-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.62rem;
+  padding-inline: 0.12rem;
+}
+
+.coil-feedback-card .guestbook-meta strong {
+  color: #f4e5c7;
+  font-size: 0.84rem;
+  font-weight: 730;
+  overflow-wrap: anywhere;
+}
+
+.coil-feedback-card .guestbook-meta time { color: var(--chat-muted); font-size: 0.77rem; }
+
+.coil-feedback-card .guestbook-note {
+  margin: 0.23rem 0 0;
+  padding: 0.48rem 0.72rem;
+  border: 1px solid #5c4b38;
+  border-radius: 0.3rem 0.82rem 0.82rem 0.82rem;
+  background: #342a22;
+  color: var(--chat-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.44;
+}
+
+.coil-feedback-card .guestbook-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name name" "message send" "status status";
+  align-items: end;
+  gap: 0.5rem 0.62rem;
+  margin: 0;
+  padding: 0.72rem clamp(0.75rem, 2vw, 1.2rem) 0.85rem;
+  border-top: 1px solid var(--chat-line);
+  background: #1d1a18;
+}
+
+.coil-feedback-card .guestbook-field {
+  display: grid;
+  align-content: start;
+  gap: 0.22rem;
+  min-inline-size: 0;
+}
+.coil-feedback-card .guestbook-field-name { grid-area: name; max-inline-size: min(100%, 13rem); }
+.coil-feedback-card .guestbook-field-message { grid-area: message; }
+
+.coil-feedback-card .guestbook-form label {
+  color: var(--chat-ink);
+  font-size: 0.85rem;
+  font-weight: 730;
+}
+.coil-feedback-card .guestbook-form label span { color: var(--chat-muted); font-weight: 500; }
+
+.coil-feedback-card .guestbook-form :is(input, textarea) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.65rem;
+  border: 1px solid var(--chat-line);
+  border-radius: 0.55rem;
+  background: #131213;
+  color: var(--chat-ink);
+  padding: 0.55rem 0.66rem;
+  font: inherit;
+  line-height: 1.36;
+}
+
+.coil-feedback-card .guestbook-form textarea { block-size: 2.65rem; resize: vertical; }
+
+.coil-feedback-card .guestbook-form :is(input, textarea, button):focus-visible,
+.coil-feedback-card .guestbook-stream:focus-visible,
+.coil-feedback-card .guestbook-older:focus-visible { outline: 2px solid #e4b45b; outline-offset: -2px; }
+
+.coil-feedback-card .guestbook-status {
+  grid-area: status;
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--chat-muted);
+  font-size: 0.85rem;
+}
+.coil-feedback-card .guestbook-status:empty { display: none; }
+
+.coil-feedback-card :is(.guestbook-send, .guestbook-older) {
+  min-block-size: 2.65rem;
+  padding: 0.52rem 0.83rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 740;
+}
+
+.coil-feedback-card .guestbook-send {
+  grid-area: send;
+  min-inline-size: 3.75rem;
+  background: var(--project-button-fill);
+  color: var(--project-button-text);
+}
+.coil-feedback-card .guestbook-send:hover { background: var(--project-button-hover); }
+.coil-feedback-card .guestbook-send:focus-visible { outline: 2px solid #26180d; outline-offset: -4px; }
+.coil-feedback-card :is(.guestbook-send, .guestbook-older):disabled { opacity: 0.65; cursor: wait; }
+
+.coil-feedback-card .guestbook-older {
+  display: block;
+  margin: 0 auto 0.65rem;
+  border-color: #826743;
+  background: #2b241d;
+  color: #f1e8d3;
+}
+
+.coil-feedback-card [hidden] { display: none !important; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#about">Skip to About Me</a>
   <a class="skip" href="#works">Skip to Creative Works</a>
-  <main class="sequence wrap" id="top">
+  <a class="skip" href="#feedback">Skip to feedback</a>
+  <main id="top">
+    <div class="sequence wrap">
     <div class="film-track" aria-hidden="true"></div>
     <section class="scene opening" aria-labelledby="name">
       <div class="film-cell film-leader">
@@ -942,11 +1232,37 @@ body {
       </div>
     </article>
     </section>
+    </div>
+    <section class="coil-feedback wrap" id="feedback" aria-labelledby="feedback-title">
+      <h2 class="scene-title" id="feedback-title">Share your feedback</h2>
+      <div class="coil-feedback-card guestbook-window">
+        <div class="guestbook-window-bar">
+          <span class="guestbook-icon" aria-hidden="true"></span>
+          <div>
+            <h3>Feedback Room</h3>
+            <p class="guestbook-scope" id="guestbook-scope">Messages are saved in this browser.</p>
+          </div>
+        </div>
+        <div class="guestbook-stream" tabindex="0" role="region" aria-label="Feedback messages">
+          <button class="guestbook-older" type="button" hidden>Load earlier messages</button>
+          <p class="guestbook-empty" data-feedback-empty>No messages yet.</p>
+          <ol class="guestbook-messages" aria-label="Messages"></ol>
+        </div>
+        <form class="guestbook-form">
+          <div class="guestbook-field guestbook-field-name">
+            <label for="guestbook-name">Name <span>(optional)</span></label>
+            <input id="guestbook-name" name="name" maxlength="40" autocomplete="nickname" placeholder="Guest">
+          </div>
+          <div class="guestbook-field guestbook-field-message">
+            <label for="guestbook-message">Message</label>
+            <textarea id="guestbook-message" name="message" rows="2" maxlength="600" required aria-describedby="guestbook-scope"></textarea>
+          </div>
+          <button class="guestbook-send" type="submit" disabled>Send</button>
+          <p class="guestbook-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </main>
-  <footer class="footer wrap">
-    <a href="#top">Back to top</a>
-    <div class="footer-links"><a href="feedback.html">Feedback</a><a href="contact.html">Contact</a></div>
-  </footer>
   <dialog class="project-viewer" aria-label="Project preview">
     <button class="close-viewer" type="button" aria-label="Close project" autofocus>Close <span aria-hidden="true">×</span></button>
     <div class="viewer-content"></div>
@@ -1415,6 +1731,168 @@ addEventListener("scroll", queueWordmark, { passive: true });
 addEventListener("resize", queueWordmark);
 addEventListener("pageshow", queueWordmark);
 wordmarkMotion.addEventListener("change", queueWordmark);
+  </script>
+  <script>
+(() => {
+  const section = document.getElementById("feedback");
+  if (!section) return;
+
+  const form = section.querySelector(".guestbook-form");
+  const nameInput = section.querySelector("#guestbook-name");
+  const messageInput = section.querySelector("#guestbook-message");
+  const sendButton = section.querySelector(".guestbook-send");
+  const list = section.querySelector(".guestbook-messages");
+  const stream = section.querySelector(".guestbook-stream");
+  const status = section.querySelector(".guestbook-status");
+  const earlier = section.querySelector(".guestbook-older");
+  const empty = section.querySelector("[data-feedback-empty]");
+  const storageKey = "rom-retro-guestbook-v1";
+  const endpoint = section.dataset.feedbackEndpoint;
+  let records = [];
+  let cursor = null;
+
+  function makeRecord({ id, name, message, created_at }) {
+    const item = document.createElement("li");
+    item.dataset.messageId = id;
+    const meta = document.createElement("div");
+    meta.className = "guestbook-meta";
+    const author = document.createElement("strong");
+    author.textContent = name;
+    const time = document.createElement("time");
+    const date = new Date(created_at);
+    time.dateTime = date.toISOString();
+    time.textContent = new Intl.DateTimeFormat(undefined, {
+      month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
+    }).format(date);
+    meta.append(author, time);
+    const note = document.createElement("p");
+    note.className = "guestbook-note";
+    note.textContent = message;
+    item.append(meta, note);
+    return item;
+  }
+
+  function render() {
+    list.replaceChildren(...records.map(makeRecord));
+    empty.hidden = records.length > 0;
+    earlier.hidden = cursor === null;
+  }
+
+  function bottom() {
+    stream.scrollTop = stream.scrollHeight;
+  }
+
+  function readLocal() {
+    const saved = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+    return Array.isArray(saved) ? saved.filter(record =>
+      typeof record?.name === "string" &&
+      typeof record?.message === "string" &&
+      Number.isFinite(record?.created_at)
+    ) : [];
+  }
+
+  async function requestFeedback(url, options) {
+    const response = await fetch(url, options);
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(payload.error || "The shared feed is unavailable right now.");
+    }
+    return payload;
+  }
+
+  async function loadFeedback(before = null) {
+    if (!endpoint) {
+      records = readLocal();
+    } else {
+      const url = new URL(endpoint, location.href);
+      if (before !== null) url.searchParams.set("before", before);
+      const data = await requestFeedback(url, { headers: { Accept: "application/json" } });
+      records = before === null ? data.entries : [...data.entries, ...records];
+      cursor = data.before;
+    }
+    render();
+  }
+
+  async function refresh() {
+    try {
+      await loadFeedback();
+      bottom();
+      status.textContent = "";
+    } catch {
+      status.textContent = endpoint ? "The shared feed could not load." : "Browser storage is unavailable.";
+    }
+  }
+
+  if (endpoint) {
+    section.querySelector(".guestbook-scope").textContent = "Site visitors can read posted messages.";
+    empty.textContent = "Loading messages…";
+  }
+  refresh().finally(() => {
+    empty.textContent = "No messages yet.";
+    sendButton.disabled = false;
+  });
+
+  earlier.addEventListener("click", async () => {
+    earlier.disabled = true;
+    const height = stream.scrollHeight;
+    try {
+      await loadFeedback(cursor);
+      stream.scrollTop += stream.scrollHeight - height;
+    } catch {
+      status.textContent = "Earlier messages could not load.";
+    } finally {
+      earlier.disabled = false;
+    }
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const originalName = nameInput.value;
+    const originalMessage = messageInput.value;
+    const name = originalName.trim() || "Guest";
+    const message = originalMessage.trim();
+    if (!message) {
+      status.textContent = "Enter a message before posting.";
+      messageInput.focus();
+      return;
+    }
+
+    sendButton.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    status.textContent = "";
+    try {
+      if (endpoint) {
+        const { entry } = await requestFeedback(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ name, message })
+        });
+        records.push(entry);
+      } else {
+        records = [...readLocal(), {
+          id: Date.now() + "-" + Math.random().toString(36).slice(2),
+          name,
+          message,
+          created_at: Date.now()
+        }];
+        localStorage.setItem(storageKey, JSON.stringify(records));
+      }
+      render();
+      if (messageInput.value === originalMessage) messageInput.value = "";
+      status.textContent = endpoint ? "Message posted to the feed." : "Message saved in this browser.";
+      bottom();
+    } catch (error) {
+      status.textContent = endpoint ? error.message : "This browser could not save the message.";
+    } finally {
+      sendButton.disabled = false;
+      form.removeAttribute("aria-busy");
+    }
+  });
+
+  window.addEventListener("storage", event => {
+    if (!endpoint && event.key === storageKey) refresh();
+  });
+})();
   </script>
 </body>
 </html>
