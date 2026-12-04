@@ -12,8 +12,8 @@ body {
 
 body::before {
   position: fixed;
-  z-index: -1;
-  inset: 0;
+  z-index: -2;
+  inset: -5px;
   pointer-events: none;
   background:
     radial-gradient(ellipse at 32% 34%, transparent 14%, #111114b3 100%),
@@ -24,7 +24,7 @@ body::before {
 
 body::after {
   position: fixed;
-  z-index: 6;
+  z-index: -1;
   inset: -5px;
   pointer-events: none;
   background:
@@ -52,11 +52,11 @@ body::after {
   79% { transform: translate3d(-3px, -2px, 0); }
 }
 
-.film-scrolling .coil-camera {
-  animation: projector-weave 480ms steps(1, end) infinite;
+.film-scrolling body::before {
+  animation: backdrop-weave 480ms steps(1, end) infinite;
 }
 
-@keyframes projector-weave {
+@keyframes backdrop-weave {
   0%, 100% { translate: -2px 1px; }
   14% { translate: 4px -2px; }
   29%, 80% { translate: 0 0; }
@@ -128,5 +128,5 @@ body::after {
 
 @media (prefers-reduced-motion: reduce) {
   body::after { display: none; }
-  .film-scrolling .coil-camera { animation: none; }
+  .film-scrolling body::before { animation: none; }
 }
