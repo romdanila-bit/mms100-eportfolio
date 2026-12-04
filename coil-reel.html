@@ -507,20 +507,6 @@ body {
   .coil-enhanced h1 { font-size: clamp(3.7rem, 14.75vw, 8rem); }
 }
 
-@media (max-width: 38rem) {
-  :root { --rail-width: 40%; --gap: 0.85rem; }
-  .coil-enhanced .scene { align-items: center; }
-  .coil-enhanced .opening { align-items: start; min-height: 96svh; }
-  .coil-enhanced .opening .scene-copy { min-height: 86svh; }
-  .coil-stage { width: 62vw; }
-  .coil-viewport {
-    mask-image: linear-gradient(to right, black 0%, black 55%, transparent 92%);
-  }
-  .coil-enhanced .about, .coil-enhanced .project { min-height: max(20rem, 64svh); }
-  .coil-enhanced .scene-title { font-size: clamp(1.6rem, 6vw, 2.25rem); }
-  .coil-camera { left: 35%; top: var(--coil-center, 33%); --tilt-x: -21deg; --tilt-z: -11deg; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .coil-enhanced .scene { min-height: auto; }
 }
@@ -806,6 +792,17 @@ body {
   background: var(--project-button-hover);
 }
 
+.project-viewer .player-options .viewer-action {
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+.project-viewer .player-options .viewer-action[aria-pressed="true"] {
+  background: var(--project-button-fill);
+  color: var(--project-button-text);
+}
+
 .frame-edge { color: var(--muted); }
 
 .coil-feedback {
@@ -846,15 +843,6 @@ body {
   position: relative;
   z-index: 1;
   max-inline-size: 34rem;
-}
-
-@media (max-width: 38rem) {
-  .coil-feedback {
-    grid-template-columns: minmax(0, 33%) minmax(0, 1fr);
-    gap: 0.65rem;
-  }
-
-  .sequence:not(.coil-enhanced) .coil-feedback > .film-cell { padding: 0 0.35rem; }
 }
 
 .coil-feedback-card {
@@ -1102,12 +1090,88 @@ body {
 .coil-feedback-card [hidden] { display: none !important; }
 
 @media (max-width: 38rem) {
-  .coil-feedback-card .guestbook-form {
+  .sequence > .film-track { display: none; }
+
+  .sequence .scene {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "name" "message" "send" "status";
+    gap: 0;
   }
 
-  .coil-feedback-card .guestbook-send { justify-self: end; }
+  .sequence .scene-copy {
+    grid-column: 1;
+    justify-self: end;
+    inline-size: min(100%, 25rem);
+    text-align: right;
+  }
+
+  .sequence .scene-title, .sequence .scene-copy > p { margin-inline-start: auto; }
+  .sequence .film-cell { padding: 0; }
+
+  .coil-enhanced .opening, .coil-enhanced .about, .coil-enhanced .project {
+    min-block-size: 100svh;
+    align-items: end;
+  }
+
+  .coil-enhanced .opening .scene-copy {
+    position: relative;
+    top: auto;
+    min-height: 0;
+    padding-block: 0 10svh;
+  }
+
+  .opening .scene-copy { align-items: flex-end; }
+  .opening #name { margin-inline: 0; }
+  .opening .hero-intro { max-inline-size: 36ch; }
+
+  .wordmark-enhanced .opening #name::before {
+    display: block;
+    visibility: hidden;
+    content: "ROM";
+  }
+
+  .coil-enhanced h1 { font-size: clamp(4.3rem, 21vw, 7rem); }
+  .coil-enhanced .scene-title { font-size: clamp(1.75rem, 6.6vw, 2.5rem); }
+
+  .coil-enhanced .about { padding-block: 48svh 10svh; }
+  .coil-enhanced .project { padding-block: 0 12svh; }
+  .coil-enhanced :is(.about, .project) .scene-copy { padding-block: 1rem 0; }
+
+  .coil-stage { width: 100vw; }
+
+  .coil-viewport {
+    height: 62svh;
+    perspective: 130vw;
+    perspective-origin: 50% 42%;
+    mask-image: linear-gradient(to bottom, #000 0 81%, transparent 100%);
+  }
+
+  .coil-camera { left: 50%; --tilt-x: -21deg; --tilt-z: -11deg; }
+  .coil-intertitle { background-image: none !important; }
+
+  .coil-feedback {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    min-block-size: 100svh;
+    gap: 1rem;
+    padding-block: 4.75rem 2rem;
+  }
+
+  main > .coil-feedback { width: calc(100% - 2 * var(--padding)); margin-inline: auto; }
+  .coil-feedback > .film-cell { padding: 0; }
+
+  .coil-feedback .feedback-intertitle {
+    display: block;
+    aspect-ratio: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: clamp(1.85rem, 7vw, 2.5rem);
+    text-align: left;
+  }
+
+  .coil-feedback .feedback-intertitle br { display: none; }
+  .coil-feedback > .coil-feedback-card { grid-column: 1; }
 }
   </style>
 </head>
@@ -1279,7 +1343,7 @@ body {
     </section>
     <section class="scene coil-feedback" id="feedback" aria-labelledby="feedback-title">
       <div class="film-cell">
-        <h2 class="film-frame feedback-intertitle" id="feedback-title"><span>Share your<br>feedback</span></h2>
+        <h2 class="film-frame feedback-intertitle" id="feedback-title"><span>Share your<br> feedback</span></h2>
       </div>
       <div class="coil-feedback-card guestbook-window">
         <div class="guestbook-window-bar">
@@ -1417,6 +1481,8 @@ let lastTrigger;
 
 const sequence = document.querySelector(".sequence");
 const scenes = [...sequence.querySelectorAll(".scene")];
+const feedbackScene = document.getElementById("feedback");
+const mobileCoil = window.matchMedia("(max-width: 38rem)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const degrees = 13.6;
 const projectRatio = 9 / 6;
@@ -1455,7 +1521,7 @@ function intertitleArt(heading) {
   context.textBaseline = "middle";
   const [first, , second] = Array.from(heading.firstChild.childNodes, node => node.textContent);
   context.fillText(first, 450, 226, 820);
-  context.fillText(second, 450, 374, 820);
+  context.fillText(second.trim(), 450, 374, 820);
   return canvas.toDataURL();
 }
 
@@ -1513,7 +1579,7 @@ function targetWinding() {
   const y = window.scrollY;
   if (y <= marks[0]) return openingWinding;
   const end = marks.findIndex(mark => mark > y);
-  if (end === -1) return frameAngles[frameAngles.length - 1];
+  if (end === -1) return frameAngles[marks.length - 1];
 
   const start = end - 1;
   const progress = (y - marks[start]) / (marks[end] - marks[start]);
@@ -1610,7 +1676,8 @@ function sizeStock(radius, height, viewportHeight) {
 function sizeCoil() {
   if (!stage.isConnected) return;
 
-  const radius = viewport.clientWidth * 0.47;
+  const mobile = mobileCoil.matches;
+  const radius = viewport.clientWidth * (mobile ? 0.55 : 0.47);
   const height = radius * 0.63;
   const width = facetWidth(radius, degrees);
   const layerGap = Math.min(12, height * 0.028);
@@ -1654,13 +1721,20 @@ function sizeCoil() {
 
   const aboutTitle = scenes[1].querySelector(".scene-title");
   const aboutBounds = aboutTitle.getBoundingClientRect();
-  const headingEnters = Math.max(0, window.scrollY + aboutBounds.top - viewport.clientHeight);
-  const portraitOffset = matchMedia("(max-width: 38rem)").matches ? degrees * 0.9 : degrees * 1.5;
+  const visibleHeight = mobile ? window.innerHeight : viewport.clientHeight;
+  const headingEnters = Math.max(0, window.scrollY + aboutBounds.top - visibleHeight);
+  const portraitOffset = degrees * (mobile ? 0.35 : 1.5);
   openingWinding = frameAngles[1] - portraitOffset;
 
-  marks = scenes.map((scene, index) => {
-    // Hold the opening portrait until the About Me heading comes into view.
-    if (!index) return headingEnters;
+  const reelScenes = mobile ? scenes.slice(0, -1) : scenes;
+  marks = reelScenes.map((scene, index) => {
+    // Hold the opening portrait until About Me comes into view.
+    if (!index) {
+      const aboutStart = window.scrollY + scenes[1].getBoundingClientRect().top;
+      return mobile ? Math.max(0, Math.min(headingEnters, aboutStart - 1)) : headingEnters;
+    }
+    // On phones, the art sits above copy that is aligned to the bottom of each scene.
+    if (mobile) return window.scrollY + scene.getBoundingClientRect().top;
     const focalPoint = scene.querySelector(".scene-title, .coil-feedback-card") ?? scene;
     const bounds = focalPoint.getBoundingClientRect();
     return window.scrollY + bounds.top + bounds.height / 2 - midpoint;
@@ -1673,6 +1747,13 @@ function sizeCoil() {
 }
 
 function configureCoil() {
+  // The same form follows the strip on phones and accompanies its last frame elsewhere.
+  if (mobileCoil.matches) {
+    if (feedbackScene.parentElement === sequence) sequence.after(feedbackScene);
+  } else if (feedbackScene.parentElement !== sequence) {
+    sequence.append(feedbackScene);
+  }
+
   if (reducedMotion.matches || !CSS.supports("transform-style", "preserve-3d")) {
     stage.remove();
     sequence.classList.remove("coil-enhanced");
@@ -1681,7 +1762,7 @@ function configureCoil() {
     previousFrameTime = null;
     return;
   }
-  sequence.prepend(stage);
+  if (!stage.isConnected) sequence.prepend(stage);
   sequence.classList.add("coil-enhanced");
   sizeCoil();
 }
@@ -1705,6 +1786,7 @@ window.addEventListener("scroll", () => {
 window.addEventListener("resize", sizeCoil);
 window.addEventListener("pageshow", sizeCoil);
 reducedMotion.addEventListener("change", configureCoil);
+mobileCoil.addEventListener("change", configureCoil);
 
 if (typeof dialog.showModal === "function") {
   function openProject(trigger, opener = trigger) {
