@@ -614,6 +614,19 @@ body {
   min-inline-size: 1px;
 }
 
+.wordmark-enhanced #name::after {
+  position: fixed;
+  z-index: 4;
+  inset: 0 auto auto var(--bookmark-left, 0px);
+  width: var(--bookmark-width, 0px);
+  height: var(--bookmark-height, 0px);
+  transform: translate3d(0, var(--bookmark-offset, -100%), 0);
+  background: #050505;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+  pointer-events: none;
+  content: "";
+}
+
 .wordmark-enhanced .wordmark {
   position: fixed;
   z-index: 5;
@@ -774,11 +787,11 @@ body {
   --ground: #0b0b0c;
   --paper: #f5bc36;
   --muted: #ddab55;
-  --accent: #df3126;
+  --accent: #77a9d2;
   --line: #ffffff24;
-  --project-button-fill: #b3231b;
+  --project-button-fill: #315c87;
   --project-button-text: #fff3e4;
-  --project-button-hover: #c32d23;
+  --project-button-hover: #3e6b97;
 }
 
 body {
@@ -798,7 +811,7 @@ body {
 .project-viewer {
   --paper: #f5bc36;
   --muted: #ddab55;
-  --accent: #df3126;
+  --accent: #77a9d2;
   --line: #63503b;
   background: #191716;
 }
@@ -2101,22 +2114,39 @@ configureCoil();
   <script>
 const heading = document.getElementById("name");
 const wordmark = heading.querySelector(".wordmark");
+const wordmarkInitial = wordmark.querySelector(".wordmark-initial");
+const wordmarkCopy = heading.parentElement;
+const wordmarkOpening = wordmarkCopy.closest(".opening");
 const wordmarkMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let wordmarkFrame;
 
 function positionWordmark() {
   wordmarkFrame = undefined;
-  const travel = Math.max(110, Math.min(320, innerHeight * 0.43));
+  const travel = Math.max(240, Math.min(680, innerHeight * 0.76));
   const fraction = Math.min(1, Math.max(0, scrollY / travel));
-  const progress = wordmarkMotion.matches ? Number(fraction > 0.12) : 1 - (1 - fraction) ** 2;
+  const progress = wordmarkMotion.matches ? Number(fraction > 0.12) : fraction;
   const narrow = innerWidth <= 608;
   const dockX = narrow ? 16 : Math.min(32, innerWidth * 0.025);
   const dockY = narrow ? 14 : 20;
   const dockSize = narrow ? 74 : 92;
-  const dockScale = dockSize / parseFloat(getComputedStyle(heading).fontSize);
+  const typography = getComputedStyle(heading);
+  const dockScale = dockSize / parseFloat(typography.fontSize);
+  const dockedLetterWidth = (wordmarkInitial.offsetWidth - (parseFloat(typography.letterSpacing) || 0)) * dockScale;
+  const bookmarkWidth = Math.round(dockSize * 0.96);
+  const bookmarkHeight = Math.round(dockY + dockSize * 1.14);
+  const bookmarkLeft = Math.max(6, dockX + (dockedLetterWidth - bookmarkWidth) / 2);
   const origin = heading.getBoundingClientRect();
+  // Keep the start anchored to the landing layout while the page itself moves.
+  const stickyOffset = getComputedStyle(wordmarkCopy).position === "sticky"
+    ? wordmarkCopy.getBoundingClientRect().top - wordmarkOpening.getBoundingClientRect().top
+    : 0;
+  const landingY = origin.top + scrollY - stickyOffset;
   const x = origin.left + (dockX - origin.left) * progress;
-  const y = origin.top + (dockY - origin.top) * progress;
+  const y = landingY + (dockY - landingY) * progress;
+  heading.style.setProperty("--bookmark-left", `${bookmarkLeft}px`);
+  heading.style.setProperty("--bookmark-width", `${bookmarkWidth}px`);
+  heading.style.setProperty("--bookmark-height", `${bookmarkHeight}px`);
+  heading.style.setProperty("--bookmark-offset", `${-bookmarkHeight * (1 - progress)}px`);
   wordmark.style.setProperty("--wordmark-x", `${x}px`);
   wordmark.style.setProperty("--wordmark-y", `${y}px`);
   wordmark.style.setProperty("--wordmark-scale", String(1 + (dockScale - 1) * progress));
