@@ -232,6 +232,24 @@ a.viewer-action,
   .coil-stage { inset-inline-start: 0; }
 }
 
+@media (width > 75rem) and (not ((width <= 86rem) and (orientation: landscape) and (any-pointer: coarse) and (height >= 38rem))) {
+  .sequence .scene-copy {
+    margin-inline-end: clamp(0.75rem, 1.4vw, 1.5rem);
+    text-align: right;
+  }
+
+  .sequence .scene-copy > :is(.scene-title, p) { margin-inline-start: auto; }
+
+  .sequence .opening .scene-copy { align-items: flex-end; }
+  .sequence .opening #name { margin-inline: 0; }
+
+  .wordmark-enhanced .sequence .opening #name::before {
+    display: block;
+    visibility: hidden;
+    content: "ROM";
+  }
+}
+
 @media (max-width: 38rem) {
   body::before {
     background-image:
