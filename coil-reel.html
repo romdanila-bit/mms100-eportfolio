@@ -246,9 +246,10 @@ h1 {
 
 .scene-copy > p:not(.hero-intro) { max-width: 49ch; }
 .scene-copy > p + p:not(.hero-intro) { margin-top: 0.65rem; }
-.about .scene-copy > p:not(.scene-lede) { color: var(--muted); }
-
-.about .scene-copy > p { font-size: clamp(1rem, 1.7vw, 1.2rem); }
+.about .scene-copy > p {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+}
 .scene-lede { margin-top: 0.95rem; }
 
 .viewer-action, .close-viewer {
@@ -1248,7 +1249,7 @@ body {
   .coil-feedback > .feedback-panel { grid-column: 1; }
 }
   </style>
-  <link rel="stylesheet" href="reel-cinema.css?v=corner-tabs">
+  <link rel="stylesheet" href="reel-cinema.css?v=reel-smoke">
   <style>
 @media (38rem < width <= 75rem) and (orientation: portrait),
        (38rem < width <= 75rem) and (orientation: landscape) and (height >= 38rem),
@@ -1393,6 +1394,7 @@ body {
   </style>
 </head>
 <body>
+  <div class="reel-smoke" aria-hidden="true"></div>
   <a class="skip" href="#about">Skip to About me</a>
   <a class="skip" href="#works">Skip to Creative works</a>
   <a class="skip" href="#feedback">Skip to feedback</a>

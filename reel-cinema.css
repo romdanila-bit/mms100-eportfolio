@@ -14,7 +14,7 @@ body {
 
 body::before {
   position: fixed;
-  z-index: -2;
+  z-index: -3;
   inset: -5px;
   pointer-events: none;
   background:
@@ -22,6 +22,49 @@ body::before {
     linear-gradient(90deg, #20202233 0%, #18181b52 53%, #101012a8 100%),
     url("reel-concrete.jpg") center / 896px 896px repeat;
   content: "";
+}
+
+.reel-smoke {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reel-smoke::before,
+.reel-smoke::after {
+  position: absolute;
+  inset: -24%;
+  content: "";
+}
+
+.reel-smoke::before {
+  background:
+    radial-gradient(ellipse 38% 10% at 20% 32%, #c8d1cb29, #c8d1cb0b 54%, transparent 100%),
+    radial-gradient(ellipse 29% 8% at 49% 42%, #bac4be26, transparent 100%),
+    radial-gradient(ellipse 39% 11% at 81% 54%, #c8d1cb24, transparent 100%),
+    radial-gradient(ellipse 32% 8% at 40% 73%, #c1c9c421, transparent 100%);
+  transform: translate3d(-8%, 8%, 0) rotate(-14deg);
+  animation: smoke-drift 26s ease-in-out infinite alternate;
+}
+
+.reel-smoke::after {
+  background:
+    radial-gradient(ellipse 32% 8% at 29% 63%, #c9cdc629, transparent 100%),
+    radial-gradient(ellipse 26% 7% at 51% 52%, #aab8b01c, transparent 100%),
+    radial-gradient(ellipse 36% 9% at 77% 35%, #c9cdc623, transparent 100%),
+    radial-gradient(ellipse 28% 6% at 67% 77%, #b9c7bd1c, transparent 100%);
+  transform: translate3d(7%, 10%, 0) rotate(11deg);
+  animation: smoke-rise 33s ease-in-out infinite alternate;
+}
+
+@keyframes smoke-drift {
+  to { transform: translate3d(9%, -10%, 0) rotate(-22deg); }
+}
+
+@keyframes smoke-rise {
+  to { transform: translate3d(-10%, -7%, 0) rotate(3deg); }
 }
 
 body::after {
@@ -203,5 +246,7 @@ a.viewer-action,
 
 @media (prefers-reduced-motion: reduce) {
   body::after { display: none; }
-  .film-scrolling body::before { animation: none; }
+  .film-scrolling body::before,
+  .reel-smoke::before,
+  .reel-smoke::after { animation: none; }
 }
