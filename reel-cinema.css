@@ -1,8 +1,7 @@
 :root {
-  --display-face: "Elsie", Georgia, serif;
-  --gothic-face: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
+  --reel-face: "Elsie", Georgia, serif;
   --ground: #262628;
-  font-family: var(--gothic-face);
+  font-family: var(--reel-face);
 }
 
 body {
@@ -69,7 +68,6 @@ body::after {
 .viewer-content h2,
 .feedback-intertitle h2,
 .coil-feedback-card .guestbook-window-bar h3 {
-  font-family: var(--display-face);
   font-synthesis: none;
 }
 
@@ -85,19 +83,20 @@ body::after {
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.1;
-  text-transform: uppercase;
   text-wrap: balance;
 }
 
 .scene-title { max-width: 100%; }
 .coil-enhanced .scene-title { font-size: clamp(2rem, 4vw, 4.3rem); }
 .viewer-content h2 { max-width: 25ch; }
-.feedback-intertitle h2 { font-weight: 400; }
+.feedback-intertitle :is(h2, p) { font-weight: 400; }
 .coil-feedback-card .guestbook-window-bar h3 { font-size: 1.17rem; font-weight: 400; }
+
+strong, b { font-weight: 900; }
 
 .hero-intro { font-size: clamp(1.1rem, 1.6vw, 1.34rem); }
 .project-subtitle { font-size: clamp(1.06rem, 1.52vw, 1.25rem); }
-.frame-edge, .project-kind { font-family: var(--gothic-face); }
+.frame-edge, .project-kind { font-family: var(--reel-face); }
 .viewer-action, .project-open, .close-viewer { font-size: 0.98rem; }
 .coil-feedback-card :is(.guestbook-scope, .guestbook-form label) { font-size: 0.94rem; }
 
