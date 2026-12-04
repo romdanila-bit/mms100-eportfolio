@@ -25,6 +25,9 @@
     wordmark.style.setProperty("--studio-wordmark-y", `${origin.top + (dockY - origin.top) * progress}px`);
     wordmark.style.setProperty("--studio-wordmark-scale", 1 + (dockScale - 1) * progress);
 
+    const stageTop = stage.getBoundingClientRect().top;
+    const entry = reduced.matches ? 1 : clamp((innerHeight - stageTop) / (innerHeight * 0.62));
+    stills.style.setProperty("--studio-laptop-entry", entry.toFixed(3));
     const span = Math.max(1, stills.offsetHeight - stage.offsetHeight);
     const reveal = clamp(-stills.getBoundingClientRect().top / span);
     for (const [index, panel] of windows.entries()) {
@@ -223,6 +226,12 @@
     const eased = offset * offset * (3 - 2 * offset);
     const position = positions[start] + (positions[end] - positions[start]) * eased;
     rail.style.setProperty("--desktop-offset", `${-position}px`);
+    // The front screen stays flat when it reaches center; neighboring screens sit farther back.
+    for (const [index, card] of cards.entries()) {
+      const distance = Math.min(1, Math.max(-1, index - progress));
+      card.style.setProperty("--desktop-depth", String(Math.abs(distance)));
+      card.style.setProperty("--desktop-yaw", `${-distance * 12}deg`);
+    }
     select(Math.round(progress));
   }
 
