@@ -473,22 +473,6 @@ body {
 }
 
 
-.coil-youtube-plane {
-  position: absolute;
-  visibility: hidden;
-  backface-visibility: hidden;
-}
-
-.coil-youtube-plane.is-visible { visibility: visible; }
-
-.coil-youtube-plane iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #17120e;
-}
-
 .coil-video-slice {
   position: absolute;
   inset: 0;
@@ -499,11 +483,11 @@ body {
 }
 
 .coil-video-source {
-  position: absolute;
-  inset: 0 auto auto 0;
+  position: fixed;
+  inset: auto auto 0 0;
   width: 1px;
   height: 1px;
-  opacity: 0;
+  opacity: 0.001;
   pointer-events: none;
 }
 
@@ -1633,314 +1617,213 @@ let coilFrame = 0;
 let previousFrameTime = null;
 
 const coilPreviewConnection = navigator.connection;
-
-function canPreviewCoilProject(project, tolerance = degrees * 1.25) {
-  return stage.isConnected && !document.hidden && !dialog.open &&
-    !reducedMotion.matches && !coilPreviewConnection?.saveData &&
-    scenes[active]?.id === project &&
-    Math.abs(winding - frameAngles[active]) <= tolerance;
-}
-
-const nativePreviewSources = new Map([
-  ["visual-narrative", "retro-child-rights-preview.mp4"],
-]);
-const nativePreviewFacets = new Map([...nativePreviewSources.keys()].map(project => [
-  project, facets.filter(facet => facet.tile.dataset.project === project),
-]));
-const nativePreviewUnavailable = new Set();
-let nativePreviewProject;
-let nativePreviewVideo;
-let nativePreviewSlices = [];
+const nativePreviewSources = new Map([["four-waves", "reel-four-waves-preview.mp4"], ["visual-narrative", "reel-child-rights-preview.mp4"], ["nasabi-rin", "reel-nasabi-teaser-preview.mp4"]]);
+const nativePreviews = [...nativePreviewSources].map(([project, source]) => ({
+  facets: facets.filter(facet => facet.tile.dataset.project === project),
+  source,
+  session: null,
+  unavailable: false,
+  autoplayBlocked: false,
+})).filter(preview => preview.facets.length);
 let nativePreviewSize;
-let nativePreviewWanted = false;
-let nativePreviewFrame = null;
-let nativePreviewMediaTime = -1;
-let nativePreviewLastPaint = -Infinity;
+let nativePreviewCheck = null;
 
 function sizeNativeCoilPreview(facetWidth, pictureHeight, projectWidth) {
   nativePreviewSize = { facetWidth, pictureHeight, projectWidth };
+  for (const { session } of nativePreviews) {
+    if (session) sizeNativeCoilSlices(session);
+  }
+}
+
+function sizeNativeCoilSlices(session) {
+  const { facetWidth, pictureHeight } = nativePreviewSize;
   const sliceWidth = facetWidth + 0.7;
   const scale = Math.min(window.devicePixelRatio || 1, 1.5);
-  for (const { canvas, context } of nativePreviewSlices) {
+  for (const { canvas, context } of session.slices) {
     canvas.width = Math.max(1, Math.round(sliceWidth * scale));
     canvas.height = Math.max(1, Math.round(pictureHeight * scale));
     context.setTransform(canvas.width / sliceWidth, 0, 0, canvas.height / pictureHeight, 0, 0);
     canvas.hidden = true;
   }
-  nativePreviewMediaTime = -1;
-  nativePreviewLastPaint = -Infinity;
+  session.mediaTime = -1;
+  session.lastPaint = -Infinity;
 }
 
-function stopNativeCoilPreview() {
-  if (nativePreviewFrame !== null) {
-    cancelAnimationFrame(nativePreviewFrame);
-    nativePreviewFrame = null;
-  }
-  nativePreviewVideo?.pause();
-  for (const { canvas } of nativePreviewSlices) canvas.hidden = true;
-  nativePreviewMediaTime = -1;
-  nativePreviewLastPaint = -Infinity;
+function pauseNativeCoilPreview(session) {
+  if (!session.wanted) return;
+  session.wanted = false;
+  cancelAnimationFrame(session.frame);
+  session.frame = null;
+  session.video.pause();
+  for (const { canvas } of session.slices) canvas.hidden = true;
+  session.mediaTime = -1;
+  session.lastPaint = -Infinity;
 }
 
-function disconnectNativeCoilPreview() {
-  nativePreviewWanted = false;
-  stopNativeCoilPreview();
-  const video = nativePreviewVideo;
-  nativePreviewVideo = undefined;
-  nativePreviewProject = undefined;
-  if (video) {
-    video.removeAttribute("src");
-    video.load();
-    video.remove();
-  }
-  for (const { canvas } of nativePreviewSlices) canvas.remove();
-  nativePreviewSlices = [];
+function releaseNativeCoilPreview(preview) {
+  const { session } = preview;
+  if (!session) return;
+  preview.session = null;
+  pauseNativeCoilPreview(session);
+  session.video.removeAttribute("src");
+  session.video.load();
+  session.video.remove();
+  for (const { canvas } of session.slices) canvas.remove();
 }
 
-function renderNativeCoilPreview(time) {
-  nativePreviewFrame = null;
-  if (!nativePreviewWanted || nativePreviewVideo.paused) return;
+function disableNativeCoilPreview(preview) {
+  preview.unavailable = true;
+  releaseNativeCoilPreview(preview);
+}
 
-  const mediaTime = nativePreviewVideo.currentTime;
-  if (time - nativePreviewLastPaint >= 1000 / 32 && mediaTime !== nativePreviewMediaTime &&
-      nativePreviewVideo.readyState >= 2 && nativePreviewVideo.videoWidth && nativePreviewVideo.videoHeight) {
-    const { facetWidth, pictureHeight, projectWidth } = nativePreviewSize;
-    const aspect = nativePreviewVideo.videoWidth / nativePreviewVideo.videoHeight;
-    const imageWidth = Math.min(projectWidth, pictureHeight * aspect);
-    const imageHeight = imageWidth / aspect;
-    const y = (pictureHeight - imageHeight) / 2;
-    for (const { canvas, context, segment, facetsPerFrame } of nativePreviewSlices) {
-      const x = (facetsPerFrame * facetWidth - imageWidth) / 2 - segment * facetWidth;
-      context.clearRect(0, 0, facetWidth + 0.7, pictureHeight);
-      context.drawImage(nativePreviewVideo, x, y, imageWidth, imageHeight);
-      canvas.hidden = false;
+function requestNativeCoilPreviewFrame(session) {
+  if (session.frame !== null || !session.wanted || session.video.paused) return;
+  // Sample through animation frames so composing the strip is independent of
+  // the small decoder element's own compositor visibility.
+  session.frame = requestAnimationFrame(time => {
+    session.frame = null;
+    if (!session.wanted || session.video.paused) return;
+    const video = session.video;
+    if (time - session.lastPaint >= 1000 / 32 && video.currentTime !== session.mediaTime &&
+        video.readyState >= 2 && video.videoWidth && video.videoHeight) {
+      const { facetWidth, pictureHeight, projectWidth } = nativePreviewSize;
+      const aspect = video.videoWidth / video.videoHeight;
+      const imageWidth = Math.min(projectWidth, pictureHeight * aspect);
+      const imageHeight = imageWidth / aspect;
+      const y = (pictureHeight - imageHeight) / 2;
+      for (const { canvas, context, segment, facetsPerFrame } of session.slices) {
+        const x = (facetsPerFrame * facetWidth - imageWidth) / 2 - segment * facetWidth;
+        context.clearRect(0, 0, facetWidth + 0.7, pictureHeight);
+        context.drawImage(video, x, y, imageWidth, imageHeight);
+        canvas.hidden = false;
+      }
+      session.mediaTime = video.currentTime;
+      session.lastPaint = time;
     }
-    nativePreviewMediaTime = mediaTime;
-    nativePreviewLastPaint = time;
-  }
-  requestNativeCoilPreviewFrame();
+    requestNativeCoilPreviewFrame(session);
+  });
 }
 
-function requestNativeCoilPreviewFrame() {
-  if (nativePreviewFrame !== null || !nativePreviewWanted || nativePreviewVideo.paused) return;
-  // Sample with rAF: the transparent source may not submit compositor frames.
-  nativePreviewFrame = requestAnimationFrame(renderNativeCoilPreview);
-}
-
-function disableNativeCoilPreview(project) {
-  nativePreviewUnavailable.add(project);
-  disconnectNativeCoilPreview();
-}
-
-function prepareNativeCoilPreview(project) {
-  const slices = nativePreviewFacets.get(project).map(facet => {
+function prepareNativeCoilPreview(preview) {
+  const slices = preview.facets.map(facet => {
     const canvas = document.createElement("canvas");
     canvas.className = "coil-video-slice";
     canvas.hidden = true;
     return { ...facet, canvas, context: canvas.getContext("2d") };
   });
-  if (!slices.length || slices.some(slice => !slice.context)) return false;
-
-  nativePreviewSlices = slices;
-  sizeNativeCoilPreview(nativePreviewSize.facetWidth, nativePreviewSize.pictureHeight, nativePreviewSize.projectWidth);
-  for (const { picture, canvas } of slices) picture.append(canvas);
+  if (slices.some(slice => !slice.context)) return null;
 
   const video = document.createElement("video");
   video.className = "coil-video-source";
+  video.setAttribute("aria-hidden", "true");
+  video.setAttribute("muted", "");
   video.defaultMuted = true;
   video.muted = true;
+  video.setAttribute("playsinline", "");
   video.playsInline = true;
   video.loop = true;
   video.preload = "none";
-  video.addEventListener("playing", () => {
-    if (nativePreviewVideo === video) requestNativeCoilPreviewFrame();
-  });
+
+  const session = { video, slices, wanted: false, frame: null, mediaTime: -1, lastPaint: -Infinity };
+  preview.session = session;
+  video.addEventListener("playing", () => requestNativeCoilPreviewFrame(session));
   video.addEventListener("error", () => {
-    if (nativePreviewVideo === video) disableNativeCoilPreview(project);
+    if (preview.session === session) disableNativeCoilPreview(preview);
   });
-  nativePreviewVideo = video;
-  nativePreviewProject = project;
-  video.src = nativePreviewSources.get(project);
-  stage.append(video);
-  return true;
+  sizeNativeCoilSlices(session);
+  for (const { picture, canvas } of slices) picture.append(canvas);
+  document.body.append(video);
+  video.src = preview.source;
+  return session;
 }
 
-function syncNativeCoilPreview() {
-  const project = scenes[active]?.id;
-  if (nativePreviewProject && (nativePreviewProject !== project || !stage.isConnected)) {
-    disconnectNativeCoilPreview();
-  }
-  const wanted = Boolean(nativePreviewSize) && nativePreviewSources.has(project) &&
-    !nativePreviewUnavailable.has(project) && canPreviewCoilProject(project);
-  if (wanted === nativePreviewWanted) return;
-  nativePreviewWanted = wanted;
-  if (!wanted) {
-    stopNativeCoilPreview();
+function playNativeCoilPreview(preview) {
+  const session = preview.session ?? prepareNativeCoilPreview(preview);
+  if (!session) {
+    disableNativeCoilPreview(preview);
     return;
   }
-  if (!nativePreviewVideo && !prepareNativeCoilPreview(project)) {
-    disableNativeCoilPreview(project);
-    return;
-  }
-
-  const video = nativePreviewVideo;
-  video.play().then(() => {
-    if (nativePreviewVideo === video) requestNativeCoilPreviewFrame();
-  }).catch(error => {
-    if (nativePreviewVideo === video && nativePreviewWanted && error.name !== "AbortError") {
-      disableNativeCoilPreview(project);
+  if (session.wanted) return;
+  session.wanted = true;
+  session.video.play().then(() => requestNativeCoilPreviewFrame(session)).catch(error => {
+    if (preview.session !== session || !session.wanted || error.name === "AbortError") return;
+    if (error.name === "NotAllowedError") {
+      preview.autoplayBlocked = true;
+      releaseNativeCoilPreview(preview);
+    } else {
+      disableNativeCoilPreview(preview);
     }
   });
 }
 
-function syncCoilPreviews() {
-  syncNativeCoilPreview();
-  syncWavesPreview();
+function isNativeCoilPreviewVisible(preview, clip) {
+  // Use a smaller exit threshold to avoid toggling playback at the viewport edge.
+  const playing = preview.session?.wanted;
+  return preview.facets.some(({ picture, angle }) => {
+    const facing = Math.cos((angle - winding) * Math.PI / 180);
+    if (facing < (playing ? 0.16 : 0.24)) return false;
+    const bounds = picture.getBoundingClientRect();
+    const width = Math.min(bounds.right, clip.right) - Math.max(bounds.left, clip.left);
+    const height = Math.min(bounds.bottom, clip.bottom) - Math.max(bounds.top, clip.top);
+    return width >= (playing ? 8 : 13) && height >= (playing ? 15 : 24) &&
+      width * height >= bounds.width * bounds.height * (playing ? 0.10 : 0.16);
+  });
 }
 
+function refreshNativeCoilPreviews() {
+  const bounds = viewport.getBoundingClientRect();
+  const mobile = mobileCoil.matches;
+  // Ignore the nearly transparent edge of the stage's CSS mask.
+  const clip = {
+    left: Math.max(0, bounds.left),
+    right: Math.min(document.documentElement.clientWidth, bounds.left + bounds.width * (mobile ? 1 : 0.93)),
+    top: Math.max(0, bounds.top),
+    bottom: Math.min(window.innerHeight, bounds.top + bounds.height * (mobile ? 0.94 : 1)),
+  };
+  for (const preview of nativePreviews) {
+    const visible = isNativeCoilPreviewVisible(preview, clip);
+    if (visible && !preview.unavailable && !preview.autoplayBlocked) playNativeCoilPreview(preview);
+    else releaseNativeCoilPreview(preview);
+  }
+}
+
+function nativeCoilPlaybackAllowed() {
+  return stage.isConnected && !reducedMotion.matches && !coilPreviewConnection?.saveData;
+}
+
+function syncCoilPreviews() {
+  const allowed = nativeCoilPlaybackAllowed();
+  if (!allowed || document.hidden || dialog.open) {
+    cancelAnimationFrame(nativePreviewCheck);
+    nativePreviewCheck = null;
+    for (const preview of nativePreviews) {
+      if (!allowed) releaseNativeCoilPreview(preview);
+      else if (preview.session) pauseNativeCoilPreview(preview.session);
+    }
+    return;
+  }
+  if (!nativePreviewSize || nativePreviewCheck !== null) return;
+
+  nativePreviewCheck = requestAnimationFrame(() => {
+    nativePreviewCheck = null;
+    refreshNativeCoilPreviews();
+  });
+}
+
+window.addEventListener("click", () => {
+  if (!nativePreviewSize || !nativeCoilPlaybackAllowed() || document.hidden || dialog.open ||
+      !nativePreviews.some(preview => preview.autoplayBlocked)) return;
+  // Retry inside a visitor gesture if the browser blocked initial autoplay.
+  for (const preview of nativePreviews) preview.autoplayBlocked = false;
+  refreshNativeCoilPreviews();
+}, { capture: true, passive: true });
+window.addEventListener("scroll", syncCoilPreviews, { passive: true });
 document.addEventListener("visibilitychange", syncCoilPreviews);
 coilPreviewConnection?.addEventListener?.("change", syncCoilPreviews);
 new MutationObserver(syncCoilPreviews).observe(dialog, {
   attributes: true,
   attributeFilter: ["open"],
 });
-
-const wavesFrame = scenes.findIndex(scene => scene.id === "four-waves");
-const wavesVideoId = "quPdZDWmPRs";
-const wavesPlane = document.createElement("div");
-wavesPlane.className = "coil-youtube-plane";
-let wavesFit = false;
-let wavesApi;
-let wavesSession;
-let wavesDelay;
-let wavesUnavailable = false;
-
-function loadWavesPlayer() {
-  if (window.YT?.Player) return Promise.resolve(window.YT);
-  if (wavesApi) return wavesApi;
-
-  wavesApi = new Promise((resolve, reject) => {
-    const timer = window.setTimeout(() => reject(new Error("YouTube player timed out")), 10000);
-    const previous = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      window.clearTimeout(timer);
-      resolve(window.YT);
-      previous?.();
-    };
-
-    const script = document.createElement("script");
-    script.src = "https://www.youtube.com/iframe_api";
-    script.async = true;
-    script.addEventListener("error", () => {
-      window.clearTimeout(timer);
-      reject(new Error("YouTube player unavailable"));
-    }, { once: true });
-    document.head.append(script);
-  });
-  return wavesApi;
-}
-
-function canPreviewWaves() {
-  return wavesFit && !wavesUnavailable && canPreviewCoilProject("four-waves", degrees * 0.6);
-}
-
-function removeWavesPreview() {
-  window.clearTimeout(wavesDelay);
-  wavesDelay = undefined;
-  if (!wavesSession) return;
-  const session = wavesSession;
-  wavesSession = undefined;
-  window.clearTimeout(session.timeout);
-  session.observer?.disconnect();
-  session.player?.destroy();
-  wavesPlane.replaceChildren();
-  wavesPlane.classList.remove("is-visible");
-  wavesPlane.remove();
-}
-
-async function showWavesPreview() {
-  const session = {};
-  wavesSession = session;
-
-  function fallBack() {
-    if (wavesSession !== session) return;
-    wavesUnavailable = true;
-    removeWavesPreview();
-  }
-
-  try {
-    const api = await loadWavesPlayer();
-    if (wavesSession !== session) return;
-    if (!canPreviewWaves()) {
-      removeWavesPreview();
-      return;
-    }
-
-    const url = new URL(`https://www.youtube-nocookie.com/embed/${wavesVideoId}`);
-    url.search = new URLSearchParams({
-      enablejsapi: "1",
-      origin: window.location.origin,
-      playsinline: "1",
-      start: "41",
-      rel: "0",
-    });
-    const iframe = document.createElement("iframe");
-    iframe.src = url.href;
-    iframe.title = "Four Waves of Feminism video preview";
-    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    wavesPlane.append(iframe);
-    ribbon.append(wavesPlane);
-    session.timeout = window.setTimeout(fallBack, 10000);
-    session.player = new api.Player(iframe, {
-      events: {
-        onReady(event) {
-          if (wavesSession !== session || !canPreviewWaves()) return;
-          window.clearTimeout(session.timeout);
-          wavesPlane.classList.add("is-visible");
-          event.target.mute();
-
-          // Let the official player keep its own controls and only autoplay while visible.
-          session.observer = new IntersectionObserver(([entry]) => {
-            if (wavesSession !== session) return;
-            if (entry.intersectionRatio > 0.5 && canPreviewWaves()) {
-              event.target.playVideo();
-            } else {
-              event.target.pauseVideo();
-            }
-          }, { threshold: [0.51] });
-          session.observer.observe(iframe);
-        },
-        onAutoplayBlocked: fallBack,
-        onError: fallBack,
-      },
-    });
-  } catch {
-    fallBack();
-  }
-}
-
-function syncWavesPreview() {
-  if (!canPreviewWaves()) {
-    removeWavesPreview();
-  } else if (!wavesSession && wavesDelay === undefined) {
-    wavesDelay = window.setTimeout(() => {
-      wavesDelay = undefined;
-      if (canPreviewWaves()) showWavesPreview();
-    }, 180);
-  }
-}
-
-function sizeWavesPreview(radius, projectWidth, slant) {
-  const videoHeight = projectWidth * 9 / 16;
-  wavesFit = wavesFrame >= 0 && projectWidth >= 200 && videoHeight >= 200 &&
-    "IntersectionObserver" in window;
-  if (!wavesFit) return;
-  // A single player sits in front of the four curved facets while this frame faces forward.
-  const frontRadius = radius / Math.cos(degrees * Math.PI / 360) + 2;
-  placeFacet(wavesPlane, frameAngles[wavesFrame], frontRadius, videoHeight, projectWidth, slant);
-}
 
 function targetWinding() {
   const y = window.scrollY;
@@ -2067,7 +1950,6 @@ function sizeCoil() {
   const pictureHeight = height * imageHeightShare;
   const projectWidth = pictureHeight * projectRatio;
   const projectMargin = (projectFacets * width - projectWidth) / 2;
-  sizeWavesPreview(radius, projectWidth, slant);
   sizeNativeCoilPreview(width, pictureHeight, projectWidth);
 
   for (const { tile, angle, picture, aspect, framed, segment, facetsPerFrame } of facets) {
