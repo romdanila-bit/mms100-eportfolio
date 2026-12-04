@@ -670,32 +670,12 @@ body {
   background: var(--project-button-hover, #482a18);
 }
 
-.wordmark-enhanced .wordmark {
-  isolation: isolate;
-}
-
-.wordmark-enhanced .wordmark::before {
-  position: absolute;
-  z-index: -1;
-  inset: -0.19em -0.38em -0.24em;
-  border-radius: 0.24em;
-  background: var(--wordmark-backplate, #c9973b);
-  opacity: 0;
-  pointer-events: none;
-  content: "";
-  transition: opacity 150ms ease;
-}
-
-.wordmark-enhanced .wordmark.is-docked::before {
-  opacity: 1;
-}
-
 @media (max-width: 38rem) {
   .project-open { margin-top: 0.82rem; min-height: 2.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-open, .wordmark-enhanced .wordmark::before { transition: none; }
+  .project-open { transition: none; }
 }
 
 :root {
@@ -710,7 +690,6 @@ body {
   --project-button-fill: #432514;
   --project-button-text: #fff0cd;
   --project-button-hover: #602d11;
-  --wordmark-backplate: #ddaf58;
 }
 
 body {

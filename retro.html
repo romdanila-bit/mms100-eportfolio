@@ -3,230 +3,197 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#231d24">
-<meta name="description" content="Rom Danila’s multimedia portfolio. Explore stills, short films, and interactives in a retro media room.">
-<title>ROM · Media Room</title>
-<link rel="stylesheet" href="retro.css?v=2">
-<script src="retro.js" defer></script>
+<meta name="theme-color" content="#f2f2ef">
+<meta name="description" content="Rom Danila’s multimedia portfolio. Explore still works, films, and interactive projects.">
+<title>ROM · Multimedia Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
 </head>
 <body>
-<a class="retro-skip" href="#stills">Skip to projects</a>
-<header class="room-nav" aria-label="Media room">
-  <a class="room-brand" href="#top">ROM <span>Media Room</span></a>
-  <nav aria-label="Portfolio sections">
-    <a href="#stills">Stills</a>
-    <a href="#screening">Films</a>
-    <a href="#interactives">Interactives</a>
-    <a href="#feedback">Feedback</a>
-  </nav>
-</header>
+<a class="studio-skip" href="#stills">Skip to projects</a>
 <main>
-  <section class="room-intro" id="top" aria-labelledby="intro-title">
-    <div class="room-intro-sticky">
-      <div class="room-welcome">
-        <h1 id="intro-title">ROM</h1>
-        <p>Hi, I’m Rom Danila. Welcome to my collection of all the creative outputs I made and the things I’ve learned from each of them.</p>
-      </div>
+  <section class="studio-intro" id="top" aria-labelledby="intro-title">
+    <div class="studio-intro-sticky">
+      <h1 id="intro-title"><a class="studio-wordmark" href="#top" aria-label="ROM, back to top">ROM</a></h1>
+      <p>Hi, I’m Rom Danila. This is a collection of the work I’ve made and what each project taught me.</p>
     </div>
   </section>
-<section id="stills" class="stills-section" aria-labelledby="stills-title">
+<section id="stills" class="stills-section" aria-label="Still works">
   <div class="stills-sticky">
-    <div class="stills-inner">
-      <header class="stills-heading">
-        <h2 id="stills-title">Still works</h2>
-        <p class="stills-scroll-hint">Scroll to reveal the files, then select one to open it.</p>
-      </header>
-      <div class="stills-desktop">
-        <div class="stills-windows">
-          <button class="stills-window" type="button" aria-haspopup="dialog" data-open-project="para-po" data-still-window>
-            <span class="stills-window-bar">
-              <span>Para Po!</span>
-              <span class="stills-file-type">PNG</span>
-            </span>
-            <span class="stills-art">
-              <img src="reel-para-po.png" width="1018" height="720" alt="Collage of painted signs and lettering from Philippine jeepneys" loading="lazy" decoding="async">
-            </span>
-            <span class="stills-window-footer"><span>Open project</span></span>
-          </button>
-          <button class="stills-window" type="button" aria-haspopup="dialog" data-open-project="zine" data-still-window>
-            <span class="stills-window-bar">
-              <span>Cut, Paste, Repeat</span>
-              <span class="stills-file-type">PDF</span>
-            </span>
-            <span class="stills-art">
-              <img src="retro-zine-cover.jpg" width="940" height="529" alt="Scrapbook-inspired editorial spread with layered cutouts and typography" loading="lazy" decoding="async">
-            </span>
-            <span class="stills-window-footer"><span>Open project</span></span>
-          </button>
+    <div class="stills-laptop">
+      <div class="stills-display">
+        <div class="stills-desktop">
+          <div class="stills-windows">
+            <button class="stills-window" type="button" aria-label="Open Para Po!" aria-haspopup="dialog" data-open-project="para-po" data-still-window>
+              <span class="stills-window-bar">Para Po!</span>
+              <span class="stills-art">
+                <img src="reel-para-po.png" width="1018" height="720" alt="Collage of painted signs and lettering from Philippine jeepneys" loading="lazy" decoding="async">
+              </span>
+            </button>
+            <button class="stills-window" type="button" aria-label="Open Cut, Paste, Repeat" aria-haspopup="dialog" data-open-project="zine" data-still-window>
+              <span class="stills-window-bar">Cut, Paste, Repeat</span>
+              <span class="stills-art">
+                <img src="retro-zine-cover.jpg" width="940" height="529" alt="Scrapbook-inspired editorial spread with layered cutouts and typography" loading="lazy" decoding="async">
+              </span>
+            </button>
+          </div>
         </div>
-        <div class="stills-dock"><span>2 project files</span></div>
+      </div>
+      <div class="stills-base" aria-hidden="true">
+        <div class="stills-deck">
+          <span class="stills-keys"></span>
+          <span class="stills-trackpad"></span>
+        </div>
+        <span class="stills-base-lip"></span>
       </div>
     </div>
   </div>
 </section>
-  <section class="retro-tv" id="screening" aria-labelledby="screening-title">
-    <div class="screen-room">
-      <header class="screen-room-heading">
-        <h2 id="screening-title">Screening room</h2>
-        <p>Videos and films from the portfolio. Select a TV for the story behind it.</p>
-      </header>
-      <div class="tv-grid">
-        <article class="tv-item tv-item-ochre" data-tv-project="four-waves">
-          <div class="tv-cabinet">
-            <div class="tv-casing">
-              <div class="tv-bezel">
-                <div class="tv-screen"><img class="tv-poster" src="reel-four-waves-0041.jpg" width="880" height="495" alt="" loading="lazy" decoding="async"></div>
-              </div>
-              <div class="tv-panel">
-                <span class="tv-vent" aria-hidden="true"></span>
-                <span class="tv-dial" aria-hidden="true"></span>
-                <span class="tv-led" aria-hidden="true"></span>
-                <span class="tv-status" data-tv-status aria-live="polite"></span>
-              </div>
-            </div>
-          </div>
-          <div class="tv-caption">
-            <h3>Four Waves of Feminism</h3>
-            <span class="tv-project-mark" aria-hidden="true">+</span>
-          </div>
-          <button class="tv-hit" type="button" data-open-project="four-waves" aria-label="Open Four Waves of Feminism" aria-haspopup="dialog"></button>
-        </article>
-        <article class="tv-item tv-item-lilac" data-tv-project="visual-narrative" data-tv-source="retro-child-rights-preview.mp4">
-          <div class="tv-cabinet">
-            <div class="tv-casing">
-              <div class="tv-bezel">
-                <div class="tv-screen"><img class="tv-poster" src="reel-visual-narrative-0001.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></div>
-              </div>
-              <div class="tv-panel">
-                <span class="tv-vent" aria-hidden="true"></span>
-                <span class="tv-dial" aria-hidden="true"></span>
-                <span class="tv-led" aria-hidden="true"></span>
-                <span class="tv-status" data-tv-status aria-live="polite"></span>
-              </div>
-            </div>
-          </div>
-          <div class="tv-caption">
-            <h3>Essence of Basic Child Rights</h3>
-            <span class="tv-project-mark" aria-hidden="true">+</span>
-          </div>
-          <button class="tv-hit" type="button" data-open-project="visual-narrative" aria-label="Open Essence of Basic Child Rights" aria-haspopup="dialog"></button>
-        </article>
-        <article class="tv-item tv-item-teak" data-tv-project="nasabi-rin">
-          <div class="tv-cabinet">
-            <div class="tv-casing">
-              <div class="tv-bezel">
-                <div class="tv-screen"><img class="tv-poster" src="reel-nasabi-rin-reel.jpg" width="1584" height="891" alt="" loading="lazy" decoding="async"></div>
-              </div>
-              <div class="tv-panel">
-                <span class="tv-vent" aria-hidden="true"></span>
-                <span class="tv-dial" aria-hidden="true"></span>
-                <span class="tv-led" aria-hidden="true"></span>
-                <span class="tv-status" data-tv-status aria-live="polite"></span>
-              </div>
-            </div>
-          </div>
-          <div class="tv-caption">
-            <h3>Nasabi Rin</h3>
-            <span class="tv-project-mark" aria-hidden="true">+</span>
-          </div>
-          <button class="tv-hit" type="button" data-open-project="nasabi-rin" aria-label="Open Nasabi Rin" aria-haspopup="dialog"></button>
-        </article>
+<section class="watch-section" id="screening" aria-label="Video projects">
+  <div class="watch-gallery">
+    <article class="watch-card" data-tv-project="four-waves">
+      <div class="watch-frame">
+        <div class="tv-screen">
+          <img class="tv-poster" src="reel-four-waves-0041.jpg" width="880" height="495" alt="" loading="lazy" decoding="async">
+        </div>
       </div>
-    </div>
-  </section>
-  <section class="retro-lab" id="interactives" aria-labelledby="interactives-title">
-    <div class="screen-room">
-      <header class="screen-room-heading lab-heading">
-        <div>
-          <h2 id="interactives-title">Computer lab</h2>
-          <p>Browse the computers, then select one to explore its project.</p>
+      <h2 class="watch-title">
+        <button class="watch-open" type="button" data-open-project="four-waves" aria-haspopup="dialog">
+          Four Waves of Feminism <span aria-hidden="true">↗</span>
+        </button>
+      </h2>
+      <span class="watch-status" data-tv-status></span>
+    </article>
+
+    <article class="watch-card" data-tv-project="visual-narrative" data-tv-source="retro-child-rights-preview.mp4">
+      <div class="watch-frame">
+        <div class="tv-screen">
+          <img class="tv-poster" src="reel-visual-narrative-0001.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
         </div>
-        <div class="lab-controls" role="group" aria-label="Browse computers" hidden>
-          <button class="lab-arrow" type="button" data-lab-direction="-1" aria-label="Previous computer"><span aria-hidden="true">Prev</span></button>
-          <span class="lab-position" aria-hidden="true"></span>
-          <button class="lab-arrow" type="button" data-lab-direction="1" aria-label="Next computer"><span aria-hidden="true">Next</span></button>
+      </div>
+      <h2 class="watch-title">
+        <button class="watch-open" type="button" data-open-project="visual-narrative" aria-haspopup="dialog">
+          Essence of Basic Child Rights <span aria-hidden="true">↗</span>
+        </button>
+      </h2>
+      <span class="watch-status" data-tv-status></span>
+    </article>
+
+    <article class="watch-card" data-tv-project="nasabi-rin">
+      <div class="watch-frame">
+        <div class="tv-screen">
+          <img class="tv-poster" src="reel-nasabi-rin-reel.jpg" width="1584" height="891" alt="" loading="lazy" decoding="async">
         </div>
-      </header>
-      <div class="lab-track" tabindex="0" role="region" aria-label="Interactive project carousel">
-        <article class="lab-item">
-          <button class="lab-project" type="button" data-open-project="make-it-clear" aria-haspopup="dialog">
-            <span class="lab-machine">
-              <span class="lab-monitor">
-                <span class="lab-display"><img src="reel-make-it-clear-home.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></span>
-                <span class="lab-monitor-bar" aria-hidden="true"></span>
-              </span>
-              <span class="lab-stand" aria-hidden="true"></span>
-              <span class="lab-keyboard" aria-hidden="true"></span>
-            </span>
-            <span class="lab-caption"><span class="lab-title">Make it Clear</span><span class="lab-kind">Learning website</span></span>
-          </button>
-        </article>
-        <article class="lab-item">
-          <button class="lab-project" type="button" data-open-project="museum" aria-haspopup="dialog">
-            <span class="lab-machine">
-              <span class="lab-monitor">
-                <span class="lab-display"><img src="reel-navigating-ethics-main-hall.jpg" width="1128" height="634" alt="" loading="lazy" decoding="async"></span>
-                <span class="lab-monitor-bar" aria-hidden="true"></span>
-              </span>
-              <span class="lab-stand" aria-hidden="true"></span>
-              <span class="lab-keyboard" aria-hidden="true"></span>
-            </span>
-            <span class="lab-caption"><span class="lab-title">Navigating Ethics in the Digital World</span><span class="lab-kind">FrameVR gallery</span></span>
-          </button>
-        </article>
-        <article class="lab-item">
-          <button class="lab-project" type="button" data-open-project="rom-in-layers" aria-haspopup="dialog">
-            <span class="lab-machine">
-              <span class="lab-monitor">
-                <span class="lab-display"><img src="reel-rom-in-layers.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></span>
-                <span class="lab-monitor-bar" aria-hidden="true"></span>
-              </span>
-              <span class="lab-stand" aria-hidden="true"></span>
-              <span class="lab-keyboard" aria-hidden="true"></span>
-            </span>
-            <span class="lab-caption"><span class="lab-title">Rom, in Layers</span><span class="lab-kind">Interactive website</span></span>
-          </button>
-        </article>
-        <article class="lab-item">
-          <button class="lab-project" type="button" data-open-project="pride-4-sale" aria-haspopup="dialog">
-            <span class="lab-machine">
-              <span class="lab-monitor">
-                <span class="lab-display"><img src="reel-pride-4-sale-reel.jpg" width="624" height="351" alt="" loading="lazy" decoding="async"></span>
-                <span class="lab-monitor-bar" aria-hidden="true"></span>
-              </span>
-              <span class="lab-stand" aria-hidden="true"></span>
-              <span class="lab-keyboard" aria-hidden="true"></span>
-            </span>
-            <span class="lab-caption"><span class="lab-title">Pride 4 Sale</span><span class="lab-kind">Flipbook</span></span>
-          </button>
-        </article>
-        <article class="lab-item">
-          <button class="lab-project" type="button" data-open-project="interior-design" aria-haspopup="dialog">
-            <span class="lab-machine">
-              <span class="lab-monitor">
-                <span class="lab-display"><img src="reel-interior-design.jpg" width="1024" height="576" alt="" loading="lazy" decoding="async"></span>
-                <span class="lab-monitor-bar" aria-hidden="true"></span>
-              </span>
-              <span class="lab-stand" aria-hidden="true"></span>
-              <span class="lab-keyboard" aria-hidden="true"></span>
-            </span>
-            <span class="lab-caption"><span class="lab-title">Bedroom &amp; Workspace</span><span class="lab-kind">Planner 5D model</span></span>
-          </button>
-        </article>
+      </div>
+      <h2 class="watch-title">
+        <button class="watch-open" type="button" data-open-project="nasabi-rin" aria-haspopup="dialog">
+          Nasabi Rin <span aria-hidden="true">↗</span>
+        </button>
+      </h2>
+      <span class="watch-status" data-tv-status></span>
+    </article>
+  </div>
+</section>
+<section class="desktop-section" id="interactives" aria-labelledby="desktop-heading">
+    <div class="desktop-pinned">
+      <h2 class="desktop-sr" id="desktop-heading">Interactive projects</h2>
+      <div class="desktop-viewport" role="region" aria-label="Interactive project carousel" tabindex="0">
+        <div class="desktop-track">
+          <article class="desktop-card" data-desktop-card="make-it-clear" aria-hidden="true">
+            <div class="desktop-machine">
+              <div class="desktop-glass">
+                <img class="desktop-poster" src="reel-make-it-clear-home.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+                <div class="desktop-frame-host" inert></div>
+              </div>
+              <div class="desktop-chin" aria-hidden="true"></div>
+              <div class="desktop-foot" aria-hidden="true"></div>
+            </div>
+          </article>
+          <article class="desktop-card" data-desktop-card="museum" aria-hidden="true">
+            <div class="desktop-machine">
+              <div class="desktop-glass">
+                <img class="desktop-poster" src="reel-navigating-ethics-main-hall.jpg" width="1128" height="634" alt="" loading="lazy" decoding="async">
+                <div class="desktop-frame-host" inert></div>
+              </div>
+              <div class="desktop-chin" aria-hidden="true"></div>
+              <div class="desktop-foot" aria-hidden="true"></div>
+            </div>
+          </article>
+          <article class="desktop-card" data-desktop-card="rom-in-layers" aria-hidden="true">
+            <div class="desktop-machine">
+              <div class="desktop-glass">
+                <img class="desktop-poster" src="reel-rom-in-layers.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+                <div class="desktop-frame-host" inert></div>
+              </div>
+              <div class="desktop-chin" aria-hidden="true"></div>
+              <div class="desktop-foot" aria-hidden="true"></div>
+            </div>
+          </article>
+          <article class="desktop-card" data-desktop-card="pride-4-sale" aria-hidden="true">
+            <div class="desktop-machine">
+              <div class="desktop-glass">
+                <img class="desktop-poster" src="reel-pride-4-sale-reel.jpg" width="624" height="351" alt="" loading="lazy" decoding="async">
+                <div class="desktop-frame-host" inert></div>
+              </div>
+              <div class="desktop-chin" aria-hidden="true"></div>
+              <div class="desktop-foot" aria-hidden="true"></div>
+            </div>
+          </article>
+          <article class="desktop-card" data-desktop-card="interior-design" aria-hidden="true">
+            <div class="desktop-machine">
+              <div class="desktop-glass">
+                <img class="desktop-poster" src="reel-interior-design.jpg" width="1024" height="576" alt="" loading="lazy" decoding="async">
+                <div class="desktop-frame-host" inert></div>
+              </div>
+              <div class="desktop-chin" aria-hidden="true"></div>
+              <div class="desktop-foot" aria-hidden="true"></div>
+            </div>
+          </article>
+          <article class="desktop-card" data-desktop-card="make-it-clear" data-desktop-repeat="true" aria-hidden="true">
+            <div class="desktop-machine">
+              <div class="desktop-glass">
+                <img class="desktop-poster" src="reel-make-it-clear-home.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+                <div class="desktop-frame-host" inert></div>
+              </div>
+              <div class="desktop-chin" aria-hidden="true"></div>
+              <div class="desktop-foot" aria-hidden="true"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="desktop-controls" hidden>
+        <div class="desktop-caption" aria-live="polite"><span data-desktop-title>Make it Clear</span></div>
+        <div class="desktop-select" role="group" aria-label="Choose an interactive project">
+          <button class="desktop-dot" type="button" data-desktop-select="0" aria-label="Make it Clear" aria-pressed="true"></button>
+          <button class="desktop-dot" type="button" data-desktop-select="1" aria-label="Navigating Ethics in the Digital World" aria-pressed="false"></button>
+          <button class="desktop-dot" type="button" data-desktop-select="2" aria-label="Rom, in Layers" aria-pressed="false"></button>
+          <button class="desktop-dot" type="button" data-desktop-select="3" aria-label="Pride 4 Sale" aria-pressed="false"></button>
+          <button class="desktop-dot" type="button" data-desktop-select="4" aria-label="Bedroom &amp; Workspace" aria-pressed="false"></button>
+        </div>
+        <div class="desktop-actions">
+          <button class="desktop-activate" type="button" data-desktop-activate aria-pressed="false">Interact</button>
+          <button class="desktop-details" type="button" data-open-project="make-it-clear" aria-haspopup="dialog">Details</button>
+          <a class="desktop-external" data-desktop-link href="make-it-clear-preview.html" target="_blank" rel="noopener" aria-label="Open project in a new tab">↗</a>
+        </div>
       </div>
     </div>
   </section>
 <section class="guestbook-section" id="feedback" aria-labelledby="guestbook-title">
   <div class="guestbook-wrap">
-    <h2 id="guestbook-title">Guestbook</h2>
+    <div class="guestbook-heading">
+      <h2 id="guestbook-title">Feedback</h2>
+      <p>Tell me what stood out or what I could improve.</p>
+    </div>
     <div class="guestbook-window">
       <div class="guestbook-window-bar">
-        <span class="guestbook-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M4 5h16v12H9l-5 3V5Z"/><path d="M8 9h8m-8 4h5"/>
-          </svg>
-        </span>
-        <h3>Feedback feed</h3>
+        <span class="guestbook-icon" aria-hidden="true"></span>
+        <div>
+          <h3>Portfolio chat</h3>
+          <p class="guestbook-scope" id="guestbook-scope">Messages are saved in this browser.</p>
+        </div>
       </div>
       <div class="guestbook-panes">
         <div class="guestbook-stream" tabindex="0" role="region" aria-label="Feedback messages">
@@ -235,12 +202,15 @@
           <ol class="guestbook-messages" aria-label="Messages"></ol>
         </div>
         <form class="guestbook-form">
-          <label for="guestbook-name">Display name <span>(optional)</span></label>
-          <input id="guestbook-name" name="name" maxlength="40" autocomplete="nickname" placeholder="Guest">
-          <label for="guestbook-message">Leave a note</label>
-          <textarea id="guestbook-message" name="message" rows="4" maxlength="600" required aria-describedby="guestbook-scope"></textarea>
-          <p class="guestbook-scope" id="guestbook-scope">Messages are saved in this browser.</p>
-          <button class="guestbook-send" type="submit" disabled>Post feedback</button>
+          <div class="guestbook-field guestbook-field-name">
+            <label for="guestbook-name">Name <span>(optional)</span></label>
+            <input id="guestbook-name" name="name" maxlength="40" autocomplete="nickname" placeholder="Guest">
+          </div>
+          <div class="guestbook-field guestbook-field-message">
+            <label for="guestbook-message">Message</label>
+            <textarea id="guestbook-message" name="message" rows="2" maxlength="600" required aria-describedby="guestbook-scope"></textarea>
+          </div>
+          <button class="guestbook-send" type="submit" disabled>Send</button>
           <p class="guestbook-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -248,15 +218,19 @@
   </div>
 </section>
 </main>
-<footer class="room-footer">
+<footer class="studio-footer">
   <span>Rom Danila · MMS 100 ePortfolio</span>
-  <div><button type="button" data-open-project="about-rom">About Rom</button><a href="#top">Back to top</a></div>
+  <button type="button" data-open-project="about-rom" aria-haspopup="dialog">About Rom</button>
 </footer>
-<dialog id="room-project" class="room-project" aria-label="Project details">
-  <div class="room-project-toolbar">
-    <button class="room-project-close" type="button" autofocus>Close <span aria-hidden="true">×</span></button>
-  </div>
-  <article class="room-project-content"></article>
+<dialog id="room-project" class="studio-project" aria-labelledby="studio-project-title">
+  <header class="studio-project-toolbar">
+    <span class="studio-window-pin" aria-hidden="true"></span>
+    <h2 id="studio-project-title"></h2>
+    <button class="studio-project-close" type="button" aria-label="Close project" autofocus>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <article class="studio-project-content"></article>
 </dialog>
 <template id="project-make-it-clear">
     <p class="project-kind">Website</p>
