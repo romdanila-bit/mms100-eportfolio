@@ -1,8 +1,8 @@
 :root {
   --display-face: "Bodoni Moda", Didot, Georgia, serif;
-  --print-face: "IM Fell DW Pica", Georgia, serif;
+  --gothic-face: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
   --ground: #262628;
-  font-family: var(--print-face);
+  font-family: var(--gothic-face);
 }
 
 body {
@@ -95,11 +95,9 @@ body::after {
 .feedback-intertitle h2 { font-weight: 760; }
 .coil-feedback-card .guestbook-window-bar h3 { font-size: 1.17rem; font-weight: 745; }
 
-.hero-intro,
-.project-subtitle { font-style: italic; }
 .hero-intro { font-size: clamp(1.1rem, 1.6vw, 1.34rem); }
 .project-subtitle { font-size: clamp(1.06rem, 1.52vw, 1.25rem); }
-.frame-edge, .project-kind { font-family: var(--print-face); }
+.frame-edge, .project-kind { font-family: var(--gothic-face); }
 .viewer-action, .project-open, .close-viewer { font-size: 0.98rem; }
 .coil-feedback-card :is(.guestbook-scope, .guestbook-form label) { font-size: 0.94rem; }
 
