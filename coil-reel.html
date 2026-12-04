@@ -174,7 +174,7 @@ h1 {
   background: #afc0a052;
 }
 
-.about .scene-copy, .project .scene-copy { border-top: 1px solid #fff; }
+.about .scene-copy, .project .scene-copy { border-top: 1px solid var(--accent); }
 
 .film-frame {
   display: block;
@@ -753,13 +753,13 @@ body {
 :root {
   color-scheme: dark;
   --ground: #0b0b0c;
-  --paper: #e1b457;
-  --muted: #d4af6e;
-  --accent: #fff;
+  --paper: #f5bc36;
+  --muted: #ddab55;
+  --accent: #be3945;
   --line: #ffffff24;
-  --project-button-fill: #fff;
-  --project-button-text: #23170d;
-  --project-button-hover: #e9e9e9;
+  --project-button-fill: #922c38;
+  --project-button-text: #fff3e4;
+  --project-button-hover: #aa3541;
 }
 
 body {
@@ -768,12 +768,18 @@ body {
 }
 
 .wordmark-enhanced .wordmark { text-shadow: 0 1px 8px #070707c4; }
-.skip { color: var(--project-button-text); }
+.wordmark-enhanced .wordmark.is-docked { color: var(--accent); }
+:focus-visible { outline-color: var(--paper); }
+
+.skip {
+  background: var(--project-button-fill);
+  color: var(--project-button-text);
+}
 
 .project-viewer {
-  --paper: #e1b457;
-  --muted: #d4af6e;
-  --accent: #fff;
+  --paper: #f5bc36;
+  --muted: #ddab55;
+  --accent: #be3945;
   --line: #63503b;
   background: #191716;
 }
@@ -795,7 +801,7 @@ body {
 .project-viewer .player-options .viewer-action {
   border-color: var(--accent);
   background: transparent;
-  color: var(--accent);
+  color: var(--paper);
 }
 
 .project-viewer .player-options .viewer-action[aria-pressed="true"] {
@@ -831,11 +837,12 @@ body {
   padding: 0.3em;
   background: #21170f;
   color: var(--paper);
-  font-size: clamp(0.85rem, 4.4vw, 3.75rem);
+  font-size: clamp(0.82rem, 2.15vw, 2.1rem);
   font-weight: 780;
   letter-spacing: -0.055em;
   line-height: 0.97;
   text-align: center;
+  white-space: nowrap;
 }
 
 .coil-feedback > .coil-feedback-card {
@@ -843,28 +850,6 @@ body {
   position: relative;
   z-index: 1;
   max-inline-size: 34rem;
-}
-
-.coil-feedback-card {
-  grid-area: room;
-  inline-size: 100%;
-  max-inline-size: 36rem;
-}
-
-@media (max-width: 47rem) {
-  .coil-feedback {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "heading" "room";
-    align-content: center;
-    gap: 1.5rem;
-    min-block-size: auto;
-    padding-block: 3.75rem 4.25rem;
-  }
-
-  .coil-feedback > .scene-title {
-    max-inline-size: 18ch;
-    font-size: clamp(2.35rem, 7.7vw, 3.9rem);
-  }
 }
 
 .coil-feedback-card {
@@ -939,8 +924,8 @@ body {
 
 .coil-feedback-card .guestbook-stream {
   position: relative;
-  min-block-size: clamp(8rem, 20vh, 13rem);
-  max-block-size: 19rem;
+  min-block-size: clamp(9rem, 28svh, 16rem);
+  max-block-size: 23rem;
   overflow: auto;
   overscroll-behavior: contain;
   background: #181616;
@@ -1077,7 +1062,7 @@ body {
   color: var(--project-button-text);
 }
 .coil-feedback-card .guestbook-send:hover { background: var(--project-button-hover); }
-.coil-feedback-card .guestbook-send:focus-visible { outline: 2px solid #26180d; outline-offset: -4px; }
+.coil-feedback-card .guestbook-send:focus-visible { outline: 2px solid var(--project-button-text); outline-offset: -4px; }
 .coil-feedback-card :is(.guestbook-send, .guestbook-older):disabled { opacity: 0.65; cursor: wait; }
 
 .coil-feedback-card .guestbook-older {
@@ -1088,6 +1073,17 @@ body {
 }
 
 .coil-feedback-card [hidden] { display: none !important; }
+
+@media (width > 38rem) {
+  .coil-feedback-card {
+    display: grid;
+    grid-template-rows: auto minmax(4rem, 1fr) auto;
+    block-size: clamp(22rem, calc(100svh - 3rem), 34rem);
+  }
+
+  .coil-feedback-card .guestbook-stream { min-block-size: 0; max-block-size: none; }
+  .coil-feedback-card .guestbook-form textarea { max-block-size: 20svh; }
+}
 
 @media (max-width: 38rem) {
   .sequence > .film-track { display: none; }
@@ -1132,17 +1128,21 @@ body {
   .coil-enhanced h1 { font-size: clamp(4.3rem, 21vw, 7rem); }
   .coil-enhanced .scene-title { font-size: clamp(1.75rem, 6.6vw, 2.5rem); }
 
-  .coil-enhanced .about { padding-block: 48svh 10svh; }
+  .coil-enhanced .about { padding-block: 61svh 10svh; }
   .coil-enhanced .project { padding-block: 0 12svh; }
   .coil-enhanced :is(.about, .project) .scene-copy { padding-block: 1rem 0; }
+
+  .coil-enhanced .scene-copy :is(.scene-title, .hero-intro, .scene-lede, p) {
+    text-shadow: 0 1px 6px #0b0b0c, 0 1px 2px #0b0b0c;
+  }
 
   .coil-stage { width: 100vw; }
 
   .coil-viewport {
-    height: 62svh;
-    perspective: 130vw;
-    perspective-origin: 50% 42%;
-    mask-image: linear-gradient(to bottom, #000 0 81%, transparent 100%);
+    height: 94svh;
+    perspective: 133vw;
+    perspective-origin: 50% 46%;
+    mask-image: linear-gradient(to bottom, #000 0 67%, #000a 79%, transparent 100%);
   }
 
   .coil-camera { left: 50%; --tilt-x: -21deg; --tilt-z: -11deg; }
@@ -1168,9 +1168,8 @@ body {
     box-shadow: none;
     font-size: clamp(1.85rem, 7vw, 2.5rem);
     text-align: left;
+    white-space: normal;
   }
-
-  .coil-feedback .feedback-intertitle br { display: none; }
   .coil-feedback > .coil-feedback-card { grid-column: 1; }
 }
   </style>
@@ -1343,7 +1342,7 @@ body {
     </section>
     <section class="scene coil-feedback" id="feedback" aria-labelledby="feedback-title">
       <div class="film-cell">
-        <h2 class="film-frame feedback-intertitle" id="feedback-title"><span>Share your<br> feedback</span></h2>
+        <h2 class="film-frame feedback-intertitle" id="feedback-title">Share your feedback</h2>
       </div>
       <div class="coil-feedback-card guestbook-window">
         <div class="guestbook-window-bar">
@@ -1516,12 +1515,17 @@ function intertitleArt(heading) {
   context.fillStyle = colors.backgroundColor;
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.fillStyle = colors.color;
-  context.font = "780 142px system-ui, sans-serif";
+  const label = heading.textContent.trim();
+  const fontSize = 76;
+  context.font = `780 ${fontSize}px system-ui, sans-serif`;
+  const textWidth = context.measureText(label).width;
+  const maxWidth = canvas.width * 0.82;
+  if (textWidth > maxWidth) {
+    context.font = `780 ${Math.floor(fontSize * maxWidth / textWidth)}px system-ui, sans-serif`;
+  }
   context.textAlign = "center";
   context.textBaseline = "middle";
-  const [first, , second] = Array.from(heading.firstChild.childNodes, node => node.textContent);
-  context.fillText(first, 450, 226, 820);
-  context.fillText(second.trim(), 450, 374, 820);
+  context.fillText(label, canvas.width / 2, canvas.height / 2);
   return canvas.toDataURL();
 }
 
@@ -1677,7 +1681,7 @@ function sizeCoil() {
   if (!stage.isConnected) return;
 
   const mobile = mobileCoil.matches;
-  const radius = viewport.clientWidth * (mobile ? 0.55 : 0.47);
+  const radius = viewport.clientWidth * (mobile ? 0.595 : 0.47);
   const height = radius * 0.63;
   const width = facetWidth(radius, degrees);
   const layerGap = Math.min(12, height * 0.028);
@@ -1858,7 +1862,7 @@ function positionWordmark() {
   const narrow = innerWidth <= 608;
   const dockX = narrow ? 16 : Math.min(32, innerWidth * 0.025);
   const dockY = narrow ? 14 : 20;
-  const dockSize = narrow ? 54 : 66;
+  const dockSize = narrow ? 74 : 92;
   const dockScale = dockSize / parseFloat(getComputedStyle(heading).fontSize);
   const origin = heading.getBoundingClientRect();
   const x = origin.left + (dockX - origin.left) * progress;
