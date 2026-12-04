@@ -142,7 +142,7 @@ strong, b { font-weight: 700; }
   }
 }
 
-@media (width <= 38rem), (width <= 75rem) and (height <= 28rem) {
+@media (width <= 38rem), (width <= 75rem) and (height <= 40rem) {
   :root { --section-tab-width: 2.35rem; }
 
   .reel-section-tab {
@@ -160,7 +160,7 @@ strong, b { font-weight: 700; }
   }
 }
 
-@media (width <= 75rem) and (height <= 28rem) {
+@media (width <= 75rem) and (height <= 40rem) {
   .reel-section-tab { font-size: clamp(0.5rem, calc((100svh - 10rem) / 18), 1.1rem); }
 }
 
