@@ -258,10 +258,11 @@ h1 {
   min-height: 2.58rem;
   border: 1px solid #63745f;
   border-radius: var(--project-button-radius);
+  box-shadow: var(--project-button-shadow);
   padding: 0.42rem 0.78rem;
   background: transparent;
   color: var(--paper);
-  font-weight: 660;
+  font-weight: 400;
   font-size: 0.88rem;
   text-decoration: none;
   cursor: pointer;
@@ -581,8 +582,9 @@ body {
   max-inline-size: 100%;
   border: 1px solid var(--project-button-border);
   border-radius: var(--project-button-radius);
+  box-shadow: var(--project-button-shadow);
   padding: 0.62rem 0.78rem;
-  font: 660 0.98rem/1.35 Helvetica, Arial, sans-serif;
+  font: 400 0.98rem/1.35 Helvetica, Arial, sans-serif;
   cursor: pointer;
 }
 .viewer-poster img { margin-top: 0.75rem; }
@@ -669,10 +671,11 @@ body {
   padding: 0.45rem 0.85rem;
   border: 1px solid var(--project-button-border);
   border-radius: var(--project-button-radius);
+  box-shadow: var(--project-button-shadow);
   background: var(--project-button-fill);
   color: var(--project-button-text);
   font-size: 0.87rem;
-  font-weight: 660;
+  font-weight: 400;
   cursor: pointer;
   transition: background-color 160ms ease;
 }
@@ -815,9 +818,10 @@ body {
   --project-button-fill: #080809;
   --project-button-text: #f5ece3;
   --project-button-hover: #22201f;
-  --project-button-border: #736757;
-  --project-button-selected: #28231e;
-  --project-button-radius: 0.6875rem;
+  --project-button-border: transparent;
+  --project-button-selected: #352e27;
+  --project-button-radius: 0.875rem;
+  --project-button-shadow: 0 4px 12px #000a, 0 1px 3px #0008;
 }
 
 body {
@@ -830,6 +834,7 @@ body {
 
 .skip {
   border-radius: var(--project-button-radius);
+  box-shadow: var(--project-button-shadow);
   background: var(--project-button-fill);
   color: var(--project-button-text);
 }
@@ -857,8 +862,9 @@ body {
 }
 
 .project-viewer .player-options .viewer-action[aria-pressed="true"] {
-  border-color: #e0b674;
   background: var(--project-button-selected);
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
 }
 
 .frame-edge { color: var(--muted); }
@@ -1086,10 +1092,11 @@ body {
   min-block-size: 2.25rem;
   border: 1px solid var(--project-button-border);
   border-radius: var(--project-button-radius);
+  box-shadow: var(--project-button-shadow);
   padding: 0.2rem 0.45rem;
   background: var(--project-button-fill);
   color: var(--project-button-text);
-  font: 600 0.82rem/1.25 Helvetica, Arial, sans-serif;
+  font: 400 0.82rem/1.25 Helvetica, Arial, sans-serif;
   cursor: pointer;
 }
 
@@ -1141,10 +1148,11 @@ body {
   padding: 0.52rem 0.83rem;
   border: 1px solid var(--project-button-border);
   border-radius: var(--project-button-radius);
+  box-shadow: var(--project-button-shadow);
   cursor: pointer;
   font: inherit;
   font-size: 0.9rem;
-  font-weight: 740;
+  font-weight: 400;
 }
 
 .coil-feedback-card .guestbook-send {
