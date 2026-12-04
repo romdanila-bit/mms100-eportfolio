@@ -472,6 +472,41 @@ body {
   filter: brightness(var(--light));
 }
 
+
+.coil-youtube-plane {
+  position: absolute;
+  visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.coil-youtube-plane.is-visible { visibility: visible; }
+
+.coil-youtube-plane iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #17120e;
+}
+
+.coil-video-slice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: inherit;
+  pointer-events: none;
+}
+
+.coil-video-source {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .coil-picture::after {
   position: absolute;
   inset: 0;
@@ -755,11 +790,11 @@ body {
   --ground: #0b0b0c;
   --paper: #f5bc36;
   --muted: #ddab55;
-  --accent: #be3945;
+  --accent: #df3126;
   --line: #ffffff24;
-  --project-button-fill: #922c38;
+  --project-button-fill: #b3231b;
   --project-button-text: #fff3e4;
-  --project-button-hover: #aa3541;
+  --project-button-hover: #c32d23;
 }
 
 body {
@@ -779,7 +814,7 @@ body {
 .project-viewer {
   --paper: #f5bc36;
   --muted: #ddab55;
-  --accent: #be3945;
+  --accent: #df3126;
   --line: #63503b;
   background: #191716;
 }
@@ -832,17 +867,26 @@ body {
 
 .feedback-intertitle {
   display: grid;
-  place-items: center;
+  place-content: center;
+  gap: 0.45em;
   aspect-ratio: 3 / 2;
-  padding: 0.3em;
+  padding: 0.45em;
   background: #21170f;
   color: var(--paper);
-  font-size: clamp(0.82rem, 2.15vw, 2.1rem);
+  font-size: clamp(0.82rem, 1.8vw, 1.65rem);
   font-weight: 780;
   letter-spacing: -0.055em;
   line-height: 0.97;
   text-align: center;
-  white-space: nowrap;
+}
+
+.feedback-intertitle h2 { font: inherit; }
+
+.feedback-intertitle p {
+  color: var(--muted);
+  font-size: 0.72em;
+  font-weight: 620;
+  letter-spacing: -0.02em;
 }
 
 .coil-feedback > .coil-feedback-card {
@@ -1166,10 +1210,12 @@ body {
     border: 0;
     background: none;
     box-shadow: none;
-    font-size: clamp(1.85rem, 7vw, 2.5rem);
+    font-size: clamp(1.4rem, 5.45vw, 1.9rem);
     text-align: left;
-    white-space: normal;
   }
+
+  .coil-feedback .feedback-intertitle p { margin-top: 0.45rem; }
+
   .coil-feedback > .coil-feedback-card { grid-column: 1; }
 }
   </style>
@@ -1342,7 +1388,10 @@ body {
     </section>
     <section class="scene coil-feedback" id="feedback" aria-labelledby="feedback-title">
       <div class="film-cell">
-        <h2 class="film-frame feedback-intertitle" id="feedback-title">Share your feedback</h2>
+        <div class="film-frame feedback-intertitle">
+          <h2 id="feedback-title">I'd love to hear what you think.</h2>
+          <p>Share your feedback!</p>
+        </div>
       </div>
       <div class="coil-feedback-card guestbook-window">
         <div class="guestbook-window-bar">
@@ -1441,10 +1490,10 @@ body {
     <h2 id="title-nasabi-rin">Nasabi Rin</h2>
     <p class="viewer-summary">I wrote and directed this short film with my team. The pitch deck and mood board show how we developed it before filming. Google Drive may ask viewers to sign in to watch the film.</p>
     <div class="viewer-links player-options" role="group" aria-label="Choose a video">
-      <button type="button" class="viewer-action" data-player-src="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/preview" aria-pressed="true" aria-controls="nasabi-rin-player">Full film</button>
-      <button type="button" class="viewer-action" data-player-src="https://drive.google.com/file/d/1wCdIPfZ6HCVyBUmPfaF9_oI7plvSBavY/preview" aria-pressed="false" aria-controls="nasabi-rin-player">Teaser</button>
+      <button type="button" class="viewer-action" data-player-src="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/preview" aria-pressed="false" aria-controls="nasabi-rin-player">Full film</button>
+      <button type="button" class="viewer-action" data-player-src="https://drive.google.com/file/d/1wCdIPfZ6HCVyBUmPfaF9_oI7plvSBavY/preview" aria-pressed="true" aria-controls="nasabi-rin-player">Teaser</button>
     </div>
-    <iframe class="viewer-video" id="nasabi-rin-player" src="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/preview" title="Nasabi Rin video player" allow="fullscreen" allowfullscreen></iframe>
+    <iframe class="viewer-video" id="nasabi-rin-player" src="https://drive.google.com/file/d/1wCdIPfZ6HCVyBUmPfaF9_oI7plvSBavY/preview" title="Nasabi Rin video player" allow="fullscreen" allowfullscreen></iframe>
     <div class="viewer-links">
       <a class="viewer-action" href="https://drive.google.com/file/d/1UysuEXWwNTVmoq90DzEEt90vPQ4s0ppy/view" target="_blank" rel="noopener">Open full film on Drive</a>
       <a class="viewer-action" href="https://drive.google.com/file/d/1wCdIPfZ6HCVyBUmPfaF9_oI7plvSBavY/view" target="_blank" rel="noopener">Open teaser on Drive</a>
@@ -1500,32 +1549,35 @@ stage.className = "coil-stage";
 viewport.className = "coil-viewport";
 camera.className = "coil-camera";
 ribbon.className = "coil-ribbon";
-stage.setAttribute("aria-hidden", "true");
 camera.append(ribbon);
 viewport.append(camera);
 stage.append(viewport);
 
-function intertitleArt(heading) {
+function intertitleArt(intertitle) {
   const canvas = document.createElement("canvas");
   canvas.width = 900;
   canvas.height = 600;
   const context = canvas.getContext("2d");
-  const colors = getComputedStyle(heading);
 
-  context.fillStyle = colors.backgroundColor;
+  context.fillStyle = getComputedStyle(intertitle).backgroundColor;
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = colors.color;
-  const label = heading.textContent.trim();
-  const fontSize = 76;
-  context.font = `780 ${fontSize}px system-ui, sans-serif`;
-  const textWidth = context.measureText(label).width;
-  const maxWidth = canvas.width * 0.82;
-  if (textWidth > maxWidth) {
-    context.font = `780 ${Math.floor(fontSize * maxWidth / textWidth)}px system-ui, sans-serif`;
-  }
   context.textAlign = "center";
   context.textBaseline = "middle";
-  context.fillText(label, canvas.width / 2, canvas.height / 2);
+
+  function drawLine(element, fontSize, weight, y) {
+    const label = element.textContent.trim();
+    context.fillStyle = getComputedStyle(element).color;
+    context.font = `${weight} ${fontSize}px system-ui, sans-serif`;
+    const textWidth = context.measureText(label).width;
+    const maxWidth = canvas.width * 0.82;
+    if (textWidth > maxWidth) {
+      context.font = `${weight} ${Math.floor(fontSize * maxWidth / textWidth)}px system-ui, sans-serif`;
+    }
+    context.fillText(label, canvas.width / 2, y);
+  }
+
+  drawLine(intertitle.querySelector("h2"), 50, 780, 275);
+  drawLine(intertitle.querySelector("p"), 32, 620, 333);
   return canvas.toDataURL();
 }
 
@@ -1547,6 +1599,7 @@ const facets = scenes.flatMap((scene, frame) => {
     const tile = document.createElement("div");
     const angle = startAngle + (segment + 0.5) * degrees;
     tile.className = "coil-facet";
+    tile.setAttribute("aria-hidden", "true");
     if (frame === 0) tile.classList.add("coil-leader");
     if (preview) tile.dataset.project = preview.dataset.project;
     const picture = document.createElement("span");
@@ -1578,6 +1631,316 @@ let winding = 0;
 let openingWinding = 0;
 let coilFrame = 0;
 let previousFrameTime = null;
+
+const coilPreviewConnection = navigator.connection;
+
+function canPreviewCoilProject(project, tolerance = degrees * 1.25) {
+  return stage.isConnected && !document.hidden && !dialog.open &&
+    !reducedMotion.matches && !coilPreviewConnection?.saveData &&
+    scenes[active]?.id === project &&
+    Math.abs(winding - frameAngles[active]) <= tolerance;
+}
+
+const nativePreviewSources = new Map([
+  ["visual-narrative", "retro-child-rights-preview.mp4"],
+]);
+const nativePreviewFacets = new Map([...nativePreviewSources.keys()].map(project => [
+  project, facets.filter(facet => facet.tile.dataset.project === project),
+]));
+const nativePreviewUnavailable = new Set();
+let nativePreviewProject;
+let nativePreviewVideo;
+let nativePreviewSlices = [];
+let nativePreviewSize;
+let nativePreviewWanted = false;
+let nativePreviewFrame = null;
+let nativePreviewMediaTime = -1;
+let nativePreviewLastPaint = -Infinity;
+
+function sizeNativeCoilPreview(facetWidth, pictureHeight, projectWidth) {
+  nativePreviewSize = { facetWidth, pictureHeight, projectWidth };
+  const sliceWidth = facetWidth + 0.7;
+  const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+  for (const { canvas, context } of nativePreviewSlices) {
+    canvas.width = Math.max(1, Math.round(sliceWidth * scale));
+    canvas.height = Math.max(1, Math.round(pictureHeight * scale));
+    context.setTransform(canvas.width / sliceWidth, 0, 0, canvas.height / pictureHeight, 0, 0);
+    canvas.hidden = true;
+  }
+  nativePreviewMediaTime = -1;
+  nativePreviewLastPaint = -Infinity;
+}
+
+function stopNativeCoilPreview() {
+  if (nativePreviewFrame !== null) {
+    cancelAnimationFrame(nativePreviewFrame);
+    nativePreviewFrame = null;
+  }
+  nativePreviewVideo?.pause();
+  for (const { canvas } of nativePreviewSlices) canvas.hidden = true;
+  nativePreviewMediaTime = -1;
+  nativePreviewLastPaint = -Infinity;
+}
+
+function disconnectNativeCoilPreview() {
+  nativePreviewWanted = false;
+  stopNativeCoilPreview();
+  const video = nativePreviewVideo;
+  nativePreviewVideo = undefined;
+  nativePreviewProject = undefined;
+  if (video) {
+    video.removeAttribute("src");
+    video.load();
+    video.remove();
+  }
+  for (const { canvas } of nativePreviewSlices) canvas.remove();
+  nativePreviewSlices = [];
+}
+
+function renderNativeCoilPreview(time) {
+  nativePreviewFrame = null;
+  if (!nativePreviewWanted || nativePreviewVideo.paused) return;
+
+  const mediaTime = nativePreviewVideo.currentTime;
+  if (time - nativePreviewLastPaint >= 1000 / 32 && mediaTime !== nativePreviewMediaTime &&
+      nativePreviewVideo.readyState >= 2 && nativePreviewVideo.videoWidth && nativePreviewVideo.videoHeight) {
+    const { facetWidth, pictureHeight, projectWidth } = nativePreviewSize;
+    const aspect = nativePreviewVideo.videoWidth / nativePreviewVideo.videoHeight;
+    const imageWidth = Math.min(projectWidth, pictureHeight * aspect);
+    const imageHeight = imageWidth / aspect;
+    const y = (pictureHeight - imageHeight) / 2;
+    for (const { canvas, context, segment, facetsPerFrame } of nativePreviewSlices) {
+      const x = (facetsPerFrame * facetWidth - imageWidth) / 2 - segment * facetWidth;
+      context.clearRect(0, 0, facetWidth + 0.7, pictureHeight);
+      context.drawImage(nativePreviewVideo, x, y, imageWidth, imageHeight);
+      canvas.hidden = false;
+    }
+    nativePreviewMediaTime = mediaTime;
+    nativePreviewLastPaint = time;
+  }
+  requestNativeCoilPreviewFrame();
+}
+
+function requestNativeCoilPreviewFrame() {
+  if (nativePreviewFrame !== null || !nativePreviewWanted || nativePreviewVideo.paused) return;
+  // Sample with rAF: the transparent source may not submit compositor frames.
+  nativePreviewFrame = requestAnimationFrame(renderNativeCoilPreview);
+}
+
+function disableNativeCoilPreview(project) {
+  nativePreviewUnavailable.add(project);
+  disconnectNativeCoilPreview();
+}
+
+function prepareNativeCoilPreview(project) {
+  const slices = nativePreviewFacets.get(project).map(facet => {
+    const canvas = document.createElement("canvas");
+    canvas.className = "coil-video-slice";
+    canvas.hidden = true;
+    return { ...facet, canvas, context: canvas.getContext("2d") };
+  });
+  if (!slices.length || slices.some(slice => !slice.context)) return false;
+
+  nativePreviewSlices = slices;
+  sizeNativeCoilPreview(nativePreviewSize.facetWidth, nativePreviewSize.pictureHeight, nativePreviewSize.projectWidth);
+  for (const { picture, canvas } of slices) picture.append(canvas);
+
+  const video = document.createElement("video");
+  video.className = "coil-video-source";
+  video.defaultMuted = true;
+  video.muted = true;
+  video.playsInline = true;
+  video.loop = true;
+  video.preload = "none";
+  video.addEventListener("playing", () => {
+    if (nativePreviewVideo === video) requestNativeCoilPreviewFrame();
+  });
+  video.addEventListener("error", () => {
+    if (nativePreviewVideo === video) disableNativeCoilPreview(project);
+  });
+  nativePreviewVideo = video;
+  nativePreviewProject = project;
+  video.src = nativePreviewSources.get(project);
+  stage.append(video);
+  return true;
+}
+
+function syncNativeCoilPreview() {
+  const project = scenes[active]?.id;
+  if (nativePreviewProject && (nativePreviewProject !== project || !stage.isConnected)) {
+    disconnectNativeCoilPreview();
+  }
+  const wanted = Boolean(nativePreviewSize) && nativePreviewSources.has(project) &&
+    !nativePreviewUnavailable.has(project) && canPreviewCoilProject(project);
+  if (wanted === nativePreviewWanted) return;
+  nativePreviewWanted = wanted;
+  if (!wanted) {
+    stopNativeCoilPreview();
+    return;
+  }
+  if (!nativePreviewVideo && !prepareNativeCoilPreview(project)) {
+    disableNativeCoilPreview(project);
+    return;
+  }
+
+  const video = nativePreviewVideo;
+  video.play().then(() => {
+    if (nativePreviewVideo === video) requestNativeCoilPreviewFrame();
+  }).catch(error => {
+    if (nativePreviewVideo === video && nativePreviewWanted && error.name !== "AbortError") {
+      disableNativeCoilPreview(project);
+    }
+  });
+}
+
+function syncCoilPreviews() {
+  syncNativeCoilPreview();
+  syncWavesPreview();
+}
+
+document.addEventListener("visibilitychange", syncCoilPreviews);
+coilPreviewConnection?.addEventListener?.("change", syncCoilPreviews);
+new MutationObserver(syncCoilPreviews).observe(dialog, {
+  attributes: true,
+  attributeFilter: ["open"],
+});
+
+const wavesFrame = scenes.findIndex(scene => scene.id === "four-waves");
+const wavesVideoId = "quPdZDWmPRs";
+const wavesPlane = document.createElement("div");
+wavesPlane.className = "coil-youtube-plane";
+let wavesFit = false;
+let wavesApi;
+let wavesSession;
+let wavesDelay;
+let wavesUnavailable = false;
+
+function loadWavesPlayer() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (wavesApi) return wavesApi;
+
+  wavesApi = new Promise((resolve, reject) => {
+    const timer = window.setTimeout(() => reject(new Error("YouTube player timed out")), 10000);
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      window.clearTimeout(timer);
+      resolve(window.YT);
+      previous?.();
+    };
+
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    script.async = true;
+    script.addEventListener("error", () => {
+      window.clearTimeout(timer);
+      reject(new Error("YouTube player unavailable"));
+    }, { once: true });
+    document.head.append(script);
+  });
+  return wavesApi;
+}
+
+function canPreviewWaves() {
+  return wavesFit && !wavesUnavailable && canPreviewCoilProject("four-waves", degrees * 0.6);
+}
+
+function removeWavesPreview() {
+  window.clearTimeout(wavesDelay);
+  wavesDelay = undefined;
+  if (!wavesSession) return;
+  const session = wavesSession;
+  wavesSession = undefined;
+  window.clearTimeout(session.timeout);
+  session.observer?.disconnect();
+  session.player?.destroy();
+  wavesPlane.replaceChildren();
+  wavesPlane.classList.remove("is-visible");
+  wavesPlane.remove();
+}
+
+async function showWavesPreview() {
+  const session = {};
+  wavesSession = session;
+
+  function fallBack() {
+    if (wavesSession !== session) return;
+    wavesUnavailable = true;
+    removeWavesPreview();
+  }
+
+  try {
+    const api = await loadWavesPlayer();
+    if (wavesSession !== session) return;
+    if (!canPreviewWaves()) {
+      removeWavesPreview();
+      return;
+    }
+
+    const url = new URL(`https://www.youtube-nocookie.com/embed/${wavesVideoId}`);
+    url.search = new URLSearchParams({
+      enablejsapi: "1",
+      origin: window.location.origin,
+      playsinline: "1",
+      start: "41",
+      rel: "0",
+    });
+    const iframe = document.createElement("iframe");
+    iframe.src = url.href;
+    iframe.title = "Four Waves of Feminism video preview";
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    wavesPlane.append(iframe);
+    ribbon.append(wavesPlane);
+    session.timeout = window.setTimeout(fallBack, 10000);
+    session.player = new api.Player(iframe, {
+      events: {
+        onReady(event) {
+          if (wavesSession !== session || !canPreviewWaves()) return;
+          window.clearTimeout(session.timeout);
+          wavesPlane.classList.add("is-visible");
+          event.target.mute();
+
+          // Let the official player keep its own controls and only autoplay while visible.
+          session.observer = new IntersectionObserver(([entry]) => {
+            if (wavesSession !== session) return;
+            if (entry.intersectionRatio > 0.5 && canPreviewWaves()) {
+              event.target.playVideo();
+            } else {
+              event.target.pauseVideo();
+            }
+          }, { threshold: [0.51] });
+          session.observer.observe(iframe);
+        },
+        onAutoplayBlocked: fallBack,
+        onError: fallBack,
+      },
+    });
+  } catch {
+    fallBack();
+  }
+}
+
+function syncWavesPreview() {
+  if (!canPreviewWaves()) {
+    removeWavesPreview();
+  } else if (!wavesSession && wavesDelay === undefined) {
+    wavesDelay = window.setTimeout(() => {
+      wavesDelay = undefined;
+      if (canPreviewWaves()) showWavesPreview();
+    }, 180);
+  }
+}
+
+function sizeWavesPreview(radius, projectWidth, slant) {
+  const videoHeight = projectWidth * 9 / 16;
+  wavesFit = wavesFrame >= 0 && projectWidth >= 200 && videoHeight >= 200 &&
+    "IntersectionObserver" in window;
+  if (!wavesFit) return;
+  // A single player sits in front of the four curved facets while this frame faces forward.
+  const frontRadius = radius / Math.cos(degrees * Math.PI / 360) + 2;
+  placeFacet(wavesPlane, frameAngles[wavesFrame], frontRadius, videoHeight, projectWidth, slant);
+}
 
 function targetWinding() {
   const y = window.scrollY;
@@ -1613,6 +1976,7 @@ function paintCoil() {
     ribbon.dataset.frame = String(scene);
     active = scene;
   }
+  syncCoilPreviews();
 }
 
 function drawCoil(time) {
@@ -1659,6 +2023,7 @@ function sizeStock(radius, height, viewportHeight) {
       for (const angle of [-firstCenter - distance, filmEnd + distance]) {
         const tile = document.createElement("div");
         tile.className = "coil-facet coil-leader coil-stock";
+        tile.setAttribute("aria-hidden", "true");
         const picture = document.createElement("span");
         picture.className = "coil-picture";
         tile.append(picture);
@@ -1702,6 +2067,8 @@ function sizeCoil() {
   const pictureHeight = height * imageHeightShare;
   const projectWidth = pictureHeight * projectRatio;
   const projectMargin = (projectFacets * width - projectWidth) / 2;
+  sizeWavesPreview(radius, projectWidth, slant);
+  sizeNativeCoilPreview(width, pictureHeight, projectWidth);
 
   for (const { tile, angle, picture, aspect, framed, segment, facetsPerFrame } of facets) {
     placeFacet(tile, angle, radius, height, width, slant);
@@ -1760,6 +2127,7 @@ function configureCoil() {
 
   if (reducedMotion.matches || !CSS.supports("transform-style", "preserve-3d")) {
     stage.remove();
+    syncCoilPreviews();
     sequence.classList.remove("coil-enhanced");
     cancelAnimationFrame(coilFrame);
     coilFrame = 0;
