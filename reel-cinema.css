@@ -1,0 +1,96 @@
+:root {
+  --display-face: "Fraunces", Georgia, serif;
+  --gothic-face: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
+  --ground: #262628;
+  font-family: var(--gothic-face);
+}
+
+body {
+  isolation: isolate;
+  background: var(--ground);
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 32% 34%, transparent 14%, #111114b3 100%),
+    linear-gradient(90deg, #20202233 0%, #18181b52 53%, #101012a8 100%),
+    url("reel-concrete.jpg") center / 896px 896px repeat;
+  content: "";
+}
+
+body::after {
+  position: fixed;
+  z-index: 6;
+  inset: -5px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0 17.2%, #dedbd95e 17.32%, transparent 17.43% 71.4%, #f5eeed42 71.49%, transparent 71.66%),
+    radial-gradient(circle at 31% 20%, #fff8 0 0.7px, transparent 1.6px),
+    radial-gradient(circle at 80% 76%, #fff8 0 1px, transparent 1.8px),
+    radial-gradient(circle at 65% 48%, #08080890 0 0.8px, transparent 1.8px),
+    url("reel-concrete.jpg") center / 335px 335px repeat;
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+  content: "";
+}
+
+.film-scrolling body::after {
+  opacity: 0.27;
+  animation: film-grain-shift 1.9s steps(1, end) infinite;
+}
+
+@keyframes film-grain-shift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  18% { transform: translate3d(-3px, 2px, 0); }
+  38% { transform: translate3d(2px, -1px, 0); }
+  56% { transform: translate3d(-2px, 1px, 0); }
+  71% { transform: translate3d(3px, -2px, 0); }
+  86% { transform: translate3d(-1px, 1px, 0); }
+}
+
+#name,
+.scene-title,
+.viewer-content h2,
+.feedback-intertitle h2,
+.coil-feedback-card .guestbook-window-bar h3 {
+  font-family: var(--display-face);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 16, "WONK" 1;
+}
+
+.coil-enhanced #name,
+#name {
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  line-height: 0.84;
+}
+
+.scene-title,
+.viewer-content h2 {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.scene-title { max-width: 21ch; }
+.feedback-intertitle h2 { font-weight: 820; }
+.coil-feedback-card .guestbook-window-bar h3 { font-size: 1.08rem; font-weight: 780; }
+.frame-edge, .project-kind { font-family: var(--gothic-face); }
+
+@media (max-width: 38rem) {
+  body::before {
+    background-image:
+      radial-gradient(ellipse at 42% 30%, transparent 12%, #111114ad 100%),
+      linear-gradient(180deg, #20202216 22%, #1414169c 100%),
+      url("reel-concrete.jpg");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after { display: none; }
+}
