@@ -625,7 +625,6 @@ body {
   height: var(--bookmark-height, 0px);
   transform: translate3d(0, var(--bookmark-offset, -100%), 0);
   background: #050505;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
   pointer-events: none;
   content: "";
 }
@@ -888,10 +887,12 @@ body {
   letter-spacing: -0.02em;
 }
 
-.coil-feedback > .coil-feedback-card {
+.coil-feedback > .feedback-panel {
   grid-column: 2;
   position: relative;
   z-index: 1;
+  inline-size: 100%;
+  min-inline-size: 0;
   max-inline-size: 34rem;
 }
 
@@ -1215,10 +1216,10 @@ body {
 
   .coil-feedback .feedback-intertitle p { margin-top: 0.45rem; }
 
-  .coil-feedback > .coil-feedback-card { grid-column: 1; }
+  .coil-feedback > .feedback-panel { grid-column: 1; }
 }
   </style>
-  <link rel="stylesheet" href="reel-cinema.css?v=helvetica-buttons">
+  <link rel="stylesheet" href="reel-cinema.css?v=chapter-labels">
   <style>
 @media (38rem < width <= 75rem) and (orientation: portrait),
        (38rem < width <= 75rem) and (orientation: landscape) and (height >= 38rem),
@@ -1342,7 +1343,7 @@ body {
     text-align: right;
   }
   .coil-feedback .feedback-intertitle p { margin-top: 0.5rem; }
-  .coil-feedback > .coil-feedback-card {
+  .coil-feedback > .feedback-panel {
     grid-column: 1;
     justify-self: end;
     max-inline-size: 38rem;
@@ -1396,9 +1397,6 @@ body {
       </div>
     </section>
     <section class="works" id="works" aria-labelledby="works-title">
-    <header class="chapter-divider">
-      <h2 id="works-title">Creative works</h2>
-    </header>
     <article class="scene project" id="museum" aria-labelledby="museum-title" data-chapter="works">
       <div class="film-cell">
         <a class="film-frame project-frame frame-museum" href="https://framevr.io/mms-101-tma-2" data-project="museum" aria-label="Preview the gallery: Navigating ethics in the digital world">
@@ -1407,6 +1405,7 @@ body {
         </a>
       </div>
       <div class="scene-copy">
+        <h2 class="chapter-label" id="works-title">Creative works</h2>
         <h3 class="scene-title" id="museum-title">Navigating ethics in the digital world</h3>
         <p class="project-subtitle">A virtual museum about the ethics of IT</p>
         <button class="project-open" type="button" data-project="museum" aria-haspopup="dialog" aria-label="Open project: Navigating ethics in the digital world" hidden>Open project</button>
@@ -1530,9 +1529,6 @@ body {
       </div>
     </article>
     </section>
-    <header class="chapter-divider" id="feedback-divider">
-      <h2 id="feedback-section-title">Feedback</h2>
-    </header>
     <section class="scene coil-feedback" id="feedback" aria-labelledby="feedback-section-title" aria-describedby="feedback-title">
       <div class="film-cell">
         <div class="film-frame feedback-intertitle">
@@ -1540,31 +1536,34 @@ body {
           <p>Share your feedback!</p>
         </div>
       </div>
-      <div class="coil-feedback-card guestbook-window">
-        <div class="guestbook-window-bar">
-          <span class="guestbook-icon" aria-hidden="true"></span>
-          <div>
-            <h3>Feedback room</h3>
-            <p class="guestbook-scope" id="guestbook-scope">Messages are saved in this browser.</p>
+      <div class="feedback-panel" id="feedback-divider">
+        <h2 class="chapter-label" id="feedback-section-title">Feedback</h2>
+        <div class="coil-feedback-card guestbook-window">
+          <div class="guestbook-window-bar">
+            <span class="guestbook-icon" aria-hidden="true"></span>
+            <div>
+              <h3>Feedback room</h3>
+              <p class="guestbook-scope" id="guestbook-scope">Messages are saved in this browser.</p>
+            </div>
           </div>
+          <div class="guestbook-stream" tabindex="0" role="region" aria-label="Feedback messages">
+            <button class="guestbook-older" type="button" hidden>Load earlier messages</button>
+            <p class="guestbook-empty" data-feedback-empty>No messages yet.</p>
+            <ol class="guestbook-messages" aria-label="Messages"></ol>
+          </div>
+          <form class="guestbook-form">
+            <div class="guestbook-field guestbook-field-name">
+              <label for="guestbook-name">Name <span>(optional)</span></label>
+              <input id="guestbook-name" name="name" maxlength="40" autocomplete="nickname" placeholder="Guest">
+            </div>
+            <div class="guestbook-field guestbook-field-message">
+              <label for="guestbook-message">Message</label>
+              <textarea id="guestbook-message" name="message" rows="2" maxlength="600" required aria-describedby="guestbook-scope"></textarea>
+            </div>
+            <button class="guestbook-send" type="submit" disabled>Send</button>
+            <p class="guestbook-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
-        <div class="guestbook-stream" tabindex="0" role="region" aria-label="Feedback messages">
-          <button class="guestbook-older" type="button" hidden>Load earlier messages</button>
-          <p class="guestbook-empty" data-feedback-empty>No messages yet.</p>
-          <ol class="guestbook-messages" aria-label="Messages"></ol>
-        </div>
-        <form class="guestbook-form">
-          <div class="guestbook-field guestbook-field-name">
-            <label for="guestbook-name">Name <span>(optional)</span></label>
-            <input id="guestbook-name" name="name" maxlength="40" autocomplete="nickname" placeholder="Guest">
-          </div>
-          <div class="guestbook-field guestbook-field-message">
-            <label for="guestbook-message">Message</label>
-            <textarea id="guestbook-message" name="message" rows="2" maxlength="600" required aria-describedby="guestbook-scope"></textarea>
-          </div>
-          <button class="guestbook-send" type="submit" disabled>Send</button>
-          <p class="guestbook-status" role="status" aria-live="polite"></p>
-        </form>
       </div>
     </section>
     </div>
@@ -1677,7 +1676,6 @@ let lastTrigger;
 const sequence = document.querySelector(".sequence");
 const scenes = [...sequence.querySelectorAll(".scene")];
 const feedbackScene = document.getElementById("feedback");
-const feedbackDivider = document.getElementById("feedback-divider");
 const mobileCoil = window.matchMedia("(max-width: 38rem)");
 const tabletPortraitCoil = window.matchMedia("(38rem < width <= 75rem) and (orientation: portrait)");
 const hasStackedCoil = () => mobileCoil.matches || tabletPortraitCoil.matches;
@@ -2173,9 +2171,9 @@ function sizeCoil() {
 function configureCoil() {
   // The form follows stacked reels and accompanies the last frame in split layouts.
   if (hasStackedCoil()) {
-    if (feedbackScene.parentElement === sequence) sequence.after(feedbackDivider, feedbackScene);
+    if (feedbackScene.parentElement === sequence) sequence.after(feedbackScene);
   } else if (feedbackScene.parentElement !== sequence) {
-    sequence.append(feedbackDivider, feedbackScene);
+    sequence.append(feedbackScene);
   }
 
   if (reducedMotion.matches || !CSS.supports("transform-style", "preserve-3d")) {
