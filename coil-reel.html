@@ -881,7 +881,7 @@ body {
 #feedback { scroll-margin-top: 0; }
 
 .coil-enhanced .coil-feedback { min-block-size: 100svh; }
-.coil-enhanced .coil-feedback > .film-cell {
+.coil-enhanced :is(.coil-feedback, .reflection) > .film-cell {
   display: block;
   position: absolute;
   inline-size: 1px;
@@ -891,7 +891,7 @@ body {
   overflow: hidden;
 }
 
-.feedback-intertitle {
+.feedback-intertitle, .reflection-intertitle {
   display: grid;
   place-content: center;
   gap: 0.45em;
@@ -1422,8 +1422,8 @@ body {
   <style>
 .opening .hero-intro + .hero-intro { margin-block-start: 0.65em; }
 .about-actions > .about-read-more { display: none; }
-.about-viewer-copy { margin-block-start: 1rem; color: var(--muted); }
-.about-viewer-copy p + p { margin-block-start: 0.8rem; }
+.viewer-reading-copy { margin-block-start: 1rem; color: var(--muted); }
+.viewer-reading-copy p + p { margin-block-start: 0.8rem; }
 
 .sequence .project-description {
   display: var(--inline-work-description, none);
@@ -1454,15 +1454,51 @@ body {
   .about-actions > .about-read-more { display: inline-flex; }
   .about .scene-copy:has(.about-read-more:not([hidden])) > p { display: none; }
 }
+
+#reflection { scroll-margin-top: 0; }
+
+.reflection-intertitle h2 {
+  font: 900 clamp(1.65rem, 3.35vw, 3.25rem)/1.08 var(--display-face, Georgia, serif);
+  letter-spacing: 0;
+}
+.reflection-intertitle h2 span { display: block; }
+
+.sequence .reflection-copy {
+  max-inline-size: 56ch;
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.18vw, 1.125rem);
+  line-height: 1.56;
+  text-align: start;
+}
+.reflection-copy p + p { margin-block-start: 0.85em; }
+.reflection .reflection-read { display: none; }
+
+.reel-section-tabs[data-active="reflection"] .reel-section-tab[data-section-tab="reflection"] {
+  translate: 0;
+  transition: translate 250ms ease-out 180ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-section-tabs[data-active="reflection"] .reel-section-tab[data-section-tab="reflection"] { transition: none; }
+}
+
+@media (width <= 38rem),
+       (38rem < width <= 75rem) and (orientation: portrait),
+       (38rem < width <= 86rem) and (orientation: landscape) and (height >= 38rem) and (any-pointer: coarse) {
+  .reflection .reflection-read { display: inline-flex; }
+  .reflection .scene-copy:has(.reflection-read:not([hidden])) .reflection-copy { display: none; }
+}
   </style>
 </head>
 <body>
   <div class="reel-smoke" aria-hidden="true"></div>
   <a class="skip" href="#about">Skip to About me</a>
   <a class="skip" href="#works">Skip to Creative works</a>
+  <a class="skip" href="#reflection">Skip to reflection</a>
   <a class="skip" href="#feedback">Skip to feedback</a>
   <div class="reel-section-tabs" aria-hidden="true">
     <span class="reel-section-tab" data-section-tab="works"><span>Creative</span><span>Works</span></span>
+    <span class="reel-section-tab" data-section-tab="reflection">REFLECTION</span>
     <span class="reel-section-tab" data-section-tab="feedback">Feedback</span>
   </div>
   <main id="top">
@@ -1630,6 +1666,22 @@ body {
       </div>
     </article>
     </section>
+    <section class="scene project reflection" id="reflection" aria-labelledby="reflection-title">
+      <div class="film-cell">
+        <div class="film-frame reflection-intertitle">
+          <h2 id="reflection-title"><span>My MMS 100</span> <span>Journey</span></h2>
+        </div>
+      </div>
+      <div class="scene-copy">
+        <div class="reflection-copy">
+          <p>MMS 100 gave me a clearer idea of what to expect in my next trimesters in Multimedia Studies. Coming from information systems, I tend to start with how a tool works and how people navigate it. The course gave me more ways to look at the same project. I started paying closer attention to how it tells a story, what choices it gives the audience, and how people’s experiences shape what they take away. That helped me see where my IT experience fits in the program and where I want to stretch myself, especially in video storytelling and editorial design.</p>
+          <p>I also appreciated the discussion forums. They gave us room to connect the modules with real situations, ask questions, and see how classmates approached the same ideas. One classmate asked whether all the layers of multimedia are equally essential or whether one serves as a foundation. My first instinct was to pick the technical layer because of my work in IT. Thinking through how a filmmaker or a social researcher might answer made me more aware of the assumptions I bring to a project. Where I start can affect whose perspective I show, what I emphasize, and how much room I give the audience to explore.</p>
+          <p>I got to put some of that into practice with <em>This Is Me in Motion</em>, my self-introduction vlog for this course. I had footage from a dinner with my work team and clips from my travels. The challenge was figuring out what each clip said about me and how to connect those moments through narration and editing. Making the vlog gave me practice deciding what to keep, what the footage could show on its own, and where my narration needed to give the viewer more context.</p>
+          <p>That’s the foundation I’ll take into my next outputs. Before I add an image, write a line of narration, or build an interaction, I can ask what it helps someone understand or do. I also want to get better at asking someone how they experienced a piece and using their answer to see what I missed. I can bring that habit into my next video, an interactive site, or even a guide I’m writing at work.</p>
+        </div>
+        <button class="project-open reflection-read" type="button" data-project="reflection" aria-haspopup="dialog" hidden>Read here</button>
+      </div>
+    </section>
     <section class="scene coil-feedback" id="feedback" aria-labelledby="feedback-section-title" aria-describedby="feedback-title">
       <div class="film-cell">
         <div class="film-frame feedback-intertitle">
@@ -1676,6 +1728,9 @@ body {
     <button class="close-viewer" type="button" aria-label="Close project" autofocus>Close <span aria-hidden="true">×</span></button>
     <div class="viewer-content"></div>
   </dialog>
+  <template id="project-reflection">
+    <h2 id="title-reflection">My MMS 100 Journey</h2>
+  </template>
   <template id="project-about-bio">
     <h2 id="title-about-bio">About me</h2>
   </template>
@@ -1773,6 +1828,7 @@ let lastTrigger;
 
 const sequence = document.querySelector(".sequence");
 const scenes = [...sequence.querySelectorAll(".scene")];
+const reflectionScene = document.getElementById("reflection");
 const feedbackScene = document.getElementById("feedback");
 const mobileCoil = window.matchMedia("(max-width: 38rem)");
 const tabletPortraitCoil = window.matchMedia("(38rem < width <= 75rem) and (orientation: portrait)");
@@ -1824,8 +1880,17 @@ function intertitleArt(intertitle) {
     context.fillText(label, canvas.width / 2, y);
   }
 
-  drawLine(intertitle.querySelector("h2"), 50, 400, 275);
-  drawLine(intertitle.querySelector("p"), 37, 400, 333);
+  const title = intertitle.querySelector("h2");
+  const subtitle = intertitle.querySelector("p");
+  if (subtitle) {
+    drawLine(title, 50, 400, 275);
+    drawLine(subtitle, 37, 400, 333);
+  } else {
+    const lines = [...title.querySelectorAll("span")];
+    lines.forEach((line, index) => {
+      drawLine(line, 96, 900, 300 + (index - (lines.length - 1) / 2) * 112);
+    });
+  }
   return canvas.toDataURL();
 }
 
@@ -1833,7 +1898,7 @@ const facets = scenes.flatMap((scene, frame) => {
   const preview = scene.querySelector(".project-frame");
   const portrait = scene.querySelector(".opening-portrait img");
   const image = preview?.querySelector("img") ?? portrait;
-  const intertitle = scene.querySelector(".feedback-intertitle");
+  const intertitle = scene.querySelector(".reflection-intertitle, .feedback-intertitle");
   const source = intertitle ? intertitleArt(intertitle) : image?.getAttribute("src");
   const art = source ? `url(${JSON.stringify(source)})` : "";
   const aspect = intertitle ? projectRatio : image ? Number(image.getAttribute("width")) / Number(image.getAttribute("height")) : null;
@@ -1854,7 +1919,9 @@ const facets = scenes.flatMap((scene, frame) => {
     if (art) {
       picture.style.backgroundImage = art;
       if (portrait) picture.classList.add("coil-portrait");
-      if (intertitle) picture.classList.add("coil-intertitle");
+      if (intertitle) {
+        picture.classList.add(scene === feedbackScene ? "coil-intertitle" : "coil-reflection-art");
+      }
     } else {
       picture.classList.add(frame === 1 ? "coil-about" : "coil-dark");
       if (frame !== 0 && segment === Math.floor(facetsPerFrame / 2)) {
@@ -1866,7 +1933,7 @@ const facets = scenes.flatMap((scene, frame) => {
     }
     tile.append(picture);
     ribbon.append(tile);
-    return { tile, frame, angle, picture, aspect, framed, segment, facetsPerFrame, exposure: -1 };
+    return { tile, frame, angle, picture, intertitle, aspect, framed, segment, facetsPerFrame, exposure: -1 };
   });
 });
 
@@ -2255,7 +2322,7 @@ function sizeCoil() {
     }
     // In stacked layouts the art sits above the copy, which aligns to the scene's bottom.
     if (stacked) return window.scrollY + scene.getBoundingClientRect().top;
-    const focalPoint = scene.querySelector(".scene-title, .coil-feedback-card") ?? scene;
+    const focalPoint = scene.querySelector(".scene-title, .coil-feedback-card, .reflection .scene-copy") ?? scene;
     const bounds = focalPoint.getBoundingClientRect();
     return window.scrollY + bounds.top + bounds.height / 2 - midpoint;
   });
@@ -2326,13 +2393,17 @@ if (typeof dialog.showModal === "function") {
       summary.textContent = description.textContent;
       title.after(summary);
     }
-    if (project === "about-bio") {
-      const bio = document.createElement("div");
-      bio.className = "about-viewer-copy";
-      for (const paragraph of document.querySelectorAll("#about .scene-copy > p")) {
-        bio.append(paragraph.cloneNode(true));
+    const readingParagraphs = {
+      "about-bio": "#about .scene-copy > p",
+      reflection: "#reflection .reflection-copy > p",
+    }[project];
+    if (readingParagraphs) {
+      const reading = document.createElement("div");
+      reading.className = "viewer-reading-copy";
+      for (const paragraph of document.querySelectorAll(readingParagraphs)) {
+        reading.append(paragraph.cloneNode(true));
       }
-      title.after(bio);
+      title.after(reading);
     }
 
     dialog.setAttribute("aria-labelledby", title.id);
@@ -2413,10 +2484,13 @@ if (typeof dialog.showModal === "function") {
 configureCoil();
 
 document.fonts?.ready.then(() => {
-  const intertitle = feedbackScene.querySelector(".feedback-intertitle");
-  const image = intertitleArt(intertitle);
-  for (const picture of ribbon.querySelectorAll(".coil-intertitle")) {
-    picture.style.backgroundImage = `url(${JSON.stringify(image)})`;
+  const artwork = new Map();
+  for (const { picture, intertitle } of facets) {
+    if (!intertitle) continue;
+    if (!artwork.has(intertitle)) {
+      artwork.set(intertitle, `url(${JSON.stringify(intertitleArt(intertitle))})`);
+    }
+    picture.style.backgroundImage = artwork.get(intertitle);
   }
   sizeCoil();
 });
@@ -2438,6 +2512,8 @@ function positionWordmark() {
   let activeSection = "";
   if (feedbackScene.getBoundingClientRect().top <= sectionEntry) {
     activeSection = "feedback";
+  } else if (reflectionScene.getBoundingClientRect().top <= sectionEntry) {
+    activeSection = "reflection";
   } else if (worksSection.getBoundingClientRect().top <= sectionEntry) {
     activeSection = "works";
   }
