@@ -1,6 +1,6 @@
 :root {
   --display-face: "Elsie", Georgia, serif;
-  --body-face: Helvetica, Arial, sans-serif;
+  --body-face: Georgia, "Times New Roman", serif;
   --ground: #262628;
   font-family: var(--body-face);
 }
