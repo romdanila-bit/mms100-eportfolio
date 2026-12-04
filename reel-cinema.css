@@ -103,6 +103,17 @@ body::after {
 .viewer-action, .project-open, .close-viewer { font-size: 0.98rem; }
 .coil-feedback-card :is(.guestbook-scope, .guestbook-form label) { font-size: 0.94rem; }
 
+@media (width > 75rem) {
+  .sequence.wrap {
+    width: 100%;
+    max-width: none;
+  }
+
+  .sequence .scene { padding-inline: var(--padding); }
+  .sequence > .film-track { inset-inline-start: var(--padding); }
+  .coil-stage { inset-inline-start: 0; }
+}
+
 @media (max-width: 38rem) {
   body::before {
     background-image:
