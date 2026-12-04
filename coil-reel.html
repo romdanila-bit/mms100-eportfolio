@@ -1219,7 +1219,7 @@ body {
   .coil-feedback > .feedback-panel { grid-column: 1; }
 }
   </style>
-  <link rel="stylesheet" href="reel-cinema.css?v=chapter-labels">
+  <link rel="stylesheet" href="reel-cinema.css?v=section-tabs">
   <style>
 @media (38rem < width <= 75rem) and (orientation: portrait),
        (38rem < width <= 75rem) and (orientation: landscape) and (height >= 38rem),
@@ -1367,6 +1367,10 @@ body {
   <a class="skip" href="#about">Skip to About me</a>
   <a class="skip" href="#works">Skip to Creative works</a>
   <a class="skip" href="#feedback">Skip to feedback</a>
+  <div class="reel-section-tabs" aria-hidden="true">
+    <span class="reel-section-tab" data-section-tab="works"><span>Creative</span><span>Works</span></span>
+    <span class="reel-section-tab" data-section-tab="feedback">Feedback</span>
+  </div>
   <main id="top">
     <div class="sequence wrap">
     <div class="film-track" aria-hidden="true"></div>
@@ -1397,6 +1401,7 @@ body {
       </div>
     </section>
     <section class="works" id="works" aria-labelledby="works-title">
+    <h2 class="visually-hidden" id="works-title">Creative works</h2>
     <article class="scene project" id="museum" aria-labelledby="museum-title" data-chapter="works">
       <div class="film-cell">
         <a class="film-frame project-frame frame-museum" href="https://framevr.io/mms-101-tma-2" data-project="museum" aria-label="Preview the gallery: Navigating ethics in the digital world">
@@ -1405,7 +1410,6 @@ body {
         </a>
       </div>
       <div class="scene-copy">
-        <h2 class="chapter-label" id="works-title">Creative works</h2>
         <h3 class="scene-title" id="museum-title">Navigating ethics in the digital world</h3>
         <p class="project-subtitle">A virtual museum about the ethics of IT</p>
         <button class="project-open" type="button" data-project="museum" aria-haspopup="dialog" aria-label="Open project: Navigating ethics in the digital world" hidden>Open project</button>
@@ -1537,7 +1541,7 @@ body {
         </div>
       </div>
       <div class="feedback-panel" id="feedback-divider">
-        <h2 class="chapter-label" id="feedback-section-title">Feedback</h2>
+        <h2 class="visually-hidden" id="feedback-section-title">Feedback</h2>
         <div class="coil-feedback-card guestbook-window">
           <div class="guestbook-window-bar">
             <span class="guestbook-icon" aria-hidden="true"></span>
@@ -2284,10 +2288,19 @@ const wordmarkInitial = wordmark.querySelector(".wordmark-initial");
 const wordmarkCopy = heading.parentElement;
 const wordmarkOpening = wordmarkCopy.closest(".opening");
 const wordmarkMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const worksSection = document.getElementById("works");
+const sectionTabs = document.querySelector(".reel-section-tabs");
 let wordmarkFrame;
 
 function positionWordmark() {
   wordmarkFrame = undefined;
+  const sectionEntry = innerHeight * 0.4;
+  let activeSection = "";
+  if (feedbackScene.getBoundingClientRect().top <= sectionEntry) {
+    activeSection = "feedback";
+  } else if (worksSection.getBoundingClientRect().top <= sectionEntry) {
+    activeSection = "works";
+  }
   const travel = Math.max(240, Math.min(680, innerHeight * 0.76));
   const fraction = Math.min(1, Math.max(0, scrollY / travel));
   const progress = wordmarkMotion.matches ? Number(fraction > 0.12) : fraction;
@@ -2320,6 +2333,7 @@ function positionWordmark() {
   const restOpacity = 1 - Math.min(1, Math.max(0, (progress - 0.45) / 0.43));
   wordmark.style.setProperty("--wordmark-rest-opacity", String(restOpacity));
   wordmark.classList.toggle("is-docked", progress >= 0.9);
+  if (sectionTabs.dataset.active !== activeSection) sectionTabs.dataset.active = activeSection;
 }
 
 function queueWordmark() {
@@ -2331,6 +2345,7 @@ positionWordmark();
 addEventListener("scroll", queueWordmark, { passive: true });
 addEventListener("resize", queueWordmark);
 addEventListener("pageshow", queueWordmark);
+addEventListener("hashchange", queueWordmark);
 wordmarkMotion.addEventListener("change", queueWordmark);
 document.fonts?.ready.then(queueWordmark);
 

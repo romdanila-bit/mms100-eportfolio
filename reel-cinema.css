@@ -2,6 +2,7 @@
   --display-face: "Elsie", Georgia, serif;
   --body-face: Georgia, "Times New Roman", serif;
   --control-face: Helvetica, Arial, sans-serif;
+  --section-tab-width: 2.1rem;
   --ground: #262628;
   font-family: var(--body-face);
 }
@@ -97,12 +98,69 @@ body::after {
 
 strong, b { font-weight: 700; }
 
-.chapter-label {
-  margin-block-end: 0.75rem;
-  color: #dedbd4;
-  font: 700 0.8rem/1.4 var(--control-face);
-  letter-spacing: 0.045em;
-  text-shadow: 0 1px 4px #0b0b0c;
+.reel-section-tab {
+  position: fixed;
+  z-index: 4;
+  top: 50%;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65em;
+  width: var(--section-tab-width);
+  padding: 0.8rem 0;
+  background: #050505;
+  color: var(--paper);
+  font: 700 0.76rem/1 var(--control-face);
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  text-orientation: upright;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: 100% -50%;
+  transition: translate 180ms ease-in;
+}
+
+.reel-section-tabs[data-active="works"] [data-section-tab="works"],
+.reel-section-tabs[data-active="feedback"] [data-section-tab="feedback"] {
+  translate: 0 -50%;
+  transition: translate 250ms ease-out 180ms;
+}
+
+@media (width <= 75rem),
+       (75rem < width <= 86rem) and (orientation: landscape) and (any-pointer: coarse) and (height >= 38rem) {
+  .reel-section-tab {
+    left: 0;
+    right: auto;
+    translate: -100% -50%;
+  }
+
+  #works, #feedback {
+    padding-inline-start: max(0px, calc(var(--section-tab-width) + 0.5rem - var(--padding)));
+  }
+}
+
+@media (width <= 38rem) {
+  :root { --section-tab-width: 1.65rem; }
+
+  .reel-section-tab {
+    top: auto;
+    bottom: 0;
+    padding-block: 0;
+    padding-inline: 0.7rem calc(0.7rem + env(safe-area-inset-bottom));
+    font-size: 0.68rem;
+    translate: -100% 0;
+  }
+
+  .reel-section-tabs[data-active="works"] [data-section-tab="works"],
+  .reel-section-tabs[data-active="feedback"] [data-section-tab="feedback"] {
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-section-tabs .reel-section-tab { transition: none; }
 }
 
 .hero-intro { font-size: clamp(1.1rem, 1.6vw, 1.34rem); }
