@@ -449,7 +449,8 @@ body {
 .coil-facet {
   position: absolute;
   background: linear-gradient(180deg, #364237, #222b23 16%, #222b23 86%, #18221b);
-  --light: 0.7;
+  --shade-start: 0;
+  --shade-end: 0;
 }
 
 .coil-facet::before, .coil-facet::after {
@@ -458,8 +459,11 @@ body {
   left: 0;
   right: 0;
   height: 2.7%;
-  background: repeating-linear-gradient(90deg, transparent 0 22%, #b7af87 22% 38%, transparent 38% 63%);
-  opacity: var(--light);
+  background-image: linear-gradient(90deg, transparent 0 31%, #d8ab6a 31% 59%, transparent 59%);
+  background-repeat: repeat-x;
+  background-size: var(--perforation-pitch) 100%;
+  background-position: var(--perforation-offset) center;
+  opacity: calc(1 - (var(--shade-start) + var(--shade-end)) / 2);
   pointer-events: none;
   content: "";
 }
@@ -475,7 +479,6 @@ body {
   overflow: hidden;
   background-color: #202b25;
   background-repeat: no-repeat;
-  filter: brightness(var(--light));
 }
 
 
@@ -500,7 +503,6 @@ body {
 .coil-picture::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(176deg, #eee5bd22 0, transparent 19%, transparent 76%, #101a144d 100%);
   content: "";
   pointer-events: none;
 }
@@ -510,9 +512,8 @@ body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .coil-facet[data-project]:hover .coil-picture { filter: brightness(1.07); }
+  .coil-facet.is-hovered .coil-picture { --shadow-strength: 0.62; --hover-tint: #ffead508; }
 }
-.coil-stock .coil-picture { filter: none; }
 .coil-leader .coil-picture { background: repeating-linear-gradient(160deg,#2a4335 0 7px,#2c4739 7px 8px); }
 .coil-dark { background: linear-gradient(#30473b, #23352a); }
 .coil-about { background: linear-gradient(#9b8757, #5b6144); }
@@ -768,14 +769,15 @@ body {
   background: linear-gradient(180deg, #493222 0%, #281b12 17%, #1d140e 83%, #110c08 100%);
 }
 
-.coil-facet::before, .coil-facet::after {
-  background: repeating-linear-gradient(90deg, transparent 0 22%, #d8ab6a 22% 38%, transparent 38% 63%);
-}
-
 .coil-picture, .coil-portrait { background-color: #261910; }
 
 .coil-picture::after {
-  background: linear-gradient(176deg, #ffe4b81f 0, transparent 18%, transparent 79%, #170d084d 100%);
+  background:
+    linear-gradient(var(--hover-tint, transparent), var(--hover-tint, transparent)),
+    linear-gradient(90deg,
+      rgb(0 0 0 / calc(var(--shade-start) * var(--shadow-strength, 1))),
+      rgb(0 0 0 / calc(var(--shade-end) * var(--shadow-strength, 1)))),
+    linear-gradient(180deg, #ffe4b81f 0, transparent 18%, transparent 79%, #170d084d 100%);
 }
 
 .coil-facet.is-current .coil-picture {
@@ -1839,16 +1841,17 @@ const mobileCoil = window.matchMedia("(max-width: 38rem)");
 const tabletPortraitCoil = window.matchMedia("(38rem < width <= 75rem) and (orientation: portrait)");
 const hasStackedCoil = () => mobileCoil.matches || tabletPortraitCoil.matches;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const degrees = 13.6;
 const projectRatio = 9 / 6;
-const projectFacets = 4;
+const projectFacets = 8;
+const degrees = 54.4 / projectFacets;
 const imageHeightShare = 0.906; // The picture is inset 4.7% at both film edges.
-const portraitFacets = 5;
+const portraitFacets = 10;
 const firstCenter = degrees * portraitFacets / 2;
 const frameAngles = [];
 let filmEnd = -firstCenter;
 // Broader blank facets extend the strip beyond the camera without duplicating projects.
-const stockDegrees = degrees * 2;
+const stockDegrees = 10.2;
+const perforationDegrees = 8.5;
 const stage = document.createElement("div");
 const viewport = document.createElement("div");
 const camera = document.createElement("div");
@@ -1938,9 +1941,25 @@ const facets = scenes.flatMap((scene, frame) => {
     }
     tile.append(picture);
     ribbon.append(tile);
-    return { tile, frame, angle, picture, intertitle, aspect, framed, segment, facetsPerFrame, exposure: -1 };
+    return { tile, frame, angle, picture, intertitle, aspect, framed, segment, facetsPerFrame, shadeStart: -1, shadeEnd: -1 };
   });
 });
+
+const projectTiles = new Map();
+for (const { tile } of facets) {
+  const project = tile.dataset.project;
+  if (!project) continue;
+  if (!projectTiles.has(project)) projectTiles.set(project, []);
+  projectTiles.get(project).push(tile);
+}
+
+let hoveredProject;
+function setHoveredProject(project) {
+  if (project === hoveredProject) return;
+  for (const tile of projectTiles.get(hoveredProject) ?? []) tile.classList.remove("is-hovered");
+  for (const tile of projectTiles.get(project) ?? []) tile.classList.add("is-hovered");
+  hoveredProject = project;
+}
 
 let marks = [];
 let stockFacets = [];
@@ -2181,14 +2200,22 @@ function paintCoil() {
   ));
   ribbon.style.transform = `translate3d(0,${-winding * rise}px,0) rotateY(${rotation}deg)`;
 
+  // Adjacent slices share the same light at the seam.
+  let facingStart = Math.cos((facets[0].angle - degrees / 2 + rotation) * Math.PI / 180);
   for (const facet of facets) {
-    const facing = Math.cos((facet.angle + rotation) * Math.PI / 180);
+    const facingEnd = Math.cos((facet.angle + degrees / 2 + rotation) * Math.PI / 180);
     const focus = facet.frame === scene ? 1 : 0.91;
-    const exposure = Math.round((0.46 + 0.54 * (facing + 1) / 2) * focus * 48);
-    if (facet.exposure !== exposure) {
-      facet.tile.style.setProperty("--light", (exposure / 48).toFixed(3));
-      facet.exposure = exposure;
+    const shadeStart = Math.round((1 - (0.73 + 0.27 * facingStart) * focus) * 80);
+    const shadeEnd = Math.round((1 - (0.73 + 0.27 * facingEnd) * focus) * 80);
+    if (facet.shadeStart !== shadeStart) {
+      facet.tile.style.setProperty("--shade-start", (shadeStart / 80).toFixed(4));
+      facet.shadeStart = shadeStart;
     }
+    if (facet.shadeEnd !== shadeEnd) {
+      facet.tile.style.setProperty("--shade-end", (shadeEnd / 80).toFixed(4));
+      facet.shadeEnd = shadeEnd;
+    }
+    facingStart = facingEnd;
     if (active !== scene) facet.tile.classList.toggle("is-current", scene === facet.frame);
   }
   if (active !== scene) {
@@ -2224,11 +2251,16 @@ function facetWidth(radius, step) {
   return 2 * radius * Math.tan(step * Math.PI / 360);
 }
 
-function placeFacet(tile, angle, radius, height, width, slant) {
+function placeFacet(tile, angle, step, radius, height, width, slant) {
   tile.style.width = `${width + 0.7}px`;
   tile.style.height = `${height}px`;
   tile.style.marginLeft = `${-width / 2}px`;
   tile.style.marginTop = `${-height / 2}px`;
+  // Keep the perforation pattern continuous through the picture and blank stock.
+  const distanceAlongFilm = angle - step / 2 + firstCenter;
+  const pixelsPerDegree = width / step;
+  tile.style.setProperty("--perforation-pitch", `${pixelsPerDegree * perforationDegrees}px`);
+  tile.style.setProperty("--perforation-offset", `${-(distanceAlongFilm % perforationDegrees) * pixelsPerDegree}px`);
   tile.style.transform = `translateY(${angle * rise}px) rotateY(${angle}deg) translateZ(${radius}px) skewY(${slant}deg)`;
 }
 
@@ -2257,7 +2289,7 @@ function sizeStock(radius, height, viewportHeight) {
   const width = facetWidth(stockRadius, stockDegrees);
   const slant = Math.atan2(rise * stockDegrees, width) * 180 / Math.PI;
   for (const { tile, angle } of stockFacets) {
-    placeFacet(tile, angle, stockRadius, height, width, slant);
+    placeFacet(tile, angle, stockDegrees, stockRadius, height, width, slant);
   }
 }
 
@@ -2292,7 +2324,7 @@ function sizeCoil() {
   sizeNativeCoilPreview(width, pictureHeight, projectWidth);
 
   for (const { tile, angle, picture, aspect, framed, segment, facetsPerFrame } of facets) {
-    placeFacet(tile, angle, radius, height, width, slant);
+    placeFacet(tile, angle, degrees, radius, height, width, slant);
     if (aspect) {
       const frameWidth = facetsPerFrame * width;
       const naturalWidth = pictureHeight * aspect;
@@ -2315,7 +2347,7 @@ function sizeCoil() {
   const aboutBounds = aboutTitle.getBoundingClientRect();
   const visibleHeight = stacked ? window.innerHeight : viewport.clientHeight;
   const headingEnters = Math.max(0, window.scrollY + aboutBounds.top - visibleHeight);
-  const portraitOffset = degrees * (stacked ? 0.35 : 1.5);
+  const portraitOffset = stacked ? 4.76 : 20.4;
   openingWinding = frameAngles[0] - portraitOffset;
 
   const reelScenes = stacked ? scenes.slice(0, -1) : scenes;
@@ -2348,6 +2380,7 @@ function configureCoil() {
 
   if (reducedMotion.matches || !CSS.supports("transform-style", "preserve-3d")) {
     stage.remove();
+    setHoveredProject();
     syncCoilPreviews();
     sequence.classList.remove("coil-enhanced");
     cancelAnimationFrame(coilFrame);
@@ -2368,7 +2401,13 @@ viewport.addEventListener("pointermove", event => {
   camera.style.setProperty("--look-x", `${(lookX * 1.6).toFixed(2)}deg`);
   camera.style.setProperty("--look-z", `${(lookZ * 2).toFixed(2)}deg`);
 }, { passive: true });
+viewport.addEventListener("pointerover", event => {
+  if (event.pointerType !== "mouse") return;
+  const tile = event.target.closest(".coil-facet[data-project]");
+  setHoveredProject(tile?.dataset.project);
+}, { passive: true });
 viewport.addEventListener("pointerleave", () => {
+  setHoveredProject();
   camera.style.removeProperty("--look-x");
   camera.style.removeProperty("--look-z");
 });
@@ -2388,6 +2427,7 @@ if (typeof dialog.showModal === "function") {
     const template = document.getElementById(`project-${project}`);
     if (!template) return;
     lastTrigger = opener;
+    setHoveredProject();
     viewer.replaceChildren(template.content.cloneNode(true));
 
     const title = viewer.querySelector("h2");
