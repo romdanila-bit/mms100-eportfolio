@@ -426,6 +426,8 @@ body {
   mask-image: linear-gradient(to right, black 0%, black 73%, transparent 95%);
 }
 
+.coil-viewport, .coil-picture { touch-action: pan-y pinch-zoom; }
+
 .coil-camera, .coil-ribbon {
   position: absolute;
   width: 0;
@@ -2412,6 +2414,70 @@ viewport.addEventListener("pointerleave", () => {
   camera.style.removeProperty("--look-z");
 });
 
+function stepReel(direction) {
+  if (dialog.open || marks.length < 2) return;
+  const position = window.scrollY;
+  const current = marks.findIndex((mark, index) =>
+    index === marks.length - 1 || position < (mark + marks[index + 1]) / 2
+  );
+  const next = current + direction;
+  if (next < 0 || next >= marks.length) return;
+
+  // Use the same scroll positions that already keep the reel and page in sync.
+  window.scrollTo({ top: next === 0 ? 0 : marks[next], behavior: "smooth" });
+}
+
+const sideGestureDistance = 44;
+const wheelGestureGap = 180;
+let wheelDirection = 0;
+let wheelDistance = 0;
+let previousSideWheel = -Infinity;
+
+viewport.addEventListener("wheel", event => {
+  if (!event.cancelable || event.ctrlKey || event.metaKey || dialog.open) return;
+  const horizontal = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
+  const vertical = event.shiftKey ? 0 : event.deltaY;
+  if (!horizontal || Math.abs(horizontal) <= Math.abs(vertical) * 1.25) return;
+
+  event.preventDefault();
+  const direction = Math.sign(horizontal);
+  if (direction !== wheelDirection || event.timeStamp - previousSideWheel > wheelGestureGap) {
+    wheelDistance = 0;
+  }
+  wheelDirection = direction;
+  previousSideWheel = event.timeStamp;
+
+  // Momentum belongs to the same gesture, even after the frame has advanced.
+  if (wheelDistance >= sideGestureDistance) return;
+  const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+    : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? viewport.clientWidth : 1;
+  wheelDistance += Math.abs(horizontal) * unit;
+  if (wheelDistance >= sideGestureDistance) stepReel(direction);
+}, { passive: false });
+
+let reelSwipe;
+let suppressReelTap = false;
+
+viewport.addEventListener("pointerdown", event => {
+  suppressReelTap = false;
+  reelSwipe = event.pointerType === "touch" && event.isPrimary && !dialog.open
+    ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+    : null;
+}, { passive: true });
+
+viewport.addEventListener("pointerup", event => {
+  if (reelSwipe?.id !== event.pointerId) return;
+  const horizontal = reelSwipe.x - event.clientX;
+  const vertical = reelSwipe.y - event.clientY;
+  reelSwipe = null;
+  if (Math.abs(horizontal) < sideGestureDistance || Math.abs(horizontal) <= Math.abs(vertical) * 1.25) return;
+
+  suppressReelTap = true;
+  stepReel(Math.sign(horizontal));
+}, { passive: true });
+
+viewport.addEventListener("pointercancel", () => { reelSwipe = null; }, { passive: true });
+
 window.addEventListener("scroll", () => {
   if (stage.isConnected && !coilFrame) coilFrame = requestAnimationFrame(drawCoil);
 }, { passive: true });
@@ -2471,6 +2537,10 @@ if (typeof dialog.showModal === "function") {
   }
 
   stage.addEventListener("click", (event) => {
+    if (suppressReelTap) {
+      suppressReelTap = false;
+      return;
+    }
     const tile = event.target.closest(".coil-facet[data-project]");
     if (!tile) return;
     const opener = document.querySelector(`.project-open[data-project="${CSS.escape(tile.dataset.project)}"]`);
